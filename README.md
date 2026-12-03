@@ -1,1 +1,1 @@
-# Agentathon 2027 - Stay Tuned or Updates
+# Agentathon 2027 - Stay Tuned for Updates
