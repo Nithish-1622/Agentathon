@@ -1,0 +1,260 @@
+import React, { useState, useEffect } from 'react';
+import { AuthProvider } from './context/AuthContext';
+import { Navbar } from './components/common/Navbar';
+import { AnnouncementTicker } from './components/common/AnnouncementTicker';
+import { Footer } from './components/common/Footer';
+import { HeroSection } from './components/landing/HeroSection';
+import { AgentathonDetailsSection } from './components/landing/AgentathonDetailsSection';
+import { FAQSection } from './components/landing/FAQSection';
+import { ContactSection } from './components/landing/ContactSection';
+import { useAuth } from './context/AuthContext';
+import { PencilLoader } from './components/ui/loader-1';
+
+// Lazy loaded dynamic modules to keep the initial landing page bundle ultra-light and lightning fast
+const StudentDashboard = React.lazy(() => import('./components/student/StudentDashboard').then(m => ({ default: m.StudentDashboard })));
+const EvaluatorDashboard = React.lazy(() => import('./components/evaluator/EvaluatorDashboard').then(m => ({ default: m.EvaluatorDashboard })));
+const AdminDashboard = React.lazy(() => import('./components/admin/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
+
+const MainAppContent: React.FC = () => {
+  const { isLoading: isAuthLoading } = useAuth();
+  const [activeTab, setActiveTab] = useState<string>('home');
+
+  // Synchronize state with browser URL hash
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      const validTabs = ['home', 'about', 'sectors', 'problems-section', 'process', 'timeline', 'sponsors', 'faq', 'contact', 'agentic-engineering', 'event-details', 'prizes', 'rules', 'student-portal', 'evaluator-portal', 'admin-portal', 'admin'];
+      if (validTabs.includes(hash)) {
+        const normalizedTab = hash === 'timeline' ? 'process' : hash === 'admin' ? 'admin-portal' : hash;
+        setActiveTab(normalizedTab);
+        if (normalizedTab === 'about') {
+          setTimeout(() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }), 120);
+        } else if (normalizedTab === 'sectors') {
+          setTimeout(() => document.getElementById('sectors')?.scrollIntoView({ behavior: 'smooth' }), 120);
+        } else if (normalizedTab === 'process') {
+          setTimeout(() => (document.getElementById('timeline') || document.getElementById('process'))?.scrollIntoView({ behavior: 'smooth' }), 120);
+        } else if (normalizedTab === 'faq') {
+          setTimeout(() => document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' }), 120);
+        } else if (normalizedTab === 'contact') {
+          setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 120);
+        } else if (['agentic-engineering', 'event-details', 'problems-section', 'sponsors', 'prizes', 'rules'].includes(normalizedTab)) {
+          setTimeout(() => document.getElementById(normalizedTab)?.scrollIntoView({ behavior: 'smooth' }), 120);
+        }
+      }
+    };
+
+    if (window.location.hash) {
+      handleHashChange();
+    }
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  // Sync activeTab with scroll position when on main page
+  useEffect(() => {
+    if (!['home', 'about', 'sectors', 'process', 'faq', 'contact', 'agentic-engineering', 'event-details', 'prizes', 'rules'].includes(activeTab)) return;
+
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + 250;
+      const sections = [
+        ['contact', 'contact'],
+        ['faq', 'faq'],
+        ['timeline', 'process'],
+        ['rules', 'rules'],
+        ['prizes', 'prizes'],
+        ['event-details', 'event-details'],
+        ['agentic-engineering', 'agentic-engineering'],
+      ] as const;
+      const currentSection = sections.find(([id]) => {
+        const element = document.getElementById(id);
+        return element && scrollPos >= element.offsetTop;
+      });
+      const nextTab = currentSection?.[1] ?? 'home';
+      if (activeTab !== nextTab) {
+        setActiveTab(nextTab);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [activeTab]);
+
+  const handleTabChange = (tab: string) => {
+    if (['agentic-engineering', 'event-details', 'problems-section', 'sponsors', 'prizes', 'rules'].includes(tab)) {
+      setActiveTab(tab);
+      window.location.hash = `#${tab}`;
+      document.getElementById(tab)?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    if (tab === 'about') {
+      setActiveTab('about');
+      window.location.hash = '#about';
+      const el = document.getElementById('about');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        setTimeout(() => {
+          document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      }
+      return;
+    }
+
+    if (tab === 'sectors') {
+      setActiveTab('sectors');
+      window.location.hash = '#sectors';
+      const el = document.getElementById('sectors');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        setTimeout(() => {
+          document.getElementById('sectors')?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      }
+      return;
+    }
+
+    if (tab === 'process' || tab === 'timeline') {
+      setActiveTab('process');
+      window.location.hash = '#timeline';
+      const el = document.getElementById('timeline') || document.getElementById('process');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        setTimeout(() => {
+          (document.getElementById('timeline') || document.getElementById('process'))?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      }
+      return;
+    }
+
+    if (tab === 'faq') {
+      setActiveTab('faq');
+      window.location.hash = '#faq';
+      const el = document.getElementById('faq');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        setTimeout(() => {
+          document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      }
+      return;
+    }
+
+    if (tab === 'contact' || tab === 'contact-us') {
+      setActiveTab('contact');
+      window.location.hash = '#contact';
+      const el = document.getElementById('contact');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        setTimeout(() => {
+          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      }
+      return;
+    }
+
+    if (tab === 'home') {
+      setActiveTab('home');
+      window.location.hash = '#home';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    setActiveTab(tab);
+    window.location.hash = '#' + tab;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  if (isAuthLoading) {
+    return (
+      <div className="min-h-screen w-full bg-[#0a0a0b] flex flex-col items-center justify-center p-6 select-none">
+        <PencilLoader size={180} text="Entering AI Agentathon..." />
+      </div>
+    );
+  }
+
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case 'home':
+      case 'about':
+      case 'sectors':
+      case 'process':
+      case 'faq':
+      case 'contact':
+      case 'agentic-engineering':
+      case 'event-details':
+      case 'problems-section':
+      case 'sponsors':
+      case 'prizes':
+      case 'rules':
+        return (
+          <>
+            <HeroSection />
+            <AgentathonDetailsSection />
+            <FAQSection setActiveTab={handleTabChange} />
+            <ContactSection />
+          </>
+        );
+
+      case 'student-portal':
+        return <StudentDashboard />;
+
+      case 'evaluator-portal':
+        return <EvaluatorDashboard />;
+
+      case 'admin-portal':
+        return <AdminDashboard />;
+
+      default:
+        return (
+          <HeroSection />
+        );
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#000000] text-white font-sans selection:bg-[#dc2626] selection:text-white relative">
+      {/* Static Black + Crimson Red Atmospheric Background */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_80%_60%_at_15%_15%,rgba(220,38,38,0.12),transparent_65%),radial-gradient(ellipse_75%_60%_at_85%_85%,rgba(185,28,28,0.1),transparent_65%)]"
+      />
+
+      <AnnouncementTicker />
+
+      <Navbar
+        activeTab={activeTab}
+        setActiveTab={handleTabChange}
+      />
+
+      <main className="flex-grow relative z-10">
+        <React.Suspense
+          fallback={
+            <div className="min-h-[60vh] flex items-center justify-center py-20">
+              <PencilLoader size={120} text="Loading..." />
+            </div>
+          }
+        >
+          {renderTabContent()}
+        </React.Suspense>
+      </main>
+
+      <Footer setActiveTab={handleTabChange} />
+    </div>
+  );
+};
+
+export function App() {
+  return (
+    <AuthProvider>
+      <MainAppContent />
+    </AuthProvider>
+  );
+}
+
+export default App;
