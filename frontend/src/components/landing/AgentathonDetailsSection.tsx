@@ -1,14 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import Endless from '../ui/endless';
-import IrisScroll from '../ui/iris-scroll';
-import AgentathonTunnel from '../AgentathonTunnel';
+import SymbioteZoomTransition from '../SymbioteZoomTransition';
 import HowItWorks02 from '../ui/how-it-works-02';
 import { WarpCarousel, type WarpCard } from '../ui/warp-carousel';
 import { TravelCard } from '../ui/card-7';
-import { ParticleTextEffect, TEAM_PARTICLE_ITEMS, type ParticleStateItem } from '../ui/particle-text-effect';
-import { LeaderboardPodium } from '../ui/leaderboard-podium';
+import { ParticleTextEffect, TEAM_PARTICLE_ITEMS } from '../ui/particle-text-effect';
+import { PrizePodiumCards } from '../ui/prize-podium-cards';
 import { TimelineCastle } from './TimelineCastle';
 import { AGENTATHON_PROBLEMS, type AgentathonProblem } from '../../data/problems';
 
@@ -44,7 +42,6 @@ const hackathonEthicsRules = [
 export const AgentathonDetailsSection: React.FC = () => {
   const [selectedProblem, setSelectedProblem] = useState<AgentathonProblem | null>(null);
   const [psIndex, setPsIndex] = useState(0);
-  const [particleState, setParticleState] = useState<ParticleStateItem>(TEAM_PARTICLE_ITEMS[0]);
   const [lockedPsId, setLockedPsId] = useState<string | null>(() => {
     try {
       const saved = localStorage.getItem('vyugam_selected_ps');
@@ -82,15 +79,7 @@ export const AgentathonDetailsSection: React.FC = () => {
 
   return (
   <div className="bg-black text-white">
-    <Endless />
-
-    <IrisScroll
-      text="Welcome to Sri Eshwar's AI Agentathon"
-      at={5}
-      visual={<AgentathonTunnel />}
-      ground="#000000"
-      ink="#ffffff"
-    />
+    <SymbioteZoomTransition />
 
     {/* 1. About Agentathon (Thiran 2027) */}
     <section id="event-details" className="scroll-mt-24 border-t border-white/10 bg-black px-5 py-20 sm:px-8">
@@ -338,7 +327,7 @@ export const AgentathonDetailsSection: React.FC = () => {
     {/* 3A. Division 1: Team Formation Rules */}
     <section id="rules" className="relative scroll-mt-24 overflow-hidden border-t border-white/10 bg-black px-5 py-20 text-white sm:px-8">
       {/* Full-section particle dispersion & incursion canvas */}
-      <ParticleTextEffect items={TEAM_PARTICLE_ITEMS} onStateChange={setParticleState} />
+      <ParticleTextEffect items={TEAM_PARTICLE_ITEMS} />
 
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="text-left">
@@ -372,22 +361,8 @@ export const AgentathonDetailsSection: React.FC = () => {
             ))}
           </ul>
 
-          {/* Right: Spacer for particle text + synced light DM Sans caption directly below */}
-          <div className="relative flex min-h-[220px] flex-col items-center justify-center pt-28 text-center lg:min-h-[260px] lg:pt-24">
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={particleState.word}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.25 }}
-                className="text-sm font-light tracking-wide text-neutral-300"
-                style={{ fontFamily: "'DM Sans', sans-serif" }}
-              >
-                {particleState.caption}
-              </motion.p>
-            </AnimatePresence>
-          </div>
+          {/* Right: Spacer for particle text & center-bottom caption */}
+          <div className="min-h-[220px] lg:min-h-[260px]" />
         </div>
       </div>
     </section>
@@ -450,23 +425,15 @@ export const AgentathonDetailsSection: React.FC = () => {
           PRIZE POOL
         </h2>
 
-        <div className="mt-14 flex justify-center">
-          <LeaderboardPodium
-            size="lg"
-            showAvatar={false}
-            rankings={[
-              { userId: 'first', userName: '1st Place', rank: 1, value: 30000 },
-              { userId: 'second', userName: '2nd Place', rank: 2, value: 20000 },
-              { userId: 'third', userName: '3rd Place', rank: 3, value: 10000 },
-            ]}
-          />
+        <div className="mt-14">
+          <PrizePodiumCards />
         </div>
 
         <p
-          className="mt-10 text-2xl font-extrabold uppercase tracking-wide text-white sm:text-3xl"
+          className="mt-12 text-2xl font-extrabold uppercase tracking-wide text-white sm:text-3xl"
           style={{ fontFamily: "'Outfit', sans-serif" }}
         >
-          60,000 RS PRIZE POOL
+          35,000 RS PRIZE POOL
         </p>
 
         <p

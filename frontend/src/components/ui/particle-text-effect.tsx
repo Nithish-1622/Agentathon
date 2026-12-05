@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 
 interface Vector2D {
   x: number;
@@ -149,6 +150,7 @@ export function ParticleTextEffect({
   const wordIndexRef = useRef(0);
   const onStateChangeRef = useRef(onStateChange);
   onStateChangeRef.current = onStateChange;
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const pixelSteps = 5;
   const drawAsPoints = true;
@@ -291,6 +293,7 @@ export function ParticleTextEffect({
       if (frameCountRef.current % 210 === 0) {
         wordIndexRef.current = (wordIndexRef.current + 1) % items.length;
         const nextItem = items[wordIndexRef.current];
+        setActiveIndex(wordIndexRef.current);
         onStateChangeRef.current?.(nextItem);
         nextWord(nextItem.word, canvas, wordIndexRef.current);
       }
@@ -306,12 +309,31 @@ export function ParticleTextEffect({
     };
   }, [items]);
 
+  const activeItem = items[activeIndex] || items[0];
+
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full"
-    />
+    <div className="pointer-events-none absolute inset-0 h-full w-full">
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full"
+      />
+      <div className="absolute left-1/2 top-[calc(64%+46px)] w-[min(90%,420px)] -translate-x-1/2 text-center lg:left-[73%] lg:top-[calc(48%+52px)]">
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={activeItem.word}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="text-sm font-light tracking-wide text-neutral-300"
+            style={{ fontFamily: "'DM Sans', sans-serif" }}
+          >
+            {activeItem.caption}
+          </motion.p>
+        </AnimatePresence>
+      </div>
+    </div>
   );
 }
 

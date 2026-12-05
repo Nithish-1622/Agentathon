@@ -418,56 +418,11 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   df.position.y = 3.2;
   doorway.add(df);
 
-  /* ---------- hanging gate plaques on the way down ---------- */
-  const nights = NIGHT_GATES.map((n) => ({ ...n }));
-  const plaques = nights.map((n) => {
-    const tex = canvasTex(1024, 512, drawPlaque(n));
-    tex.anisotropy = 8;
-    const mat = new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(0.92, 0.92, 0.92), toneMapped: false, fog: true, transparent: true });
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.6), mat);
-    const gate = new THREE.Group();
-    routePoint(0, n.fy + 4.35, n.z, gate.position);
-    gate.rotation.x = -turnAngle(n.z);
-    scene.add(gate);
-    m.position.z = 0.05;
-    gate.add(m);
-    const cordMat = M.beam.clone();
-    const rimMat = M.red.clone();
-    for (const trim of [cordMat, rimMat]) {
-      trim.transparent = true;
-      trim.depthWrite = false;
-    }
-    [-2.3, 2.3].forEach((x) => {
-      const c = box(0.07, 1.1, 0.07, cordMat);
-      c.position.set(x, 1.85, 0);
-      gate.add(c);
-    });
-    {
-      for (const y of [-1.35, 1.35]) {
-        const rim = box(5.5, 0.14, 0.2, rimMat);
-        rim.position.y = y;
-        gate.add(rim);
-      }
-    }
-    n.pos = gate.position;
-    n.tex = tex;
-    return { gate, materials: [mat, cordMat, rimMat] };
-  });
-  // fonts load after the first paint: redraw the plaques once they are in
-  if (document.fonts && document.fonts.load) {
-    Promise.all(["168px Anton", "64px 'Shippori Mincho B1'", "600 30px Inter"].map((f) => document.fonts.load(f, "壱15 NOVJAN")))
-      .then(() => {
-        if (disposed) return;
-        nights.forEach((n) => {
-          const c = n.tex.image;
-          const g = c.getContext("2d");
-          g.clearRect(0, 0, c.width, c.height);
-          drawPlaque(n)(g, c.width, c.height);
-          n.tex.needsUpdate = true;
-        });
-      })
-      .catch(() => {});
-  }
+  /* ---------- timeline gate positions & progress fractions (3D hanging panels removed) ---------- */
+  const nights = NIGHT_GATES.map((n) => ({
+    ...n,
+    pos: routePoint(0, n.fy + 4.35, n.z),
+  }));
   // where on the scroll (0..1) the camera passes each gate: invert the same easing the camera uses
   const progressAt = (z) => {
     const bu = routeFraction(z);
@@ -670,13 +625,6 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
       curNight = pendingNight;
       window.dispatchEvent(new CustomEvent("castle-night", { detail: curNight }));
     }
-    // gate plaques sway a hair
-    plaques.forEach(({ gate, materials }, i) => {
-      gate.rotation.z = Math.sin(t * 0.9 + i * 2) * 0.008;
-      const opacity = smoothstep(camera.position.distanceTo(gate.position), 6, 9);
-      gate.visible = opacity > 0;
-      materials.forEach((material) => { material.opacity = opacity; });
-    });
 
     // doors
     const open = smoothstep(p, 0.88, 0.985);
