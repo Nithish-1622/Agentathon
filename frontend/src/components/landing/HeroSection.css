@@ -1,0 +1,107 @@
+.orb-hero {
+  --header-height: 77px;
+  position: relative;
+  height: 270svh;
+  background: #000;
+  color: #fff;
+}
+
+.orb-hero__stage {
+  --assemble: 0;
+  --title-reveal: 0;
+  --timer-reveal: 0;
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+}
+
+.orb-hero__film {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(86% - 34% * var(--assemble));
+}
+
+.orb-hero__film video {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: auto;
+  width: min(177.78cqh, 155vw);
+  max-width: none;
+  transform: translate(-71%, -50%) scale(calc(0.86 - 0.32 * var(--assemble)));
+  transform-origin: 71% center;
+  mask-image: linear-gradient(to bottom, transparent, black 7%, black 92%, transparent),
+              linear-gradient(to right, transparent, black 7%, black 92%, transparent);
+  mask-composite: intersect;
+}
+
+.orb-hero__title {
+  position: absolute;
+  top: 53%;
+  width: 100%;
+  text-align: center;
+  font-family: 'BBH Bartle', 'Outfit', sans-serif;
+  font-weight: 400;
+  font-size: min(5.4vw, 9cqh);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  opacity: var(--title-reveal);
+  transform: translateY(calc(0.45em * (1 - var(--title-reveal))));
+  clip-path: inset(-0.5em calc(50% * (1 - var(--title-reveal))));
+}
+
+.orb-hero__title span {
+  font: inherit;
+}
+
+.orb-hero__title [aria-hidden='true'] > span:nth-child(-n + 2) {
+  color: #dc2626;
+}
+
+.orb-hero__timer {
+  position: absolute;
+  inset: 66% 0 auto;
+  opacity: var(--timer-reveal);
+  transform: translateY(calc(1rem * (1 - var(--timer-reveal))));
+}
+
+.orb-hero__cue {
+  position: absolute;
+  bottom: 8%;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  color: #a3a3a3;
+  font: 600 0.65rem 'Space Grotesk', sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: calc(1 - var(--assemble) * 4);
+  pointer-events: none;
+}
+
+.orb-hero__cue i {
+  width: 1px;
+  height: 1.75rem;
+  background: #dc2626;
+}
+
+@media (max-width: 760px) {
+  .orb-hero { --header-height: 67px; }
+  .orb-hero__film { height: calc(86% - 23% * var(--assemble)); }
+  .orb-hero__film video { width: min(177.78cqh, 195vw); }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .orb-hero__timer { inset-block-start: 64%; transform: scale(0.72); transform-origin: top; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-hero { height: auto; }
+  .orb-hero__stage { --assemble: 1; --title-reveal: 1; --timer-reveal: 1; position: relative; top: 0; }
+}
+
