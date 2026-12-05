@@ -8,7 +8,6 @@
 
 .orb-hero__stage {
   --assemble: 0;
-  --title-reveal: 0;
   --timer-reveal: 0;
   position: sticky;
   top: var(--header-height);
@@ -21,7 +20,8 @@
 .orb-hero__film {
   position: absolute;
   inset: 0 0 auto;
-  height: calc(86% - 34% * var(--assemble));
+  height: calc(86% - 35% * var(--assemble));
+  overflow: hidden;
 }
 
 .orb-hero__film video {
@@ -38,28 +38,108 @@
   mask-composite: intersect;
 }
 
+.orb-hero__idle {
+  opacity: var(--idle-opacity, 1);
+  pointer-events: none;
+}
+
+.orb-hero__running {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease-in-out;
+}
+
+.orb-hero__running[data-playing='true'] {
+  opacity: 1;
+}
+
 .orb-hero__title {
   position: absolute;
-  top: 53%;
+  inset: 51% 0 34%;
+  display: grid;
+  place-items: center;
+  padding-inline: 5%;
+}
+
+.orb-hero__title svg {
+  max-height: 13cqh;
+}
+
+.orb-hero__title svg > g[fill="#ffffff"] > text:nth-child(-n + 2) {
+  fill: #dc2626;
+}
+
+.orb-hero__title svg > g[stroke="#ffffff"] > text:nth-child(-n + 2) {
+  stroke: #dc2626;
+}
+
+.orb-hero__gif,
+.orb-hero__gif-fill {
+  display: block;
   width: 100%;
-  text-align: center;
-  font-family: 'BBH Bartle', 'Outfit', sans-serif;
-  font-weight: 400;
-  font-size: min(5.4vw, 9cqh);
-  letter-spacing: -0.045em;
-  line-height: 1.15;
-  text-transform: uppercase;
-  opacity: var(--title-reveal);
-  transform: translateY(calc(0.45em * (1 - var(--title-reveal))));
-  clip-path: inset(-0.5em calc(50% * (1 - var(--title-reveal))));
+  height: 100%;
 }
 
-.orb-hero__title span {
-  font: inherit;
+/* The SVG clip provides the exact letter shapes for the GIF. */
+.orb-hero__gif-fill {
+  background-clip: border-box;
+  color: transparent;
+  position: relative;
+  isolation: isolate;
+  opacity: 0;
 }
 
-.orb-hero__title [aria-hidden='true'] > span:nth-child(-n + 2) {
-  color: #dc2626;
+.orb-hero__gif-fill[data-loaded='true'] {
+  animation: orb-word-fill-in 1.2s ease-in-out both;
+}
+
+/* Colorize the GIF's moving highlights, then uncover the same frames in purple. */
+.orb-hero__gif-fill[data-loaded='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #dc2626;
+  mix-blend-mode: color;
+  animation: orb-release-crimson 3.4s ease-in-out both;
+}
+
+@keyframes orb-release-crimson {
+  0%, 32% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* The parent glyph clip keeps the extra red stroke entirely inside AI. */
+.orb-hero__title [data-completed-word='AI'] .stroke-draw-inner-edge {
+  stroke: #dc2626;
+  stroke-width: 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-hero__gif { display: none; }
+}
+
+/* The finished SVG letters clip this fill to their original outlines. */
+.orb-hero__word-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  animation: orb-word-fill-in 1.8s ease-in-out both;
+}
+
+.orb-hero__word-fill > span,
+.orb-hero__word-fill .groot-orb {
+  mix-blend-mode: normal;
+}
+
+.orb-hero__word-fill .groot-orb {
+  width: 46%;
+  height: 185%;
+}
+
+@keyframes orb-word-fill-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .orb-hero__timer {
@@ -92,7 +172,6 @@
 
 @media (max-width: 760px) {
   .orb-hero { --header-height: 67px; }
-  .orb-hero__film { height: calc(86% - 23% * var(--assemble)); }
   .orb-hero__film video { width: min(177.78cqh, 195vw); }
 }
 
@@ -101,7 +180,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .orb-hero__word-fill { animation: none; }
+  .orb-hero__running { display: none; }
+  .orb-hero__idle { display: none; }
   .orb-hero { height: auto; }
-  .orb-hero__stage { --assemble: 1; --title-reveal: 1; --timer-reveal: 1; position: relative; top: 0; }
+  .orb-hero__stage { --assemble: 1; --timer-reveal: 1; position: relative; top: 0; }
 }
 
