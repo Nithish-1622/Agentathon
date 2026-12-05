@@ -238,13 +238,29 @@ export const TimelineCastle: React.FC = () => {
             className="absolute inset-0 block origin-left scale-x-0 bg-gradient-to-r from-[#dc2626] via-red-400 to-white"
           />
           <div className="pointer-events-none absolute inset-0">
-            {gates.map((g) => (
-              <i
-                key={g.n}
-                style={{ left: `${(g.p * 100).toFixed(2)}%` }}
-                className="absolute top-[-5px] block h-3 w-0.5 -translate-x-[1px] bg-red-500"
-              />
-            ))}
+            {gates.map((g) => {
+              const isActive = night?.n === g.n;
+              return (
+                <div
+                  key={g.n}
+                  style={{ left: `${(g.p * 100).toFixed(2)}%` }}
+                  className="absolute top-0 -translate-x-1/2"
+                >
+                  <i
+                    className={`mx-auto block h-3 w-0.5 -translate-y-[5px] transition-colors duration-300 ${
+                      isActive ? 'bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)]' : 'bg-red-500'
+                    }`}
+                  />
+                  <span
+                    className={`mt-1 block whitespace-nowrap font-mono text-[9px] font-bold uppercase tracking-wider transition-colors duration-300 sm:text-[11px] ${
+                      isActive ? 'text-white' : 'text-red-400/90'
+                    }`}
+                  >
+                    {g.day}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

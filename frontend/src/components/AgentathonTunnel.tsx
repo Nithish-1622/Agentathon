@@ -45,9 +45,8 @@ export default function AgentathonTunnel() {
     let disposed = false;
 
     const buildRings = () => {
-      const rect = canvas.getBoundingClientRect();
-      W = Math.max(2, rect.width);
-      H = Math.max(2, rect.height);
+      W = Math.max(2, canvas.clientWidth);
+      H = Math.max(2, canvas.clientHeight);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
