@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Check } from 'lucide-react';
-import { ProblemStatementsTable } from '../problems/ProblemStatementsTable';
+import ReadingMorphCard from '../ui/reading-morph-card';
 import Endless from '../ui/endless';
 import BlinkingAgentathonBanner from '../BlinkingAgentathonBanner';
 import HowItWorks02 from '../ui/how-it-works-02';
@@ -49,6 +49,12 @@ export const AgentathonDetailsSection: React.FC = () => {
       return null;
     }
   });
+  const [psTrackFilter, setPsTrackFilter] = useState<'All' | 'Software' | 'Hardware'>('All');
+
+  const filteredProblems =
+    psTrackFilter === 'All'
+      ? AGENTATHON_PROBLEMS
+      : AGENTATHON_PROBLEMS.filter((p) => p.domain_bucket === psTrackFilter);
 
   const handleLockProblem = (ps: AgentathonProblem) => {
     setLockedPsId(ps.id);
@@ -201,12 +207,56 @@ export const AgentathonDetailsSection: React.FC = () => {
         </p>
       </div>
 
-      {/* Problem Statements Roll-Out Table (DM Sans) */}
-      <ProblemStatementsTable
-        problems={AGENTATHON_PROBLEMS}
-        lockedPsId={lockedPsId}
-        onSelectProblem={(ps) => setSelectedProblem(ps)}
-      />
+      {/* Track Filter Pills */}
+      <div className="mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-center gap-2 px-5 sm:px-8">
+        {(['All', 'Software', 'Hardware'] as const).map((track) => {
+          const active = psTrackFilter === track;
+          const count =
+            track === 'All'
+              ? AGENTATHON_PROBLEMS.length
+              : AGENTATHON_PROBLEMS.filter((p) => p.domain_bucket === track).length;
+          return (
+            <button
+              key={track}
+              type="button"
+              onClick={() => setPsTrackFilter(track)}
+              className={`border px-4 py-1.5 text-xs font-bold uppercase tracking-widest transition-colors ${
+                active
+                  ? 'border-red-500 bg-[#dc2626] text-white'
+                  : 'border-white/15 bg-white/5 text-neutral-300 hover:border-red-500/60 hover:text-white'
+              }`}
+            >
+              {track} ({count})
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Problem Statements Morph Cards Grid */}
+      <div className="mx-auto mt-10 grid max-w-6xl grid-cols-1 gap-7 px-5 md:grid-cols-2 xl:grid-cols-3 sm:px-8">
+        {filteredProblems.map((ps) => {
+          const isLocked = lockedPsId === ps.id;
+          return (
+            <ReadingMorphCard
+              key={ps.id}
+              width="100%"
+              height="490px"
+              title={ps.title}
+              author={ps.organization}
+              synopsis={ps.description}
+              resumeLabel={isLocked ? 'Locked ✓' : 'Lock PS'}
+              onResume={() => setSelectedProblem(ps)}
+              scenes={[{ src: ps.image, alt: ps.title }]}
+              stats={[
+                { value: ps.id, label: 'PS Code' },
+                { value: ps.domain_bucket, label: 'Track' },
+                { value: `${ps.submissions_count} / 15`, label: 'Teams' },
+                { value: ps.complexity, label: 'Level', restOnly: true },
+              ]}
+            />
+          );
+        })}
+      </div>
 
       {/* Blurred Card-7 Modal View on Click */}
       {selectedProblem && (
