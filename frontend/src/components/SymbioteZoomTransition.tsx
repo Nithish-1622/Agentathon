@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import AgentathonTunnel from './AgentathonTunnel';
+import BlinkingAgentathonBanner from './BlinkingAgentathonBanner';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -173,17 +173,6 @@ function clamp01(v: number): number {
 
 function easeInOutCubic(t: number): number {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-}
-
-/** Measures the tunnel's center red rectangle bounds (hwC = 0.016*W, hhC = 0.15*H)
- *  and computes START_SCALE so the red rect fills the entire viewport at zoom start. */
-function computeStartScale(vw: number, vh: number): number {
-  if (START_SCALE_OVERRIDE !== null && START_SCALE_OVERRIDE > 0) {
-    return START_SCALE_OVERRIDE;
-  }
-  const rectW = Math.max(1, 2 * 0.016 * vw);
-  const rectH = Math.max(1, 2 * 0.15 * vh);
-  return Math.max(vw / rectW, vh / rectH);
 }
 
 /* ==========================================================================
@@ -431,7 +420,6 @@ export const SymbioteZoomTransition: React.FC = () => {
     const brightVec = hexToVec3(RED_BRIGHT);
     const darkVec = hexToVec3(RED_DARK);
 
-    let startScale = computeStartScale(window.innerWidth, window.innerHeight);
     let currentP = 0;
     let inView = true;
     let rafId = 0;
@@ -447,16 +435,10 @@ export const SymbioteZoomTransition: React.FC = () => {
         canvas.height = h;
       }
       applyEndlessLayout();
-      startScale = computeStartScale(window.innerWidth, window.innerHeight);
       ScrollTrigger.refresh();
     };
 
     resizeCanvas();
-    document.fonts?.ready?.then(() => {
-      if (!disposed) {
-        startScale = computeStartScale(window.innerWidth, window.innerHeight);
-      }
-    });
 
     const ro = new ResizeObserver(resizeCanvas);
     ro.observe(stage);
@@ -511,12 +493,13 @@ export const SymbioteZoomTransition: React.FC = () => {
       endlessLayer.style.visibility = l2Opacity <= 0.002 ? 'hidden' : 'visible';
 
       // ------------------------------------------------------------------
-      // Phase 2 & 3: L1 Tunnel B reveal + Exponential Zoom Out (0.65..0.96)
+      // Phase 2 & 3: L1 Blinking AI AGENTATHON reveal (0.65..0.96)
       // ------------------------------------------------------------------
       const zoomT = clamp01((p - ZOOM_START) / (ZOOM_END - ZOOM_START));
-      const scale = Math.pow(startScale, 1 - easeInOutCubic(zoomT));
-      const tunnelOpacity = p >= 0.58 ? 1 : 0;
-      tunnelWrap.style.opacity = String(tunnelOpacity);
+      const startScale = START_SCALE_OVERRIDE ?? 1.45;
+      const scale = 1 + (startScale - 1) * (1 - easeInOutCubic(zoomT));
+      const bannerOpacity = p >= 0.58 ? 1 : 0;
+      tunnelWrap.style.opacity = String(bannerOpacity);
       tunnelWrap.style.transform = `scale(${scale.toFixed(4)})`;
 
       // L3 Symbiote shader canvas: visible during infestation, fades out right after resolve (0.64..0.69)
@@ -608,7 +591,7 @@ export const SymbioteZoomTransition: React.FC = () => {
           </p>
         </section>
         <section className="relative h-svh w-full overflow-hidden border-t border-white/10 bg-black">
-          <AgentathonTunnel />
+          <BlinkingAgentathonBanner />
         </section>
       </div>
     );
@@ -628,13 +611,13 @@ export const SymbioteZoomTransition: React.FC = () => {
         ref={stageRef}
         className="sticky top-0 h-screen w-full overflow-hidden bg-black"
       >
-        {/* L1: Tunnel B (scaled down from START_SCALE -> 1 around center red rect) */}
+        {/* L1: Full-width Blinking AI AGENTATHON Banner */}
         <div
           ref={tunnelWrapRef}
           className="absolute inset-0 z-0 origin-center will-change-transform"
           style={{ transformOrigin: '50% 50%' }}
         >
-          <AgentathonTunnel />
+          <BlinkingAgentathonBanner />
         </div>
 
         {/* L2: Original Endless Section (3D flying cards + What is Agentic Engineering -> Definition) */}

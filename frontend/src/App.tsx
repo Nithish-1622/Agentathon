@@ -7,6 +7,8 @@ import { HeroSection } from './components/landing/HeroSection';
 import { AgentathonDetailsSection } from './components/landing/AgentathonDetailsSection';
 import { FAQSection } from './components/landing/FAQSection';
 import { ContactSection } from './components/landing/ContactSection';
+import { TestimonialsSection } from './components/ui/testimonials-with-marquee';
+import { EdgeMechanicalSparks } from './components/ui/edge-mechanical-sparks';
 import { useAuth } from './context/AuthContext';
 import { PencilLoader } from './components/ui/loader-1';
 
@@ -14,6 +16,41 @@ import { PencilLoader } from './components/ui/loader-1';
 const StudentDashboard = React.lazy(() => import('./components/student/StudentDashboard').then(m => ({ default: m.StudentDashboard })));
 const EvaluatorDashboard = React.lazy(() => import('./components/evaluator/EvaluatorDashboard').then(m => ({ default: m.EvaluatorDashboard })));
 const AdminDashboard = React.lazy(() => import('./components/admin/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
+
+const PARTICIPANT_TESTIMONIALS = [
+  {
+    author: {
+      name: 'Aarav Menon',
+      handle: '@aarav_agents',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=faces',
+    },
+    text: 'Shipping an autonomous multi-tool agent under 24 hours pushed our entire team to think beyond prompt wrappers into real systems engineering.',
+  },
+  {
+    author: {
+      name: 'Diya Krishnan',
+      handle: '@diya_ml',
+      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=faces',
+    },
+    text: 'The industry-backed problem statements made every debug session worth it. Mentor feedback during Round 2 completely leveled up our architecture.',
+  },
+  {
+    author: {
+      name: 'Rohan Kulkarni',
+      handle: '@rohan_builds',
+      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=faces',
+    },
+    text: 'Best hackathon energy on campus — from hardware edge-agent demos to live agent evaluations, the bar was genuinely inspiring.',
+  },
+  {
+    author: {
+      name: 'Sneha Iyer',
+      handle: '@sneha_ai',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=faces',
+    },
+    text: 'Having both software and hardware agent tracks let our robotics squad collaborate directly with LLM engineers for the first time.',
+  },
+];
 
 const MainAppContent: React.FC = () => {
   const { isLoading: isAuthLoading } = useAuth();
@@ -53,22 +90,26 @@ const MainAppContent: React.FC = () => {
 
   // Sync activeTab with scroll position when on main page
   useEffect(() => {
-    if (!['home', 'about', 'sectors', 'process', 'faq', 'contact', 'agentic-engineering', 'event-details', 'prizes', 'rules'].includes(activeTab)) return;
+    if (!['home', 'about', 'sectors', 'problems-section', 'process', 'prizes', 'sponsors', 'faq', 'contact', 'agentic-engineering', 'event-details', 'rules'].includes(activeTab)) return;
 
     const handleScroll = () => {
       const scrollPos = window.scrollY + 250;
       const sections = [
         ['contact', 'contact'],
         ['faq', 'faq'],
+        ['sponsors', 'sponsors'],
+        ['prizes', 'prizes'],
         ['timeline', 'process'],
         ['rules', 'rules'],
-        ['prizes', 'prizes'],
+        ['problems-section', 'problems-section'],
         ['event-details', 'event-details'],
         ['agentic-engineering', 'agentic-engineering'],
       ] as const;
       const currentSection = sections.find(([id]) => {
         const element = document.getElementById(id);
-        return element && scrollPos >= element.offsetTop;
+        if (!element) return false;
+        const top = element.getBoundingClientRect().top + window.scrollY;
+        return scrollPos >= top;
       });
       const nextTab = currentSection?.[1] ?? 'home';
       if (activeTab !== nextTab) {
@@ -198,6 +239,12 @@ const MainAppContent: React.FC = () => {
             <AgentathonDetailsSection />
             <FAQSection setActiveTab={handleTabChange} />
             <ContactSection />
+            <TestimonialsSection
+              title="WORDS FROM PARTICIPANTS"
+              description="Reflections from builders, researchers, and finalists who shipped autonomous systems at Agentathon."
+              testimonials={PARTICIPANT_TESTIMONIALS}
+            />
+            <EdgeMechanicalSparks />
           </>
         );
 

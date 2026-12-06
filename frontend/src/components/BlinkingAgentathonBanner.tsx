@@ -1,0 +1,48 @@
+import React, { useEffect, useState } from 'react';
+
+const DIFFUSION_STATES = [
+  { bg: '#dc2626', fg: '#000000' }, // Red bg, Black text
+  { bg: '#000000', fg: '#ffffff' }, // Black bg, White text
+  { bg: '#ffffff', fg: '#dc2626' }, // White bg, Red text
+] as const;
+
+export const BlinkingAgentathonBanner: React.FC = () => {
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq.matches) return;
+
+    const id = window.setInterval(() => {
+      setStep((s) => (s + 1) % DIFFUSION_STATES.length);
+    }, 1600);
+
+    return () => window.clearInterval(id);
+  }, []);
+
+  const current = DIFFUSION_STATES[step];
+
+  return (
+    <section
+      aria-label="AI Agentathon"
+      className="flex h-[60vh] w-full select-none items-center justify-center overflow-hidden border-t border-white/10 px-2 sm:h-[75vh]"
+      style={{
+        backgroundColor: current.bg,
+        color: current.fg,
+        transition: 'background-color 1400ms ease-in-out, color 1400ms ease-in-out',
+      }}
+    >
+      <h2
+        className="w-full whitespace-nowrap text-center font-black uppercase leading-none tracking-[-0.03em]"
+        style={{
+          fontFamily: "'Outfit', sans-serif",
+          fontSize: 'clamp(2.4rem, 11.4vw, 13.5rem)',
+        }}
+      >
+        AI AGENTATHON
+      </h2>
+    </section>
+  );
+};
+
+export default BlinkingAgentathonBanner;

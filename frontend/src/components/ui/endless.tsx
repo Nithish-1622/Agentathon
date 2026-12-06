@@ -8,15 +8,15 @@ const IMAGE_URLS = [
   "/images/endless/scene-1.jpg",
   "/images/endless/scene-2.jpg",
   "/images/endless/scene-3.jpg",
-  "/images/endless/scene-4.jpg",
   "/images/endless/scene-2.jpg",
   "/images/endless/scene-1.jpg",
-  "/images/endless/scene-4.jpg",
   "/images/endless/scene-3.jpg",
   "/images/endless/scene-1.jpg",
   "/images/endless/scene-2.jpg",
   "/images/endless/scene-3.jpg",
-  "/images/endless/scene-4.jpg",
+  "/images/endless/scene-2.jpg",
+  "/images/endless/scene-1.jpg",
+  "/images/endless/scene-3.jpg",
 ];
 
 const Z_FAR = -2400;
@@ -106,7 +106,7 @@ const css = `
 }
 
 .endless-title {
-  width: min(100% - 2rem, 900px);
+  width: min(100% - 2rem, 1100px);
   font-family: 'Space Grotesk', sans-serif;
   line-height: 1;
 }
@@ -116,21 +116,23 @@ const css = `
 }
 
 .endless-title .endless-kicker {
-  margin-bottom: 0.55em;
+  margin-bottom: 0.45em;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(1.25rem, 3vw, 2.4rem);
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-size: clamp(0.9rem, 1.4vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .endless-title .endless-glow {
-  font-family: Outfit, 'Space Grotesk', sans-serif;
-  font-size: clamp(1.55rem, 4.5vw, 3.7rem);
-  font-weight: 800;
-  letter-spacing: 0.01em;
-  line-height: 0.95;
+  font-family: 'Space Grotesk', 'Outfit', sans-serif;
+  font-size: clamp(2.1rem, 5.2vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
   text-transform: uppercase;
-  text-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 0 32px rgba(255, 255, 255, 0.55), 0 0 72px rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  text-shadow: none;
 }
 
 .endless-definition {
@@ -139,7 +141,7 @@ const css = `
   font-size: clamp(1.05rem, 2.2vw, 1.8rem);
   font-weight: 500;
   line-height: 1.65;
-  text-shadow: 0 0 22px rgba(255, 255, 255, 0.18);
+  text-shadow: none;
   opacity: 0;
   visibility: hidden;
 }
@@ -303,8 +305,8 @@ export default function Endless() {
       <div className="endless-root">
         <div className="endless-scene" aria-hidden="true">
           <div className="endless-world" ref={worldRef}>
-            {IMAGE_URLS.map((url) => (
-              <div className="endless-plane" key={url}>
+            {IMAGE_URLS.map((url, idx) => (
+              <div className="endless-plane" key={`${url}-${idx}`}>
                 <img src={url} alt="" loading="eager" decoding="async" />
               </div>
             ))}

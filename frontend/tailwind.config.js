@@ -7,6 +7,9 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      maxWidth: {
+        container: "1280px",
+      },
       fontFamily: {
         serif: ['"BBH Bogle"', 'sans-serif'],
         display: ['"BBH Bogle"', 'sans-serif'],
@@ -39,14 +42,14 @@ export default {
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'marquee': 'marquee 60s linear infinite',
+        'marquee': 'marquee var(--duration, 40s) linear infinite',
         'marquee-slow': 'marquee 80s linear infinite',
         'float': 'float 6s ease-in-out infinite',
       },
       keyframes: {
         marquee: {
-          '0%': { transform: 'translateX(0%)' },
-          '100%': { transform: 'translateX(-100%)' },
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(calc(-100% - var(--gap, 1rem)))' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },

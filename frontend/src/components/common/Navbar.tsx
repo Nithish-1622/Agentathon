@@ -1,8 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ArrowRight, Menu, X } from '@/components/ui/google-material-icons';
+import React, { useEffect, useState } from 'react';
+import { LiquidNavbar, NimbusIcons, type LiquidNavItem } from '@/components/ui/liquid-glass-navbar';
 import { useAuth } from '../../context/AuthContext';
-import { EVENT_START_TIME } from './CountdownTimer';
 import './Navbar.css';
 
 interface NavbarProps {
@@ -10,257 +8,85 @@ interface NavbarProps {
   setActiveTab: (tab: string) => void;
 }
 
-interface NavTab {
-  id: string;
-  label: string;
-}
-
-function getTimeLeft() {
-  const remaining = Math.max(0, Math.floor((EVENT_START_TIME - Date.now()) / 1000));
-  const days = Math.floor(remaining / 86400);
-  const hours = Math.floor((remaining % 86400) / 3600);
-  const minutes = Math.floor((remaining % 3600) / 60);
-  const seconds = remaining % 60;
-
-  return {
-    days: String(days).padStart(2, '0'),
-    hours: String(hours).padStart(2, '0'),
-    minutes: String(minutes).padStart(2, '0'),
-    seconds: String(seconds).padStart(2, '0'),
-    hasDays: days > 0,
-  };
+interface NavTabItem extends LiquidNavItem {
+  tabId: string;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
   const { user, isAuthenticated } = useAuth();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [menuVisible, setMenuVisible] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(getTimeLeft);
+  const [isCompact, setIsCompact] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 1220 : false,
+  );
 
-  const navTabs: NavTab[] = [
-    { id: 'home', label: 'Home' },
-    { id: 'event-details', label: 'What is Agentathon' },
-    { id: 'problems-section', label: 'Problem Statements' },
-    { id: 'rules', label: 'Rules & Regulations' },
-    { id: 'process', label: 'Hackathon Timeline' },
-    { id: 'prizes', label: 'Prize Pool' },
-    { id: 'sponsors', label: 'Our Sponsors' },
-    { id: 'faq', label: 'FAQ' },
-    { id: 'contact', label: 'Meet our Crew' },
-    { id: 'student-portal', label: 'Team Portal' },
+  useEffect(() => {
+    const onResize = () => setIsCompact(window.innerWidth < 1220);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const leftItems: NavTabItem[] = [
+    { tabId: 'home', label: 'Home', icon: NimbusIcons.home, fx: 'glow' },
+    { tabId: 'event-details', label: 'About', icon: NimbusIcons.globe, fx: 'spin' },
+    { tabId: 'problems-section', label: 'Problems', icon: NimbusIcons.drop, fx: 'drop' },
+    { tabId: 'rules', label: 'Rules', icon: NimbusIcons.plane, fx: 'plane' },
+    { tabId: 'process', label: 'Timeline', icon: NimbusIcons.globe, fx: 'wave' },
+  ];
+
+  const rightItems: NavTabItem[] = [
+    { tabId: 'prizes', label: 'Prizes', icon: NimbusIcons.drop, fx: 'drop' },
+    { tabId: 'sponsors', label: 'Sponsors', icon: NimbusIcons.globe, fx: 'spin' },
+    { tabId: 'faq', label: 'FAQ', icon: NimbusIcons.drop, fx: 'wave' },
+    { tabId: 'contact', label: 'Crew', icon: NimbusIcons.user, fx: 'pop' },
+    { tabId: 'student-portal', label: 'Portal', icon: NimbusIcons.plane, fx: 'plane' },
     ...(isAuthenticated && user?.role === 'admin'
-      ? [{ id: 'admin-portal', label: 'Admin Panel' }]
+      ? [{ tabId: 'admin-portal', label: 'Admin', icon: NimbusIcons.user, fx: 'glow' as const }]
       : []),
   ];
 
-  useEffect(() => {
-    const intervalId = window.setInterval(() => setTimeLeft(getTimeLeft()), 1000);
-    return () => window.clearInterval(intervalId);
-  }, []);
-
-  useEffect(() => {
-    if (menuOpen || !menuVisible) return;
-    const timeoutId = window.setTimeout(() => setMenuVisible(false), 750);
-    return () => window.clearTimeout(timeoutId);
-  }, [menuOpen, menuVisible]);
-
-  useEffect(() => {
-    const root = containerRef.current;
-    if (!root) return;
-
-    const shapesContainer = root.querySelector<HTMLElement>('.sg-ambient-background-shapes');
-    const menuItems = root.querySelectorAll<HTMLElement>('.sg-menu-list-item[data-shape]');
-    if (!shapesContainer) return;
-
-    const cleanups: Array<() => void> = [];
-
-    menuItems.forEach((item) => {
-      const shapeIndex = item.dataset.shape;
-      const shape = shapesContainer.querySelector<SVGElement>(`.sg-bg-shape-${shapeIndex}`);
-      if (!shape) return;
-
-      const shapeElements = shape.querySelectorAll<SVGElement>('.sg-shape-element');
-      const onEnter = () => {
-        shapesContainer.querySelectorAll('.sg-bg-shape').forEach((element) => {
-          element.classList.remove('active');
-        });
-        shape.classList.add('active');
-        gsap.fromTo(
-          shapeElements,
-          { scale: 0.5, autoAlpha: 0, rotation: -10 },
-          { scale: 1, autoAlpha: 1, rotation: 0, duration: 0.6, stagger: 0.08, ease: 'back.out(1.7)', overwrite: 'auto' },
-        );
-      };
-      const onLeave = () => {
-        gsap.to(shapeElements, {
-          scale: 0.8,
-          autoAlpha: 0,
-          duration: 0.3,
-          ease: 'power2.in',
-          overwrite: 'auto',
-          onComplete: () => shape.classList.remove('active'),
-        });
-      };
-
-      item.addEventListener('mouseenter', onEnter);
-      item.addEventListener('mouseleave', onLeave);
-      cleanups.push(() => {
-        item.removeEventListener('mouseenter', onEnter);
-        item.removeEventListener('mouseleave', onLeave);
-      });
-    });
-
-    return () => {
-      cleanups.forEach((cleanup) => cleanup());
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false);
-    };
-    window.addEventListener('keydown', handleEscape);
-    return () => window.removeEventListener('keydown', handleEscape);
-  }, [menuOpen]);
-
-  const toggleMenu = () => {
-    if (!menuOpen) setMenuVisible(true);
-    setMenuOpen((isOpen) => !isOpen);
-  };
-
-  const selectTab = (tab: NavTab) => {
-    setMenuOpen(false);
-    setActiveTab(tab.id);
-  };
+  const leftActive = leftItems.findIndex((it) => it.tabId === activeTab);
+  const rightActive = rightItems.findIndex((it) => it.tabId === activeTab);
 
   return (
-    <div ref={containerRef} className="sg-navigation">
+    <div className="sg-navigation">
       <header className="sg-site-header">
-        <div className="sg-header-inner">
-          <div className="sg-countdown" aria-label="Time until the event">
-            {timeLeft.hasDays && <span>{timeLeft.days}d&nbsp;</span>}
-            <span>{timeLeft.hours}</span>:<span>{timeLeft.minutes}</span>:<span>{timeLeft.seconds}</span>
-            <span className="sg-countdown-label">TO EVENT</span>
+        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2.5 sm:px-6">
+          {/* Left Half Liquid Glass Navbar */}
+          <div className="flex min-w-0 items-center justify-start">
+            <LiquidNavbar
+              tone="dark"
+              compact={isCompact}
+              active={leftActive >= 0 ? leftActive : -1}
+              items={leftItems}
+              onChange={(idx) => setActiveTab(leftItems[idx].tabId)}
+            />
           </div>
 
+          {/* Center AGENTATHON Logo */}
           <button
             type="button"
-            className="sg-brand"
-            onClick={() => {
-              setMenuOpen(false);
-              setActiveTab('home');
-            }}
+            className="sg-brand mx-2 flex shrink-0 items-center justify-center"
+            onClick={() => setActiveTab('home')}
             aria-label="AI Agentathon home"
           >
             <img
               src="/images/agentathon-logo.png"
               alt="AI Agentathon"
-              className="h-7 w-auto object-contain sm:h-8"
+              className="h-6 w-auto object-contain sm:h-8"
             />
           </button>
 
-          <div className="sg-header-actions">
-            <button
-              type="button"
-              className={`sg-menu-toggle${menuOpen ? ' is-open' : ''}`}
-              onClick={toggleMenu}
-              aria-expanded={menuOpen}
-              aria-controls="agentathon-navigation-menu"
-              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            >
-              <span>{menuOpen ? 'Close' : 'Explore'}</span>
-              {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-            </button>
+          {/* Right Half Liquid Glass Navbar */}
+          <div className="flex min-w-0 items-center justify-end">
+            <LiquidNavbar
+              tone="dark"
+              compact={isCompact}
+              active={rightActive >= 0 ? rightActive : -1}
+              items={rightItems}
+              onChange={(idx) => setActiveTab(rightItems[idx].tabId)}
+            />
           </div>
         </div>
       </header>
-
-      <div
-        className="sg-nav-overlay-wrapper"
-        data-nav={menuOpen ? 'open' : 'closed'}
-        aria-hidden={!menuOpen}
-      >
-        <button
-          type="button"
-          className="sg-menu-overlay"
-          onClick={() => setMenuOpen(false)}
-          tabIndex={menuOpen ? 0 : -1}
-          aria-label="Close navigation menu"
-        />
-        <nav id="agentathon-navigation-menu" className="sg-menu-content" aria-label="Main navigation">
-          <div className="sg-menu-bg" aria-hidden="true">
-            <div className="sg-backdrop-layer sg-backdrop-first" />
-            <div className="sg-backdrop-layer sg-backdrop-second" />
-            <div className="sg-backdrop-layer sg-backdrop-third" />
-            <div className="sg-ambient-background-shapes">
-              <svg className="sg-bg-shape sg-bg-shape-1" viewBox="0 0 400 400" fill="none">
-                <circle className="sg-shape-element" cx="80" cy="120" r="40" fill="rgba(220,38,38,.32)" />
-                <circle className="sg-shape-element" cx="300" cy="80" r="60" fill="rgba(239,68,68,.24)" />
-                <circle className="sg-shape-element" cx="200" cy="300" r="80" fill="rgba(255,255,255,.12)" />
-              </svg>
-              <svg className="sg-bg-shape sg-bg-shape-2" viewBox="0 0 400 400" fill="none">
-                <path className="sg-shape-element" d="M0 200 Q100 100 200 200 T400 200" stroke="rgba(220,38,38,.3)" strokeWidth="60" />
-                <path className="sg-shape-element" d="M0 280 Q100 180 200 280 T400 280" stroke="rgba(255,255,255,.14)" strokeWidth="40" />
-              </svg>
-              <svg className="sg-bg-shape sg-bg-shape-3" viewBox="0 0 400 400" fill="none">
-                {Array.from({ length: 16 }, (_, index) => (
-                  <circle
-                    key={index}
-                    className="sg-shape-element"
-                    cx={50 + (index % 4) * 100}
-                    cy={50 + Math.floor(index / 4) * 100}
-                    r={index % 3 === 0 ? 11 : 7}
-                    fill="rgba(220,38,38,.35)"
-                  />
-                ))}
-              </svg>
-              <svg className="sg-bg-shape sg-bg-shape-4" viewBox="0 0 400 400" fill="none">
-                <path className="sg-shape-element" d="M100 100 Q150 50 200 100 Q250 150 200 200 Q150 250 100 200 Q50 150 100 100Z" fill="rgba(220,38,38,.28)" />
-                <path className="sg-shape-element" d="M250 200 Q300 150 350 200 Q400 250 350 300 Q300 350 250 300 Q200 250 250 200Z" fill="rgba(255,255,255,.12)" />
-              </svg>
-              <svg className="sg-bg-shape sg-bg-shape-5" viewBox="0 0 400 400" fill="none">
-                <line className="sg-shape-element" x1="0" y1="100" x2="300" y2="400" stroke="rgba(220,38,38,.3)" strokeWidth="30" />
-                <line className="sg-shape-element" x1="100" y1="0" x2="400" y2="300" stroke="rgba(239,68,68,.24)" strokeWidth="25" />
-                <line className="sg-shape-element" x1="200" y1="0" x2="400" y2="200" stroke="rgba(255,255,255,.14)" strokeWidth="20" />
-              </svg>
-            </div>
-          </div>
-
-          <div className="sg-menu-content-wrapper">
-            <div className="sg-menu-heading" data-menu-fade>
-              <span>AI AGENTATHON · 2027</span>
-              <span>Navigate</span>
-            </div>
-            <ul className="sg-menu-list">
-              {navTabs.map((tab, index) => (
-                <li
-                  key={tab.id}
-                  className="sg-menu-list-item"
-                  data-shape={(index % 5) + 1}
-                >
-                  <button
-                    type="button"
-                    className={`sg-nav-link${activeTab === tab.id ? ' is-active' : ''}`}
-                    onClick={() => selectTab(tab)}
-                    tabIndex={menuOpen ? 0 : -1}
-                    style={{ transitionDelay: menuOpen ? `${0.32 + index * 0.045}s` : '0s' }}
-                  >
-                    <span className="sg-nav-link-index">{String(index + 1).padStart(2, '0')}</span>
-                    <span className="sg-nav-link-text">{tab.label}</span>
-                    <ArrowRight aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <div className="sg-menu-footer" data-menu-fade>
-              <span>Build Agents, Create Impact</span>
-              <span>Explore the event <span aria-hidden="true">↗</span></span>
-            </div>
-          </div>
-        </nav>
-      </div>
     </div>
   );
 };
