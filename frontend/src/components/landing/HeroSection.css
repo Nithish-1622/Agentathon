@@ -1,0 +1,188 @@
+.orb-hero {
+  --header-height: 67px;
+  position: relative;
+  height: 270svh;
+  background: #000;
+  color: #fff;
+}
+
+.orb-hero__stage {
+  --assemble: 0;
+  --timer-reveal: 0;
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+}
+
+.orb-hero__film {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(86% - 35% * var(--assemble));
+  overflow: hidden;
+}
+
+.orb-hero__film video {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: auto;
+  width: min(177.78cqh, 155vw);
+  max-width: none;
+  transform: translate(-71%, -50%) scale(calc(0.86 - 0.32 * var(--assemble)));
+  transform-origin: 71% center;
+  mask-image: linear-gradient(to bottom, transparent, black 7%, black 92%, transparent),
+              linear-gradient(to right, transparent, black 7%, black 92%, transparent);
+  mask-composite: intersect;
+}
+
+.orb-hero__idle {
+  opacity: var(--idle-opacity, 1);
+  pointer-events: none;
+}
+
+.orb-hero__running {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease-in-out;
+}
+
+.orb-hero__running[data-playing='true'] {
+  opacity: 1;
+}
+
+.orb-hero__title {
+  position: absolute;
+  inset: 51% 0 34%;
+  display: grid;
+  place-items: center;
+  padding-inline: 5%;
+}
+
+.orb-hero__title svg {
+  max-height: 13cqh;
+}
+
+.orb-hero__title svg > g[fill="#ffffff"] > text:nth-child(-n + 2) {
+  fill: #dc2626;
+}
+
+.orb-hero__title svg > g[stroke="#ffffff"] > text:nth-child(-n + 2) {
+  stroke: #dc2626;
+}
+
+.orb-hero__gif,
+.orb-hero__gif-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The SVG clip provides the exact letter shapes for the GIF. */
+.orb-hero__gif-fill {
+  background-clip: border-box;
+  color: transparent;
+  position: relative;
+  isolation: isolate;
+  opacity: 0;
+}
+
+.orb-hero__gif-fill[data-loaded='true'] {
+  animation: orb-word-fill-in 1.2s ease-in-out both;
+}
+
+/* Colorize the GIF's moving highlights, then uncover the same frames in purple. */
+.orb-hero__gif-fill[data-loaded='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #dc2626;
+  mix-blend-mode: color;
+  animation: orb-release-crimson 3.4s ease-in-out both;
+}
+
+@keyframes orb-release-crimson {
+  0%, 32% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* The parent glyph clip keeps the extra red stroke entirely inside AI. */
+.orb-hero__title [data-completed-word='AI'] .stroke-draw-inner-edge {
+  stroke: #dc2626;
+  stroke-width: 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-hero__gif { display: none; }
+}
+
+/* The finished SVG letters clip this fill to their original outlines. */
+.orb-hero__word-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  animation: orb-word-fill-in 1.8s ease-in-out both;
+}
+
+.orb-hero__word-fill > span,
+.orb-hero__word-fill .groot-orb {
+  mix-blend-mode: normal;
+}
+
+.orb-hero__word-fill .groot-orb {
+  width: 46%;
+  height: 185%;
+}
+
+@keyframes orb-word-fill-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.orb-hero__timer {
+  position: absolute;
+  inset: 66% 0 auto;
+  opacity: var(--timer-reveal);
+  transform: translateY(calc(1rem * (1 - var(--timer-reveal))));
+}
+
+.orb-hero__cue {
+  position: absolute;
+  bottom: 8%;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  color: #a3a3a3;
+  font: 600 0.65rem 'Space Grotesk', sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: calc(1 - var(--assemble) * 4);
+  pointer-events: none;
+}
+
+.orb-hero__cue i {
+  width: 1px;
+  height: 1.75rem;
+  background: #dc2626;
+}
+
+@media (max-width: 760px) {
+  .orb-hero__film video { width: min(177.78cqh, 195vw); }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .orb-hero__timer { inset-block-start: 64%; transform: scale(0.72); transform-origin: top; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-hero__word-fill { animation: none; }
+  .orb-hero__running { display: none; }
+  .orb-hero__idle { display: none; }
+  .orb-hero { height: auto; }
+  .orb-hero__stage { --assemble: 1; --timer-reveal: 1; position: relative; top: 0; }
+}
+
