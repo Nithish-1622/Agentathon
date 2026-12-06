@@ -1,0 +1,201 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Agentathon Full-Stack API",
+    "version": "1.0.0",
+    "description": "REST API for Agentathon team submissions, private file uploads, admin review, payment verification, and SMTP email notifications."
+  },
+  "servers": [
+    { "url": "/api/agentathon", "description": "Default Agentathon API Base" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "cookieAuth": { "type": "apiKey", "in": "cookie", "name": "agentathon_access_token" },
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" },
+      "csrfToken": { "type": "apiKey", "in": "header", "name": "X-CSRF-Token" }
+    }
+  },
+  "paths": {
+    "/config": {
+      "get": {
+        "tags": ["Public"],
+        "summary": "Fetch public event and payment configuration",
+        "responses": { "200": { "description": "Public event configuration" } }
+      }
+    },
+    "/problem-statements": {
+      "get": {
+        "tags": ["Public"],
+        "summary": "Fetch active problem statements",
+        "responses": { "200": { "description": "List of active problem statements" } }
+      }
+    },
+    "/register": {
+      "post": {
+        "tags": ["Public"],
+        "summary": "Submit complete team and project registration",
+        "requestBody": {
+          "required": true,
+          "content": { "multipart/form-data": { "schema": { "type": "object" } } }
+        },
+        "responses": {
+          "201": { "description": "Team submitted successfully with generated AG101+ Team ID" },
+          "200": { "description": "Idempotent replay returned existing submission" },
+          "409": { "description": "Duplicate registration" },
+          "413": { "description": "Uploaded file exceeds size limit" },
+          "415": { "description": "Unsupported file type or signature mismatch" },
+          "422": { "description": "Validation or business rule failure" }
+        }
+      }
+    },
+    "/admin": {
+      "get": {
+        "tags": ["Admin Auth"],
+        "summary": "Hidden admin entry point (redirects to dashboard or login)",
+        "responses": { "302": { "description": "Redirect to frontend admin route" } }
+      }
+    },
+    "/admin/login": {
+      "post": {
+        "tags": ["Admin Auth"],
+        "summary": "Admin login with rate limiting",
+        "responses": { "200": { "description": "Authenticated admin session" }, "401": { "description": "Invalid credentials" }, "403": { "description": "Not an active admin" }, "429": { "description": "Rate limited" } }
+      }
+    },
+    "/admin/refresh": {
+      "post": {
+        "tags": ["Admin Auth"],
+        "summary": "Refresh admin session cookies",
+        "responses": { "200": { "description": "Refreshed session" }, "401": { "description": "Invalid refresh token" } }
+      }
+    },
+    "/admin/logout": {
+      "post": {
+        "tags": ["Admin Auth"],
+        "summary": "Logout admin session",
+        "security": [{ "cookieAuth": [], "csrfToken": [] }],
+        "responses": { "200": { "description": "Logged out" } }
+      }
+    },
+    "/admin/me": {
+      "get": {
+        "tags": ["Admin Auth"],
+        "summary": "Get authenticated admin details",
+        "security": [{ "cookieAuth": [] }, { "bearerAuth": [] }],
+        "responses": { "200": { "description": "Admin profile" }, "401": { "description": "Unauthorized" }, "403": { "description": "Forbidden" } }
+      }
+    },
+    "/admin/dashboard": {
+      "get": {
+        "tags": ["Admin Management"],
+        "summary": "Get real-time dashboard statistics",
+        "security": [{ "cookieAuth": [] }, { "bearerAuth": [] }],
+        "responses": { "200": { "description": "Dashboard metrics" } }
+      }
+    },
+    "/admin/teams": {
+      "get": {
+        "tags": ["Admin Management"],
+        "summary": "List registered teams with search, filters, sorting, and pagination",
+        "security": [{ "cookieAuth": [] }, { "bearerAuth": [] }],
+        "responses": { "200": { "description": "Paginated teams" } }
+      }
+    },
+    "/admin/teams/export": {
+      "get": {
+        "tags": ["Admin Management"],
+        "summary": "Export filtered teams as formula-safe CSV",
+        "security": [{ "cookieAuth": [] }, { "bearerAuth": [] }],
+        "responses": { "200": { "description": "CSV download" } }
+      }
+    },
+    "/admin/teams/{id}": {
+      "get": {
+        "tags": ["Admin Management"],
+        "summary": "Get complete team details",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
+        "security": [{ "cookieAuth": [] }, { "bearerAuth": [] }],
+        "responses": { "200": { "description": "Team details" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/admin/teams/{id}/files": {
+      "get": {
+        "tags": ["Admin Management"],
+        "summary": "Generate short-lived signed URLs for payment screenshot and PPT PDF",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
+        "security": [{ "cookieAuth": [] }, { "bearerAuth": [] }],
+        "responses": { "200": { "description": "Signed URLs" } }
+      }
+    },
+    "/admin/teams/{id}/payment/verify": {
+      "patch": {
+        "tags": ["Admin Management"],
+        "summary": "Verify team payment",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
+        "security": [{ "cookieAuth": [], "csrfToken": [] }],
+        "responses": { "200": { "description": "Payment verified" } }
+      }
+    },
+    "/admin/teams/{id}/payment/invalidate": {
+      "patch": {
+        "tags": ["Admin Management"],
+        "summary": "Mark team payment as invalid",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
+        "security": [{ "cookieAuth": [], "csrfToken": [] }],
+        "responses": { "200": { "description": "Payment invalidated" } }
+      }
+    },
+    "/admin/teams/{id}/approve": {
+      "patch": {
+        "tags": ["Admin Management"],
+        "summary": "Approve pending team (requires verified payment)",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
+        "security": [{ "cookieAuth": [], "csrfToken": [] }],
+        "responses": { "200": { "description": "Team approved" }, "409": { "description": "Terminal status conflict" }, "422": { "description": "Payment not verified" } }
+      }
+    },
+    "/admin/teams/{id}/reject": {
+      "patch": {
+        "tags": ["Admin Management"],
+        "summary": "Reject pending team with required rejection reason",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
+        "security": [{ "cookieAuth": [], "csrfToken": [] }],
+        "responses": { "200": { "description": "Team rejected" }, "409": { "description": "Terminal status conflict" } }
+      }
+    },
+    "/admin/teams/{id}/notes": {
+      "patch": {
+        "tags": ["Admin Management"],
+        "summary": "Update internal admin notes",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
+        "security": [{ "cookieAuth": [], "csrfToken": [] }],
+        "responses": { "200": { "description": "Notes updated" } }
+      }
+    },
+    "/admin/emails": {
+      "get": {
+        "tags": ["Admin Management"],
+        "summary": "View email notification logs",
+        "security": [{ "cookieAuth": [] }, { "bearerAuth": [] }],
+        "responses": { "200": { "description": "Paginated email logs" } }
+      }
+    },
+    "/admin/emails/{id}/retry": {
+      "post": {
+        "tags": ["Admin Management"],
+        "summary": "Manually retry failed or queued email",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
+        "security": [{ "cookieAuth": [], "csrfToken": [] }],
+        "responses": { "200": { "description": "Email requeued" } }
+      }
+    },
+    "/admin/audit-logs": {
+      "get": {
+        "tags": ["Admin Management"],
+        "summary": "View admin audit logs",
+        "security": [{ "cookieAuth": [] }, { "bearerAuth": [] }],
+        "responses": { "200": { "description": "Paginated audit logs" } }
+      }
+    }
+  }
+}

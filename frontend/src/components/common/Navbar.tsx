@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ArrowRight, Menu, X } from '@/components/ui/google-material-icons';
-import { useAuth } from '../../context/AuthContext';
 import { EVENT_START_TIME } from './CountdownTimer';
 import './Navbar.css';
 
@@ -32,7 +31,6 @@ function getTimeLeft() {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
-  const { user, isAuthenticated } = useAuth();
   const containerRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuVisible, setMenuVisible] = useState(false);
@@ -49,9 +47,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
     { id: 'faq', label: 'FAQ' },
     { id: 'contact', label: 'Meet our Crew' },
     { id: 'student-portal', label: 'Team Portal' },
-    ...(isAuthenticated && user?.role === 'admin'
-      ? [{ id: 'admin-portal', label: 'Admin Panel' }]
-      : []),
   ];
 
   useEffect(() => {
