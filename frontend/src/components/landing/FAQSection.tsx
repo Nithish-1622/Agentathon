@@ -69,17 +69,12 @@ const faqItems: FAQItem[] = [
 ];
 
 export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
-  const [expandedItems, setExpandedItems] = useState<Set<string>>(() => new Set());
+  const [expandedItem, setExpandedItem] = useState<string | null>(null);
   const splitAt = Math.ceil(faqItems.length / 2);
   const columns = [faqItems.slice(0, splitAt), faqItems.slice(splitAt)];
 
   const toggleItem = (id: string) => {
-    setExpandedItems((current) => {
-      const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+    setExpandedItem((current) => (current === id ? null : id));
   };
 
   return (
@@ -99,9 +94,17 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
             Got questions?
             <span aria-hidden="true" className="h-px w-5 bg-red-600" />
           </p>
-          <h2 className="flex justify-center gap-1 text-5xl font-black uppercase leading-none tracking-[-0.06em] sm:text-6xl">
+          <h2
+            className="flex items-center justify-center gap-1 text-5xl font-normal uppercase leading-none tracking-[-0.02em] sm:text-6xl"
+            style={{ fontFamily: "'BBH Bartle', sans-serif" }}
+          >
             <span>F</span>
-            <span className="text-red-600">A</span>
+            <img
+              src="/images/agentathon-a-logo.png"
+              alt=""
+              aria-hidden="true"
+              className="h-[0.8em] w-[0.8em] object-contain"
+            />
             <span>Q</span>
           </h2>
         </header>
@@ -111,7 +114,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
             <div key={columnIndex} className="flex flex-col gap-2 sm:gap-3">
               {column.map((item, itemIndex) => {
                 const itemNumber = columnIndex === 0 ? itemIndex + 1 : splitAt + itemIndex + 1;
-                const isExpanded = expandedItems.has(item.id);
+                const isExpanded = expandedItem === item.id;
                 const answerId = `faq-answer-${item.id}`;
 
                 return (
@@ -151,10 +154,16 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
                     </h3>
                     <div
                       id={answerId}
-                      hidden={!isExpanded}
-                      className="px-4 pb-4 pl-[3.25rem] sm:px-5 sm:pb-5 sm:pl-[3.75rem]"
+                      aria-hidden={!isExpanded}
+                      className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
+                        isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
                     >
-                      <p className="max-w-prose text-sm leading-6 text-neutral-400">{item.answer}</p>
+                      <div className="min-h-0 overflow-hidden">
+                        <p className="px-4 pb-4 pl-[3.25rem] text-sm leading-6 text-neutral-400 sm:px-5 sm:pb-5 sm:pl-[3.75rem]">
+                          {item.answer}
+                        </p>
+                      </div>
                     </div>
                   </article>
                 );

@@ -128,14 +128,15 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
       const lin2 = box(6.8, 0.25, 0.4, M.beam);
       lin2.position.set(0, fy + 5.5, z);
       world.add(lin2);
-      const side = i % 2 ? 1 : -1;
-      for (let k = 0; k < 2; k++) {
-        const s = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 5.4), M.shoji);
-        s.position.set(side * 3.05, fy + 2.75, z - 2.2 - k * 2.6);
-        s.rotation.y = (side * Math.PI) / 2;
-        world.add(s);
+      for (const side of [-1, 1]) {
+        for (let k = 0; k < 2; k++) {
+          const s = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 5.4), M.shoji);
+          s.position.set(side * 3.05, fy + 2.75, z - 2.2 - k * 2.6);
+          s.rotation.y = (-side * Math.PI) / 2;
+          world.add(s);
+        }
+        lantern(-side * 2.4, fy + 4.8, z - 5, world);
       }
-      lantern(-side * 2.4, fy + 4.8, z - 5, world);
     }
   }
 
@@ -418,11 +419,100 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   df.position.y = 3.2;
   doorway.add(df);
 
-  /* ---------- timeline gate positions & progress fractions (3D hanging panels removed) ---------- */
-  const nights = NIGHT_GATES.map((n) => ({
-    ...n,
-    pos: routePoint(0, n.fy + 4.35, n.z),
-  }));
+  /* ---------- suspended timeline boards ---------- */
+  const tickerUpdates = [];
+  const createTicker = (gate) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 460;
+    const context = canvas.getContext("2d");
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    if (!context) return { texture, draw: () => {}, animated: false };
+
+    const rows = [
+      { text: gate.what.toUpperCase(), y: 336, font: "800 44px 'Outfit', sans-serif", color: "#ef4444" },
+      { text: gate.at, y: 404, font: "600 28px 'DM Sans', sans-serif", color: "rgba(255,255,255,.9)" },
+    ].filter((row) => row.text);
+    const visibleWidth = canvas.width - 128;
+    const gap = 96;
+    const measuredRows = rows.map((row) => {
+      context.font = row.font;
+      return { ...row, width: context.measureText(row.text).width };
+    });
+    const animated = measuredRows.some((row) => row.width > visibleWidth);
+
+    const draw = (elapsed) => {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.textAlign = "left";
+      context.textBaseline = "alphabetic";
+      measuredRows.forEach((row) => {
+        context.save();
+        context.beginPath();
+        context.rect(64, row.y - 48, visibleWidth, 58);
+        context.clip();
+        context.font = row.font;
+        context.fillStyle = row.color;
+
+        if (row.width <= visibleWidth) {
+          context.fillText(row.text, 64, row.y);
+        } else {
+          const cycle = row.width + gap;
+          let x = 64 - ((elapsed * 92) % cycle);
+          while (x < canvas.width - 64) {
+            context.fillText(row.text, x, row.y);
+            x += cycle;
+          }
+        }
+        context.restore();
+      });
+      texture.needsUpdate = true;
+    };
+
+    draw(0);
+    return { texture, draw, animated };
+  };
+
+  NIGHT_GATES.forEach((gate) => {
+    const board = new THREE.Group();
+    routePoint(0, gate.fy + 6, gate.z, board.position);
+    board.rotation.x = -turnAngle(gate.z);
+
+    const beam = box(7.4, 0.42, 0.55, M.red);
+    board.add(beam);
+    const signFrame = box(6.45, 2.5, 0.2, M.beam);
+    signFrame.position.set(0, -1.3, 0);
+    board.add(signFrame);
+    for (const x of [-2.65, 2.65]) {
+      const hanger = box(0.1, 0.95, 0.12, M.red);
+      hanger.position.set(x, -0.5, 0);
+      board.add(hanger);
+    }
+
+    const plaqueTexture = canvasTex(1024, 460, drawPlaque(gate));
+    const plaqueMaterial = new THREE.MeshBasicMaterial({
+      map: plaqueTexture,
+      side: THREE.DoubleSide,
+    });
+    const plaque = new THREE.Mesh(new THREE.PlaneGeometry(6.15, 2.2), plaqueMaterial);
+    plaque.position.set(0, -1.3, 0.111);
+    board.add(plaque);
+
+    const ticker = createTicker(gate);
+    const tickerMaterial = new THREE.MeshBasicMaterial({
+      map: ticker.texture,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const tickerPlane = new THREE.Mesh(new THREE.PlaneGeometry(6.15, 2.2), tickerMaterial);
+    tickerPlane.position.set(0, -1.3, 0.116);
+    board.add(tickerPlane);
+    tickerUpdates.push(ticker);
+    scene.add(board);
+  });
+
+  const nights = NIGHT_GATES.map((n) => ({ ...n }));
   // where on the scroll (0..1) the camera passes each gate: invert the same easing the camera uses
   const progressAt = (z) => {
     const bu = routeFraction(z);
@@ -535,7 +625,6 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   const clock = new THREE.Clock();
   const fwd = new THREE.Vector3();
   const tmp = new THREE.Vector3();
-  const tmp2 = new THREE.Vector3();
   const smoothstep = THREE.MathUtils.smoothstep;
 
   const frame = () => {
@@ -602,19 +691,21 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
 
     // world motion
     glideRooms(dt);
+    tickerUpdates.forEach((ticker) => {
+      if (ticker.animated) ticker.draw(t);
+    });
     M.lantern.emissiveIntensity = 2 + Math.sin(t * 9) * 0.25 + Math.sin(t * 23) * 0.15 + lv * 1.5;
     M.shoji.emissiveIntensity = 0.42 + lv * 0.3 + shiftKick * 0.15;
     dustMat.size = 0.08 + lv * 0.12;
 
-    // which Night gate are we at?
-    // only a gate still ahead of (or just under) the camera counts; once passed its date goes at once
+    // Leave the next board unobstructed before showing its event text.
     let night = -1;
-    let nearestGate = 1e9;
     for (let i = 0; i < nights.length; i++) {
-      const gd = camera.position.distanceTo(nights[i].pos);
-      if (gd < (i === 0 ? 11 : 13) && gd < nearestGate && p > 0.14 && p < 0.86 && tmp2.subVectors(nights[i].pos, camera.position).dot(fwd) > -3) {
+      const nextGateProgress = nights[i + 1]?.p ?? 0.86;
+      const boardPreviewStart = nextGateProgress - 0.06;
+      if (p >= nights[i].p + 0.006 && p < boardPreviewStart && p < 0.86) {
         night = i;
-        nearestGate = gd;
+        break;
       }
     }
     if (night !== pendingNight) {

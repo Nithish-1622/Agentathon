@@ -7,8 +7,18 @@ import HowItWorks02 from '../ui/how-it-works-02';
 import { TravelCard } from '../ui/card-7';
 import { ParticleTextEffect, TEAM_PARTICLE_ITEMS } from '../ui/particle-text-effect';
 import { PrizePodiumCards } from '../ui/prize-podium-cards';
+import '../ui/prize-podium-cards.css';
+import { TiltedGridHero, type TiltedGridImage } from '../ui/tilted-grid-hero';
 import { TimelineCastle } from './TimelineCastle';
 import { AGENTATHON_PROBLEMS, type AgentathonProblem } from '../../data/problems';
+
+const sponsorPlaceholderImages: TiltedGridImage[] = Array.from(
+  { length: 8 },
+  (_, index) => ({
+    src: '/images/sponsor-placeholder.svg',
+    alt: `Sponsor placeholder ${index + 1}`,
+  }),
+);
 
 const teamFormationRules: React.ReactNode[] = [
   <>
@@ -448,8 +458,30 @@ export const AgentathonDetailsSection: React.FC = () => {
     <TimelineCastle />
 
     {/* 5. Prize Pool */}
-    <section id="prizes" className="scroll-mt-24 border-t border-white/10 bg-black px-5 py-20 sm:px-8">
-      <div className="mx-auto max-w-4xl text-center">
+    <section
+      id="prizes"
+      className="relative isolate scroll-mt-24 overflow-hidden border-t border-white/10 bg-black px-5 py-20 sm:px-8"
+    >
+      <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" aria-hidden="true">
+        {Array.from({ length: 64 }, (_, index) => (
+          <span
+            key={index}
+            className={`prize-confetti ${index % 2 === 0 ? 'prize-confetti--white' : ''} ${
+              index % 4 === 0 ? 'prize-confetti--wide' : ''
+            }`}
+            style={
+              {
+                left: `${(index * 47 + 7) % 100}%`,
+                animationDelay: `${-((index * 13) % 90) / 10}s`,
+                animationDuration: `${5 + (index % 7) * 0.75}s`,
+                '--confetti-drift': `${((index % 5) - 2) * 24}px`,
+                '--confetti-rotation': `${(index % 2 ? 1 : -1) * (360 + index * 23)}deg`,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+      </div>
+      <div className="relative z-10 mx-auto max-w-4xl text-center">
         <h2
           className="text-center text-3xl uppercase tracking-wide text-white sm:text-5xl"
           style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
@@ -478,25 +510,32 @@ export const AgentathonDetailsSection: React.FC = () => {
       </div>
     </section>
 
-    {/* 6. Our Sponsors (Yet to be revealed) */}
+    {/* 6. Our Sponsors */}
     <section id="sponsors" className="scroll-mt-24 border-t border-white/10 bg-black px-5 py-20 sm:px-8">
       <div className="mx-auto max-w-6xl text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-red-500">Our Sponsors</p>
-        <h2 className="mt-3 text-3xl font-bold text-white sm:text-5xl">Yet To Be Revealed</h2>
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-neutral-400">
-          Our industry partners and sponsors supporting AI Agentathon 2027 will be announced soon.
+        <h2
+          className="text-4xl uppercase leading-none tracking-wide text-white sm:text-6xl"
+          style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
+        >
+          Our Sponsors
+        </h2>
+        <TiltedGridHero
+          images={sponsorPlaceholderImages}
+          className="mt-8 h-[300px] w-full sm:h-[360px]"
+          speed={3.5}
+          tileHeight={40}
+          aspectRatio={1}
+          gap={12}
+          axis={50}
+          curve={65}
+          fade={8}
+        />
+        <p
+          className="mt-5 text-2xl font-semibold uppercase tracking-[0.18em] text-white sm:text-4xl"
+          style={{ fontFamily: "'Outfit', sans-serif" }}
+        >
+          Yet To Be Revealed
         </p>
-        <div className="mt-10 grid gap-4 sm:grid-cols-3">
-          {['Title Sponsor', 'Co-Sponsor', 'Community Partner'].map((tier) => (
-            <div
-              key={tier}
-              className="flex min-h-[120px] flex-col items-center justify-center border border-dashed border-white/20 bg-[#121215] p-6"
-            >
-              <span className="text-xs font-bold uppercase tracking-widest text-red-400">{tier}</span>
-              <span className="mt-2 text-sm font-medium text-neutral-400">Yet to be revealed</span>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   </div>

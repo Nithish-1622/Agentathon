@@ -15,6 +15,8 @@ export type LiquidNavItem = {
   icon?: React.ReactNode
   /** the little scene the icon plays when tapped */
   fx?: NimbusFx
+  /** render icon only (e.g. center brand emblem) */
+  hideLabel?: boolean
 }
 
 export type LiquidNavbarProps = {
@@ -572,7 +574,7 @@ export function LiquidNavbar({
                 {it.icon}
               </span>
             )}
-            <span className="nimbus-label">{it.label}</span>
+            {!it.hideLabel && <span className="nimbus-label">{it.label}</span>}
           </>
         )
         return it.href ? (

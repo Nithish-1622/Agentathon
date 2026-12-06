@@ -102,6 +102,11 @@ export const drawPlaque =
     g.strokeRect(26, 26, w - 52, h - 52);
 
     g.textBaseline = "alphabetic";
+    g.textAlign = "left";
+    g.fillStyle = "#fbbf24";
+    g.font = "800 34px 'Outfit', sans-serif";
+    g.fillText("NIGHT " + n.n, 64, 86);
+
     g.textAlign = "right";
     g.fillStyle = "rgba(255,255,255,.35)";
     g.font = "800 54px 'Outfit', sans-serif";
@@ -110,20 +115,15 @@ export const drawPlaque =
     g.textAlign = "left";
     g.fillStyle = "#ffffff";
     g.font = "900 128px 'Outfit', sans-serif";
-    g.fillText(n.day, 64, 234);
-
     const dw = g.measureText(n.day).width;
     g.fillStyle = "#ef4444";
     g.font = "800 44px 'Space Grotesk', sans-serif";
-    g.fillText(n.yr, 64 + dw + 24, 234);
-
+    const yw = g.measureText(n.yr).width;
+    const dateX = (w - dw - 24 - yw) / 2;
+    g.fillStyle = "#ffffff";
+    g.font = "900 128px 'Outfit', sans-serif";
+    g.fillText(n.day, dateX, 234);
     g.fillStyle = "#ef4444";
-    g.font = "800 44px 'Outfit', sans-serif";
-    g.fillText(n.what.toUpperCase(), 64, 336);
-
-    if (n.at) {
-      g.fillStyle = "rgba(255,255,255,.82)";
-      g.font = "600 28px 'DM Sans', sans-serif";
-      g.fillText(n.at, 64, 404);
-    }
+    g.font = "800 44px 'Space Grotesk', sans-serif";
+    g.fillText(n.yr, dateX + dw + 24, 234);
   };
