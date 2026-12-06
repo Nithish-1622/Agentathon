@@ -70,7 +70,7 @@ const triggerConfettiSparkle = () => {
       particleCount: 30,
       spread: 70,
       origin: { y: 0.45, x: 0.5 },
-      colors: ['#c7020e', '#f83844', '#c8102e', '#fbbf24', '#ffffff'],
+      colors: ['#c79602', '#f8c838', '#c89a10', '#fbbf24', '#ffffff'],
     });
   } catch {
     // ignore
@@ -258,7 +258,7 @@ export const FlyingRobotMascot: React.FC = () => {
     <div className="relative flex flex-col items-center">
       {/* Ambient Ion Halo Glow */}
       <div
-        className={`absolute inset-0 -m-5 bg-gradient-to-t from-red-400/35 via-red-300/25 to-transparent blur-2xl rounded-full pointer-events-none transition-all duration-300 ${
+        className={`absolute inset-0 -m-5 bg-gradient-to-t from-gold-400/35 via-gold-300/25 to-transparent blur-2xl rounded-full pointer-events-none transition-all duration-300 ${
           isInFront ? 'scale-125 opacity-100' : 'opacity-70 animate-pulse'
         }`}
       />
@@ -276,22 +276,22 @@ export const FlyingRobotMascot: React.FC = () => {
           alt="VyugamAI Flying AI Robot Mascot"
           className={`h-auto object-contain select-none transition-transform duration-300 ${
             isInFront
-              ? 'w-44 sm:w-52 md:w-60 drop-shadow-[0_25px_35px_rgba(199,2,14,0.45)]'
-              : 'w-28 sm:w-36 md:w-44 drop-shadow-[0_15px_22px_rgba(199,2,14,0.35)]'
+              ? 'w-44 sm:w-52 md:w-60 drop-shadow-[0_25px_35px_rgba(199,150,2,0.45)]'
+              : 'w-28 sm:w-36 md:w-44 drop-shadow-[0_15px_22px_rgba(199,150,2,0.35)]'
           } ${isClickSpinning ? 'rotate-[360deg] scale-110' : ''}`}
         />
 
         {/* Dynamic Dual Jet Flames Beneath Thrusters */}
         <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-6 pointer-events-none">
           <div
-            className={`bg-gradient-to-b from-red-400 via-red-300 to-transparent blur-[2px] transition-all duration-300 ${
+            className={`bg-gradient-to-b from-gold-400 via-gold-300 to-transparent blur-[2px] transition-all duration-300 ${
               flightState === 'arc_sweep_right' || flightState === 'returning_home'
                 ? 'w-4 h-14 scale-y-150 animate-pulse'
                 : 'w-3 h-8 animate-pulse'
             }`}
           />
           <div
-            className={`bg-gradient-to-b from-red-400 via-red-300 to-transparent blur-[2px] transition-all duration-300 ${
+            className={`bg-gradient-to-b from-gold-400 via-gold-300 to-transparent blur-[2px] transition-all duration-300 ${
               flightState === 'arc_sweep_right' || flightState === 'returning_home'
                 ? 'w-4 h-14 scale-y-150 animate-pulse'
                 : 'w-3 h-8 animate-pulse'
@@ -301,7 +301,7 @@ export const FlyingRobotMascot: React.FC = () => {
 
         {/* Dynamic Motion Blur Stream Trail (Active while sweeping left-to-right & returning) */}
         {(flightState === 'arc_sweep_right' || flightState === 'returning_home') && (
-          <div className="absolute top-1/2 -left-8 -translate-y-1/2 w-20 h-1 bg-gradient-to-l from-red-400/80 to-transparent blur-xs pointer-events-none" />
+          <div className="absolute top-1/2 -left-8 -translate-y-1/2 w-20 h-1 bg-gradient-to-l from-gold-400/80 to-transparent blur-xs pointer-events-none" />
         )}
       </div>
     </div>
@@ -325,14 +325,14 @@ export const FlyingRobotMascot: React.FC = () => {
                   : 'opacity-0 translate-y-2 scale-90 pointer-events-none'
               }`}
             >
-              <div className="relative bg-white/95 backdrop-blur-md border-2 border-red-400 text-[#111111] px-4 py-2.5 rounded-none shadow-xl shadow-red-500/15">
+              <div className="relative bg-white/95 backdrop-blur-md border-2 border-gold-400 text-[#111111] px-4 py-2.5 rounded-none shadow-xl shadow-gold-500/15">
                 <div className="flex items-start gap-2">
-                  <Sparkles className="w-4 h-4 text-red-500 shrink-0 mt-0.5 animate-spin" style={{ animationDuration: '4s' }} />
+                  <Sparkles className="w-4 h-4 text-gold-500 shrink-0 mt-0.5 animate-spin" style={{ animationDuration: '4s' }} />
                   <p className="text-xs sm:text-sm font-bold leading-snug">
                     {ROBOT_TIPS[currentTipIdx]}
                   </p>
                 </div>
-                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r-2 border-b-2 border-red-400 rotate-45" />
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r-2 border-b-2 border-gold-400 rotate-45" />
               </div>
             </div>
 
@@ -345,7 +345,7 @@ export const FlyingRobotMascot: React.FC = () => {
               {renderRobotVisual(false)}
 
               {/* Hover Badge */}
-              <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity bg-[#111111] text-red-300 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-none border border-red-500 shadow-md">
+              <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity bg-[#111111] text-gold-300 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-none border border-gold-500 shadow-md">
                 CLICK FOR TIPS
               </div>
             </div>
@@ -354,7 +354,7 @@ export const FlyingRobotMascot: React.FC = () => {
             <div className="flex items-center gap-1.5 mt-3 bg-white/90 backdrop-blur-md border border-slate-300/80 p-1.5 rounded-none shadow-sm">
               <button
                 onClick={() => launchFlightSequence(true)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold text-white bg-[#c8102e] hover:bg-red-700 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold text-white bg-[#c89a10] hover:bg-gold-700 transition-colors cursor-pointer"
                 title="Replay: Fly left to right rotation, come to front, say hi, come back home!"
               >
                 <RotateCcw className="w-3 h-3 animate-spin" style={{ animationDuration: '10s' }} />
@@ -363,7 +363,7 @@ export const FlyingRobotMascot: React.FC = () => {
 
               <button
                 onClick={handleDockedRobotClick}
-                className="p-1.5 text-slate-600 hover:text-red-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                className="p-1.5 text-slate-600 hover:text-gold-600 hover:bg-slate-100 transition-colors cursor-pointer"
                 title="Next Tip"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
@@ -371,7 +371,7 @@ export const FlyingRobotMascot: React.FC = () => {
 
               <button
                 onClick={playCuteRobotChime}
-                className="p-1.5 text-slate-600 hover:text-red-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                className="p-1.5 text-slate-600 hover:text-gold-600 hover:bg-slate-100 transition-colors cursor-pointer"
                 title="Play Chime"
               >
                 <Volume2 className="w-3.5 h-3.5" />
@@ -399,12 +399,12 @@ export const FlyingRobotMascot: React.FC = () => {
                     : 'opacity-0 translate-y-4 scale-80 pointer-events-none'
                 }`}
               >
-                <div className="relative bg-white/95 backdrop-blur-lg border-2 border-red-400 text-[#111111] px-5 py-3.5 rounded-none shadow-2xl shadow-red-500/30">
+                <div className="relative bg-white/95 backdrop-blur-lg border-2 border-gold-400 text-[#111111] px-5 py-3.5 rounded-none shadow-2xl shadow-gold-500/30">
                   <div className="flex items-start gap-3">
                     <span className="text-3xl animate-bounce">👋</span>
                     <div className="flex-1">
-                      <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold tracking-widest text-[#c8102e] uppercase mb-0.5">
-                        <Sparkles className="w-3 h-3 text-red-500" />
+                      <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold tracking-widest text-[#c89a10] uppercase mb-0.5">
+                        <Sparkles className="w-3 h-3 text-gold-500" />
                         <span>Vyu-Bot &bull; AI Companion</span>
                       </div>
                       <p className="text-sm sm:text-base font-extrabold text-[#111111] leading-snug">
@@ -416,7 +416,7 @@ export const FlyingRobotMascot: React.FC = () => {
                       
                       <button
                         onClick={handleSkipToOriginalPlace}
-                        className="mt-2 text-[10px] font-mono font-bold text-red-600 hover:text-red-800 tracking-wider inline-flex items-center gap-1 uppercase cursor-pointer"
+                        className="mt-2 text-[10px] font-mono font-bold text-gold-600 hover:text-gold-800 tracking-wider inline-flex items-center gap-1 uppercase cursor-pointer"
                       >
                         <span>[Skip & Return to Corner]</span>
                         <ArrowRight className="w-3 h-3" />
@@ -425,7 +425,7 @@ export const FlyingRobotMascot: React.FC = () => {
                   </div>
 
                   {/* Speech pointer */}
-                  <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-r-2 border-b-2 border-red-400 rotate-45" />
+                  <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-r-2 border-b-2 border-gold-400 rotate-45" />
                 </div>
               </div>
 

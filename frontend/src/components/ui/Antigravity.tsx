@@ -50,7 +50,7 @@ const AntigravityInner: React.FC<Omit<AntigravityProps, 'className' | 'style'>> 
   waveAmplitude = 1,
   particleSize = 2,
   lerpSpeed = 0.1,
-  color = '#ff9fa5',
+  color = '#ffe79f',
   autoAnimate = false,
   particleVariance = 1,
   rotationSpeed = 0,

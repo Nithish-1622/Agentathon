@@ -3,7 +3,7 @@ import { RobotHero } from './robot-hero';
 const settings = {
   color: "#c4c4c4",
   scale: 1,
-  pantallaColor: "#c8102e",
+  pantallaColor: "#c89a10",
   pantallaBrillo: 1.2,
   blinkCycle: 3.0,
   metalness: 0.0,

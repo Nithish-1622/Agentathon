@@ -18,26 +18,26 @@ export default {
       },
       colors: {
         brand: {
-          50: '#fef2f2',
-          100: '#fee2e2',
-          200: '#fecaca',
-          300: '#fca5a5',
-          400: '#f87171',
-          500: '#ef4444',
-          600: '#dc2626',
-          700: '#b91c1c',
-          800: '#991b1b',
-          900: '#7f1d1d',
-          950: '#450a0a',
+          50: '#fefbf2',
+          100: '#fef7e2',
+          200: '#fef1ca',
+          300: '#fce6a5',
+          400: '#f8d671',
+          500: '#efc444',
+          600: '#dcae26',
+          700: '#b9921c',
+          800: '#997a1b',
+          900: '#7f661d',
+          950: '#45360a',
         },
         vyugam: {
-          orange: '#c8102e',
+          orange: '#c89a10',
           blue: '#111111',
           navy: '#111111',
-          accent: '#c8102e',
-          gold: '#c8102e',
-          emerald: '#c8102e',
-          rose: '#c8102e'
+          accent: '#c89a10',
+          gold: '#c89a10',
+          emerald: '#c89a10',
+          rose: '#c89a10'
         }
       },
       animation: {

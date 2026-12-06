@@ -35,7 +35,7 @@ export function TestimonialCard({
         "flex flex-col rounded-xl border border-white/10 border-t-white/20",
         "bg-gradient-to-b from-white/[0.06] to-white/[0.02]",
         "p-5 text-start sm:p-6",
-        "hover:border-red-500/40 hover:from-red-950/30 hover:to-white/[0.03]",
+        "hover:border-gold-500/40 hover:from-gold-950/30 hover:to-white/[0.03]",
         "w-[300px] shrink-0 sm:w-[330px]",
         "transition-colors duration-300",
         className,
@@ -50,7 +50,7 @@ export function TestimonialCard({
           <h3 className="text-sm font-semibold leading-none text-white sm:text-base">
             {author.name}
           </h3>
-          <p className="mt-1 text-xs font-medium text-red-400">
+          <p className="mt-1 text-xs font-medium text-gold-400">
             {author.handle}
           </p>
         </div>

@@ -15,7 +15,7 @@ export const ContactSection: React.FC = () => {
         >
           MEET OUR{' '}
           <span
-            className="text-[#dc2626]"
+            className="text-[#dcae26]"
             style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
           >
             CREW
@@ -29,15 +29,15 @@ export const ContactSection: React.FC = () => {
             {/* Email */}
             <a
               href="mailto:ai.agentathon@gmail.com"
-              className="group flex items-center justify-between gap-4 border-b border-white/15 pb-6 transition-colors hover:border-red-500/60"
+              className="group flex items-center justify-between gap-4 border-b border-white/15 pb-6 transition-colors hover:border-gold-500/60"
             >
               <span
-                className="truncate text-xl font-bold tracking-tight text-white transition-colors group-hover:text-red-400 sm:text-3xl"
+                className="truncate text-xl font-bold tracking-tight text-white transition-colors group-hover:text-gold-400 sm:text-3xl"
                 style={{ fontFamily: "'Outfit', sans-serif" }}
               >
                 ai.agentathon@gmail.com
               </span>
-              <ArrowUpRight className="h-6 w-6 shrink-0 text-white/75 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-red-400" />
+              <ArrowUpRight className="h-6 w-6 shrink-0 text-white/75 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-400" />
             </a>
 
             {/* Shamil SJ Phone Number */}
@@ -47,7 +47,7 @@ export const ContactSection: React.FC = () => {
               </p>
               <a
                 href="tel:+919345812183"
-                className="mt-2 inline-block text-lg font-bold tracking-tight text-white transition-colors hover:text-red-400 sm:text-xl"
+                className="mt-2 inline-block text-lg font-bold tracking-tight text-white transition-colors hover:text-gold-400 sm:text-xl"
                 style={{ fontFamily: "'Outfit', sans-serif" }}
               >
                 +91 93458 12183
@@ -70,7 +70,7 @@ export const ContactSection: React.FC = () => {
                   href="https://maps.google.com/?q=Sri+Eshwar+College+of+Engineering+Coimbatore"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-red-400 transition-colors hover:text-white"
+                  className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-400 transition-colors hover:text-white"
                 >
                   Open in Maps <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
@@ -92,7 +92,7 @@ export const ContactSection: React.FC = () => {
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 transition-colors hover:text-red-400"
+                        className="inline-flex items-center gap-1.5 transition-colors hover:text-gold-400"
                       >
                         <span>{item.label}</span>
                         <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
@@ -109,7 +109,7 @@ export const ContactSection: React.FC = () => {
             className="rounded-xl border border-white/15 bg-gradient-to-b from-[#14090c] to-[#0b0b0e] p-7 shadow-[0_24px_60px_rgba(0,0,0,0.65)] sm:p-8"
             style={{ fontFamily: "'DM Sans', sans-serif" }}
           >
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-red-500">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-500">
               Register
             </p>
             <h3
@@ -146,7 +146,7 @@ export const ContactSection: React.FC = () => {
 
             <a
               href="#problems-section"
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-[#dc2626] px-5 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_0_24px_rgba(220,38,38,0.4)] transition-colors hover:bg-red-500"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-[#dcae26] px-5 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_0_24px_rgba(220,174,38,0.4)] transition-colors hover:bg-gold-500"
             >
               <span>Register for Agentathon</span>
               <ArrowUpRight className="h-4 w-4" />

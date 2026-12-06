@@ -4,9 +4,9 @@
   width: 6px;
   height: 14px;
   border-radius: 1px;
-  background: #dc2626;
+  background: #dcae26;
   opacity: 0;
-  box-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
+  box-shadow: 0 0 12px rgba(239, 196, 68, 0.7);
   animation-name: prize-confetti-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -15,7 +15,7 @@
 .prize-confetti:nth-child(3n) {
   width: 5px;
   height: 10px;
-  background: #b91c1c;
+  background: #b9921c;
 }
 
 .prize-confetti--white {

@@ -14,7 +14,7 @@ interface Spark {
 }
 
 /**
- * Site-wide red mechanical grinding sparks strictly confined to the outer left
+ * Site-wide gold mechanical grinding sparks strictly confined to the outer left
  * and right viewport edges across content divisions (hidden on Hero & 3D Timeline).
  */
 export const EdgeMechanicalSparks: React.FC = () => {
@@ -137,20 +137,20 @@ export const EdgeMechanicalSparks: React.FC = () => {
           continue;
         }
 
-        // Tail streak in deep/bright crimson red
+        // Tail streak in deep and bright gold
         ctx.strokeStyle =
           t > 0.65
-            ? `rgba(255, 68, 68, ${0.85 * t})`
-            : `rgba(185, 28, 28, ${0.75 * t})`;
+            ? `rgba(255, 208, 68, ${0.85 * t})`
+            : `rgba(185, 146, 28, ${0.75 * t})`;
         ctx.lineWidth = s.width * (0.6 + 0.7 * t);
         ctx.beginPath();
         ctx.moveTo(s.px - s.vx * 0.65, s.py - s.vy * 0.65);
         ctx.lineTo(s.x, s.y);
         ctx.stroke();
 
-        // White-hot / bright-red spark tip
+        // White-hot / bright-gold spark tip
         if (t > 0.45 && s.hot > 0.35) {
-          ctx.strokeStyle = `rgba(255, 228, 230, ${0.9 * t})`;
+          ctx.strokeStyle = `rgba(255, 248, 228, ${0.9 * t})`;
           ctx.lineWidth = Math.max(0.7, s.width * 0.48);
           ctx.beginPath();
           ctx.moveTo(s.x - s.vx * 0.2, s.y - s.vy * 0.2);

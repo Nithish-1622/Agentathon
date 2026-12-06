@@ -71,7 +71,7 @@ export const ProblemStatementsTable: React.FC<ProblemStatementsTableProps> = ({
             aria-label="Filter category"
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value as 'All' | 'Software' | 'Hardware')}
-            className="border border-white/20 bg-[#111114] px-3 py-1.5 text-sm font-medium text-white outline-none transition-colors focus:border-red-500"
+            className="border border-white/20 bg-[#111114] px-3 py-1.5 text-sm font-medium text-white outline-none transition-colors focus:border-gold-500"
           >
             <option value="All">All Tracks ({problems.length})</option>
             <option value="Software">Software</option>
@@ -91,7 +91,7 @@ export const ProblemStatementsTable: React.FC<ProblemStatementsTableProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="PS ID, title, track..."
-              className="w-56 border border-white/20 bg-[#111114] py-1.5 pl-8 pr-3 text-sm text-white placeholder:text-neutral-500 outline-none transition-colors focus:border-red-500 sm:w-64"
+              className="w-56 border border-white/20 bg-[#111114] py-1.5 pl-8 pr-3 text-sm text-white placeholder:text-neutral-500 outline-none transition-colors focus:border-gold-500 sm:w-64"
             />
           </div>
         </label>
@@ -113,7 +113,7 @@ export const ProblemStatementsTable: React.FC<ProblemStatementsTableProps> = ({
                 <button
                   type="button"
                   onClick={() => toggleSort('sno')}
-                  className="inline-flex items-center gap-1.5 hover:text-red-400"
+                  className="inline-flex items-center gap-1.5 hover:text-gold-400"
                 >
                   S.No.
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
@@ -125,7 +125,7 @@ export const ProblemStatementsTable: React.FC<ProblemStatementsTableProps> = ({
                 <button
                   type="button"
                   onClick={() => toggleSort('category')}
-                  className="inline-flex items-center gap-1.5 hover:text-red-400"
+                  className="inline-flex items-center gap-1.5 hover:text-gold-400"
                 >
                   Category
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
@@ -135,7 +135,7 @@ export const ProblemStatementsTable: React.FC<ProblemStatementsTableProps> = ({
                 <button
                   type="button"
                   onClick={() => toggleSort('id')}
-                  className="inline-flex items-center gap-1.5 hover:text-red-400"
+                  className="inline-flex items-center gap-1.5 hover:text-gold-400"
                 >
                   PS Number
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
@@ -145,7 +145,7 @@ export const ProblemStatementsTable: React.FC<ProblemStatementsTableProps> = ({
                 <button
                   type="button"
                   onClick={() => toggleSort('submissions')}
-                  className="inline-flex items-center gap-1.5 hover:text-red-400"
+                  className="inline-flex items-center gap-1.5 hover:text-gold-400"
                 >
                   Submitted Count
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
@@ -169,7 +169,7 @@ export const ProblemStatementsTable: React.FC<ProblemStatementsTableProps> = ({
                     delay: Math.min(0.4, 0.06 + idx * 0.055),
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="group transition-colors hover:bg-red-950/20"
+                  className="group transition-colors hover:bg-gold-950/20"
                 >
                   <td className="px-4 py-4 font-semibold text-neutral-400">{ps.sno}</td>
                   <td className="px-4 py-4 text-neutral-300">{ps.organization}</td>
@@ -177,7 +177,7 @@ export const ProblemStatementsTable: React.FC<ProblemStatementsTableProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectProblem(ps)}
-                      className="text-left font-medium text-white transition-colors group-hover:text-red-400 hover:underline"
+                      className="text-left font-medium text-white transition-colors group-hover:text-gold-400 hover:underline"
                     >
                       {ps.title}
                     </button>
@@ -187,13 +187,13 @@ export const ProblemStatementsTable: React.FC<ProblemStatementsTableProps> = ({
                       className={`inline-block px-2.5 py-0.5 text-xs font-semibold ${
                         ps.domain_bucket === 'Hardware'
                           ? 'border border-amber-500/40 bg-amber-500/10 text-amber-300'
-                          : 'border border-red-500/40 bg-red-500/10 text-red-300'
+                          : 'border border-gold-500/40 bg-gold-500/10 text-gold-300'
                       }`}
                     >
                       {ps.domain_bucket}
                     </span>
                   </td>
-                  <td className="px-4 py-4 font-semibold tracking-wide text-red-400">{ps.id}</td>
+                  <td className="px-4 py-4 font-semibold tracking-wide text-gold-400">{ps.id}</td>
                   <td className="px-4 py-4 text-center">
                     <span className="inline-block border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-neutral-200">
                       {ps.submissions_count} / 15 Teams
@@ -206,7 +206,7 @@ export const ProblemStatementsTable: React.FC<ProblemStatementsTableProps> = ({
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
                         isLocked
                           ? 'bg-emerald-600 text-white'
-                          : 'border border-red-500/60 bg-red-600/15 text-red-300 hover:bg-[#dc2626] hover:text-white'
+                          : 'border border-gold-500/60 bg-gold-600/15 text-gold-300 hover:bg-[#dcae26] hover:text-white'
                       }`}
                     >
                       {isLocked ? (

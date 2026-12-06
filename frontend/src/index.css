@@ -5,6 +5,17 @@
   --font-serif: 'Outfit', sans-serif;
   --font-heading: 'Space Grotesk', sans-serif;
   --font-mono: 'DM Sans', sans-serif;
+  --color-gold-50: #fffbeb;
+  --color-gold-100: #fef3c7;
+  --color-gold-200: #fde68a;
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #eab308;
+  --color-gold-600: #d4af37;
+  --color-gold-700: #b8860b;
+  --color-gold-800: #9c6f00;
+  --color-gold-900: #7a5a00;
+  --color-gold-950: #4a3600;
   --color-ns-muted: var(--ns-muted);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
@@ -23,12 +34,12 @@
   --background: #ffffff;
   --ns-muted: #64748b;
   --dr-bg-0: #ffffff;
-  --dr-bg-1: #fff1f2;
-  --dr-bg-2: #fee2e2;
-  --dr-calm: #f7555f;
-  --dr-mid: #c2151f;
-  --dr-hot: #b91c1c;
-  --dr-core: #991b1b;
+  --dr-bg-1: #fffcf1;
+  --dr-bg-2: #fef7e2;
+  --dr-calm: #f7ce55;
+  --dr-mid: #c29715;
+  --dr-hot: #b9921c;
+  --dr-core: #997a1b;
   --dr-vignette: 0;
   --dr-grain: 0;
   --dr-bloom-blur: 8px;
@@ -146,15 +157,15 @@ h1, h1 * {
   background: #94a3b8;
 }
 
-/* VyugamAI red, black, and white theme utilities */
+/* VyugamAI gold, black, and white theme utilities */
 .vyugam-blue-text,
 .vyugam-orange-text {
-  color: #c8102e;
+  color: #c89a10;
 }
 
 .vyugam-blue-bg,
 .vyugam-orange-bg {
-  background-color: #c8102e;
+  background-color: #c89a10;
 }
 
 .vyugam-navy-text {
@@ -169,18 +180,18 @@ h1, h1 * {
 .vyugam-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 6px -1px rgba(167,23,32,0.06), 0 2px 4px -1px rgba(167,23,32,0.03);
+  box-shadow: 0 4px 6px -1px rgba(167,131,23,0.06), 0 2px 4px -1px rgba(167,131,23,0.03);
 }
 
 .vyugam-card:hover {
-  border-color: #c8102e;
-  box-shadow: 0 10px 15px -3px rgba(167,23,32,0.12), 0 4px 6px -2px rgba(167,23,32,0.06);
+  border-color: #c89a10;
+  box-shadow: 0 10px 15px -3px rgba(167,131,23,0.12), 0 4px 6px -2px rgba(167,131,23,0.06);
 }
 
 .glass-panel {
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 6px -1px rgba(167,23,32,0.06), 0 2px 4px -1px rgba(167,23,32,0.03);
+  box-shadow: 0 4px 6px -1px rgba(167,131,23,0.06), 0 2px 4px -1px rgba(167,131,23,0.03);
 }
 
 /* Keep these sections clean and untextured. */
@@ -231,15 +242,15 @@ h1, h1 * {
 .vyugam-shimmer-text {
   background: linear-gradient(
     115deg,
-    #b91c1c 0%,
-    #991b1b 18%,
-    #a82129 36%,
-    #fc848b 46%,
+    #b9921c 0%,
+    #997a1b 18%,
+    #a88621 36%,
+    #fcde84 46%,
     #ffffff 50%,
-    #fc848b 54%,
-    #ce222c 64%,
-    #ca3841 82%,
-    #b91c1c 100%
+    #fcde84 54%,
+    #cea322 64%,
+    #caa638 82%,
+    #b9921c 100%
   );
   background-size: 260% 100%;
   -webkit-background-clip: text;
@@ -510,8 +521,8 @@ h1, h1 * {
 }
 
 .stat-hover-card:hover {
-  border-color: rgba(250,139,146,0.9);
-  box-shadow: 0 20px 38px -22px rgba(101,16,21,0.55);
+  border-color: rgba(250,222,139,0.9);
+  box-shadow: 0 20px 38px -22px rgba(101,80,16,0.55);
 }
 
 .stat-hover-card:hover::after {
@@ -525,7 +536,7 @@ h1, h1 * {
 }
 
 .stat-hover-card:hover .stat-hover-icon {
-  box-shadow: 0 8px 18px rgba(101,16,21,0.2);
+  box-shadow: 0 8px 18px rgba(101,80,16,0.2);
   transform: rotate(-6deg) scale(1.08);
 }
 

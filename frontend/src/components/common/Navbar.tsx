@@ -54,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
             aria-label="AI Agentathon home"
           >
             <img
-              src="/images/agentathon-full-logo.png"
+              src="/images/agentathon-gold-logo.png"
               alt="AI Agentathon"
               className="sg-nav-brand-mark"
             />

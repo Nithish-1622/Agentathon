@@ -84,15 +84,15 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(127,29,29,0.2),transparent_58%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(127,102,29,0.2),transparent_58%)]"
       />
 
       <div className="mx-auto max-w-7xl">
         <header className="mb-10 text-center sm:mb-12">
-          <p className="mb-3 flex items-center justify-center gap-3 font-mono text-[0.62rem] font-bold uppercase tracking-[0.26em] text-red-500">
-            <span aria-hidden="true" className="h-px w-5 bg-red-600" />
+          <p className="mb-3 flex items-center justify-center gap-3 font-mono text-[0.62rem] font-bold uppercase tracking-[0.26em] text-gold-500">
+            <span aria-hidden="true" className="h-px w-5 bg-gold-600" />
             Got questions?
-            <span aria-hidden="true" className="h-px w-5 bg-red-600" />
+            <span aria-hidden="true" className="h-px w-5 bg-gold-600" />
           </p>
           <h2
             className="flex items-center justify-center gap-1 text-5xl font-normal uppercase leading-none tracking-[-0.02em] sm:text-6xl"
@@ -100,7 +100,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
           >
             <span>F</span>
             <img
-              src="/images/agentathon-a-logo.png"
+              src="/images/agentathon-gold-a-logo.png"
               alt=""
               aria-hidden="true"
               className="h-[0.8em] w-[0.8em] object-contain"
@@ -122,7 +122,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
                     key={item.id}
                     className={`overflow-hidden rounded-2xl border transition-colors duration-200 ${
                       isExpanded
-                        ? 'border-red-700/70 bg-gradient-to-br from-red-950/25 to-[#090909]'
+                        ? 'border-gold-700/70 bg-gradient-to-br from-gold-950/25 to-[#090909]'
                         : 'border-white/10 bg-[#090909] hover:border-white/20'
                     }`}
                   >
@@ -134,7 +134,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
                         onClick={() => toggleItem(item.id)}
                         className="flex min-h-[50px] w-full items-center gap-4 px-4 py-3 text-left sm:min-h-[58px] sm:px-5"
                       >
-                        <span className="w-5 shrink-0 font-mono text-[0.62rem] font-bold text-red-600">
+                        <span className="w-5 shrink-0 font-mono text-[0.62rem] font-bold text-gold-600">
                           {String(itemNumber).padStart(2, '0')}
                         </span>
                         <span className="flex-1 text-sm font-bold leading-snug text-neutral-100 sm:text-[0.95rem]">
@@ -144,7 +144,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
                           aria-hidden="true"
                           className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors ${
                             isExpanded
-                              ? 'border-red-600 bg-red-600 text-white'
+                              ? 'border-gold-600 bg-gold-600 text-white'
                               : 'border-white/15 text-neutral-300'
                           }`}
                         >
@@ -177,7 +177,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
           <button
             type="button"
             onClick={() => setActiveTab?.('contact')}
-            className="font-bold text-red-500 transition-colors hover:text-red-300"
+            className="font-bold text-gold-500 transition-colors hover:text-gold-300"
           >
             Contact the Agentathon team.
           </button>

@@ -17,7 +17,7 @@ export const Component: React.FC<LoaderProps> = ({ className, size = 160, text }
         height={dim}
         width={dim}
         viewBox="0 0 200 200"
-        className="pencil text-red-600"
+        className="pencil text-gold-600"
         style={{ width: dim, height: dim }}
       >
         <defs>
@@ -74,8 +74,8 @@ export const Component: React.FC<LoaderProps> = ({ className, size = 160, text }
           {/* Eraser */}
           <g transform="rotate(-90) translate(49,0)" className="pencil__eraser">
             <g className="pencil__eraser-skew">
-              <rect height="30" width="30" ry="5" rx="5" fill="hsl(330,90%,65%)"></rect>
-              <rect clipPath="url(#pencil-eraser)" height="30" width="5" fill="hsl(330,90%,55%)"></rect>
+              <rect height="30" width="30" ry="5" rx="5" fill="hsl(45, 90%, 65%)"></rect>
+              <rect clipPath="url(#pencil-eraser)" height="30" width="5" fill="hsl(45, 90%, 55%)"></rect>
               <rect height="20" width="30" fill="hsl(223,10%,90%)"></rect>
               <rect height="20" width="15" fill="hsl(223,10%,70%)"></rect>
               <rect height="20" width="5" fill="hsl(223,10%,80%)"></rect>
@@ -86,15 +86,15 @@ export const Component: React.FC<LoaderProps> = ({ className, size = 160, text }
 
           {/* Sharpened Lead Point */}
           <g transform="rotate(-90) translate(49,-30)" className="pencil__point">
-            <polygon points="15 0,30 30,0 30" fill="hsl(33,90%,70%)"></polygon>
-            <polygon points="15 0,6 30,0 30" fill="hsl(33,90%,50%)"></polygon>
+            <polygon points="15 0,30 30,0 30" fill="hsl(45, 90%, 70%)"></polygon>
+            <polygon points="15 0,6 30,0 30" fill="hsl(45, 90%, 50%)"></polygon>
             <polygon points="15 0,20 10,10 10" fill="hsl(268,90%,18%)"></polygon>
           </g>
         </g>
       </svg>
 
       {text && (
-        <p className="mt-3 text-xs sm:text-sm font-mono font-bold tracking-wider uppercase text-red-900 animate-pulse text-center">
+        <p className="mt-3 text-xs sm:text-sm font-mono font-bold tracking-wider uppercase text-gold-900 animate-pulse text-center">
           {text}
         </p>
       )}

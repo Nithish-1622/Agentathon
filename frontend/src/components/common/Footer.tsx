@@ -8,7 +8,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
   return (
-    <footer className="bg-black text-neutral-300 pt-16 pb-8 border-t border-red-900/40 relative z-10">
+    <footer className="bg-black text-neutral-300 pt-16 pb-8 border-t border-gold-900/40 relative z-10">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* 4-Column Clean Layout */}
@@ -18,7 +18,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
           <div className="space-y-4">
             <div className="space-y-2">
               <img
-                src="/images/agentathon-logo.png"
+                src="/images/agentathon-gold-logo.png"
                 alt="AI Agentathon Logo"
                 className="h-9 w-auto object-contain"
               />
@@ -38,47 +38,47 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
             <h4 className="text-base font-bold text-white mb-4">Quick Links</h4>
             <ul className="space-y-2.5 text-sm text-neutral-300 font-medium">
               <li>
-                <button onClick={() => setActiveTab('home')} className="hover:text-red-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('home')} className="hover:text-gold-400 transition-colors cursor-pointer">
                   Hero
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('event-details')} className="hover:text-red-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('event-details')} className="hover:text-gold-400 transition-colors cursor-pointer">
                   What is Agentathon
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('problems-section')} className="hover:text-red-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('problems-section')} className="hover:text-gold-400 transition-colors cursor-pointer">
                   Problem Statements
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('rules')} className="hover:text-red-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('rules')} className="hover:text-gold-400 transition-colors cursor-pointer">
                   Rules &amp; Regulations
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('process')} className="hover:text-red-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('process')} className="hover:text-gold-400 transition-colors cursor-pointer">
                   Hackathon Timeline
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('prizes')} className="hover:text-red-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('prizes')} className="hover:text-gold-400 transition-colors cursor-pointer">
                   Prize Pool
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('sponsors')} className="hover:text-red-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('sponsors')} className="hover:text-gold-400 transition-colors cursor-pointer">
                   Our Sponsors
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('faq')} className="hover:text-red-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('faq')} className="hover:text-gold-400 transition-colors cursor-pointer">
                   FAQ
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('contact')} className="hover:text-red-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('contact')} className="hover:text-gold-400 transition-colors cursor-pointer">
                   Meet our Crew
                 </button>
               </li>
@@ -102,13 +102,13 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
             <h4 className="text-base font-bold text-white mb-4">Contact Hub</h4>
             <div className="space-y-3.5 text-sm text-slate-300">
               <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
                 <div>
                   <a
                     href="https://sece.ac.in/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-red-400 hover:underline transition-colors font-semibold text-white block"
+                    className="hover:text-gold-400 hover:underline transition-colors font-semibold text-white block"
                     title="Sri Eshwar College of Engineering Official Website"
                   >
                     Sri Eshwar College of Engineering
@@ -125,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
         <div className="py-8 border-t border-slate-800/80 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-slate-900/50 border border-slate-800/90 p-5 space-y-2.5">
             <h4 className="text-sm font-bold text-white flex items-center gap-2 uppercase tracking-wider">
-              <UserCheck className="w-4 h-4 text-red-500 shrink-0" />
+              <UserCheck className="w-4 h-4 text-gold-500 shrink-0" />
               <span>Faculty Coordinators</span>
             </h4>
             <ol className="space-y-1.5 text-sm text-slate-300 font-medium">
@@ -136,7 +136,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
 
           <div className="bg-slate-900/50 border border-slate-800/90 p-5 space-y-2.5">
             <h4 className="text-sm font-bold text-white flex items-center gap-2 uppercase tracking-wider">
-              <Users className="w-4 h-4 text-red-500 shrink-0" />
+              <Users className="w-4 h-4 text-gold-500 shrink-0" />
               <span>Student Coordinators</span>
             </h4>
             <ul className="space-y-1.5 text-sm text-slate-300 font-medium">
@@ -145,7 +145,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                   <span>{name}</span>
                   <a
                     href={`tel:${phone.replace(/\s/g, '')}`}
-                    className="font-mono text-xs text-red-300 hover:text-white hover:underline transition-colors"
+                    className="font-mono text-xs text-gold-300 hover:text-white hover:underline transition-colors"
                   >
                     {phone}
                   </a>

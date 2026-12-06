@@ -106,7 +106,7 @@ export default function AgentathonTunnel() {
 
       // Faint perspective corner lines from outer ring to center slot
       ctx.save();
-      ctx.strokeStyle = 'rgba(225, 29, 29, 0.22)';
+      ctx.strokeStyle = 'rgba(225, 176, 29, 0.22)';
       ctx.lineWidth = 1;
       const corners: [number, number][] = [
         [-1, -1],
@@ -133,8 +133,8 @@ export default function AgentathonTunnel() {
         ctx.textBaseline = 'alphabetic';
         ctx.textAlign = 'left';
 
-        // Thin 1px red ring outline
-        ctx.strokeStyle = 'rgba(225, 29, 29, 0.8)';
+        // Thin 1px gold ring outline
+        ctx.strokeStyle = 'rgba(225, 176, 29, 0.8)';
         ctx.lineWidth = 1;
         ctx.strokeRect(cx - r.hw, cy - r.hh, r.hw * 2, r.hh * 2);
 
@@ -179,16 +179,16 @@ export default function AgentathonTunnel() {
         ctx.restore();
       }
 
-      // Glowing red slot in the center
+      // Glowing gold slot in the center
       ctx.save();
-      ctx.shadowColor = 'rgba(217, 43, 37, 0.85)';
+      ctx.shadowColor = 'rgba(217, 172, 37, 0.85)';
       ctx.shadowBlur = 24;
       const slotGrad = ctx.createLinearGradient(0, cy - hhC, 0, cy + hhC);
-      slotGrad.addColorStop(0, '#7f1d1d');
-      slotGrad.addColorStop(0.25, '#d92b25');
-      slotGrad.addColorStop(0.5, '#ef4444');
-      slotGrad.addColorStop(0.75, '#d92b25');
-      slotGrad.addColorStop(1, '#7f1d1d');
+      slotGrad.addColorStop(0, '#7f661d');
+      slotGrad.addColorStop(0.25, '#d9ac25');
+      slotGrad.addColorStop(0.5, '#efc444');
+      slotGrad.addColorStop(0.75, '#d9ac25');
+      slotGrad.addColorStop(1, '#7f661d');
       ctx.fillStyle = slotGrad;
       ctx.fillRect(cx - hwC, cy - hhC, hwC * 2, hhC * 2);
       ctx.restore();

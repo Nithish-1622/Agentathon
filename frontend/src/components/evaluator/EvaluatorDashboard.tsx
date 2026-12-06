@@ -34,7 +34,7 @@ export const EvaluatorDashboard: React.FC = () => {
       <div className="bg-white p-6 rounded-3xl border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold text-[#c8102e] bg-red-50 border border-red-200 px-3 py-1 rounded-full uppercase">
+            <span className="text-xs font-mono font-bold text-[#c89a10] bg-gold-50 border border-gold-200 px-3 py-1 rounded-full uppercase">
               Jury Portal
             </span>
             <span className="text-xs text-slate-500">Vyugam AI 5-Criterion Evaluation Rubric</span>
@@ -50,7 +50,7 @@ export const EvaluatorDashboard: React.FC = () => {
         <div className="flex items-center gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
           <div>
             <div className="text-xs text-slate-500 font-semibold">Submissions in Queue</div>
-            <div className="text-2xl font-black text-[#c8102e] font-mono">{submissions.length}</div>
+            <div className="text-2xl font-black text-[#c89a10] font-mono">{submissions.length}</div>
           </div>
         </div>
       </div>
@@ -67,11 +67,11 @@ export const EvaluatorDashboard: React.FC = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {submissions.map((sub: any) => (
-            <div key={sub.id} className="bg-white p-6 rounded-2xl border border-slate-200 space-y-4 relative flex flex-col justify-between shadow-xs hover:border-[#c8102e] transition-all">
+            <div key={sub.id} className="bg-white p-6 rounded-2xl border border-slate-200 space-y-4 relative flex flex-col justify-between shadow-xs hover:border-[#c89a10] transition-all">
               
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-[#c8102e] font-bold bg-red-50 border border-red-200 px-2.5 py-0.5 rounded">
+                  <span className="font-mono text-[#c89a10] font-bold bg-gold-50 border border-gold-200 px-2.5 py-0.5 rounded">
                     {sub.problem_statement_id}
                   </span>
                   <span className="text-slate-600 font-semibold">{sub.team_name} ({sub.team_college})</span>
@@ -86,13 +86,13 @@ export const EvaluatorDashboard: React.FC = () => {
                 <div>
                   <div className="text-[11px] text-slate-500">Evaluations: <strong className="text-slate-800">{sub.evaluation_count || 0} Reviews</strong></div>
                   {sub.avg_score && (
-                    <div className="text-xs font-bold text-[#c8102e] font-mono">Avg Score: {Math.round(sub.avg_score)} / 100</div>
+                    <div className="text-xs font-bold text-[#c89a10] font-mono">Avg Score: {Math.round(sub.avg_score)} / 100</div>
                   )}
                 </div>
 
                 <button
                   onClick={() => setSelectedSubmission(sub)}
-                  className="px-4 py-2 bg-[#c8102e] hover:bg-red-700 text-white rounded-xl font-bold text-xs shadow-xs transition-all"
+                  className="px-4 py-2 bg-[#c89a10] hover:bg-gold-700 text-white rounded-xl font-bold text-xs shadow-xs transition-all"
                 >
                   Score Proposal
                 </button>

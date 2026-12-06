@@ -25,7 +25,7 @@ interface Team2Props {
 }
 
 const fieldClassName =
-  'w-full rounded-md border border-white/15 bg-white/5 px-2.5 py-2 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-red-400 focus:ring-2 focus:ring-red-500/30';
+  'w-full rounded-md border border-white/15 bg-white/5 px-2.5 py-2 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-gold-400 focus:ring-2 focus:ring-gold-500/30';
 
 export function Team2({
   members,
@@ -55,7 +55,7 @@ export function Team2({
             animate={{ opacity: 1, y: 0 }}
             whileHover={prefersReducedMotion ? undefined : { y: -5, scale: 1.015 }}
             transition={{ duration: 0.3, delay: index * 0.07 }}
-            className="group relative mt-10 overflow-visible rounded-[18px] border border-red-300/15 bg-[#3d1416] px-5 pb-5 pt-[7.25rem] text-center text-white shadow-lg shadow-black/25 transition-shadow duration-300 hover:border-red-200/30 hover:shadow-xl hover:shadow-black/35"
+            className="group relative mt-10 overflow-visible rounded-[18px] border border-gold-300/15 bg-[#3d3314] px-5 pb-5 pt-[7.25rem] text-center text-white shadow-lg shadow-black/25 transition-shadow duration-300 hover:border-gold-200/30 hover:shadow-xl hover:shadow-black/35"
           >
             <div className="absolute inset-x-0 -top-10 flex justify-center">
               {editable ? (
@@ -67,10 +67,10 @@ export function Team2({
                   onChange={(avatarId) => onAvatarChange?.(index, avatarId)}
                 />
               ) : (
-                <div className="size-[136px] rounded-full border-[10px] border-[#270d0f] bg-[#532629] p-2 shadow-lg shadow-black/40 transition-transform duration-300 group-hover:-translate-y-1">
+                <div className="size-[136px] rounded-full border-[10px] border-[#27200d] bg-[#534826] p-2 shadow-lg shadow-black/40 transition-transform duration-300 group-hover:-translate-y-1">
                   <div
                     aria-hidden="true"
-                    className="flex size-full items-center justify-center overflow-hidden rounded-full bg-red-700 text-white"
+                    className="flex size-full items-center justify-center overflow-hidden rounded-full bg-gold-700 text-white"
                   >
                     {avatar ? (
                       <img src={avatar.src} alt="" className="size-full object-cover" />
@@ -141,7 +141,7 @@ export function Team2({
                 ) : (
                   <a
                     href={member.email ? `mailto:${member.email}` : undefined}
-                    className="block break-all text-xs text-slate-400 transition-colors hover:text-red-300"
+                    className="block break-all text-xs text-slate-400 transition-colors hover:text-gold-300"
                   >
                     {member.email || 'No email available'}
                   </a>
@@ -159,9 +159,9 @@ export function Team2({
                         onChange={(event) => onChange?.(index, 'gender', event.target.value)}
                         className={`${fieldClassName} mt-1 text-xs font-normal normal-case tracking-normal`}
                       >
-                        <option className="bg-[#3d1416]" value="Female">Female</option>
-                        <option className="bg-[#3d1416]" value="Male">Male</option>
-                        <option className="bg-[#3d1416]" value="Other">Other</option>
+                        <option className="bg-[#3d3314]" value="Female">Female</option>
+                        <option className="bg-[#3d3314]" value="Male">Male</option>
+                        <option className="bg-[#3d3314]" value="Other">Other</option>
                       </select>
                     </label>
                     <label className="block text-[10px] font-semibold uppercase tracking-wider">

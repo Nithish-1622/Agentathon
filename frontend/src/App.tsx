@@ -271,11 +271,11 @@ const MainAppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#000000] text-white font-sans selection:bg-[#dc2626] selection:text-white relative">
-      {/* Static Black + Crimson Red Atmospheric Background */}
+    <div className="min-h-screen flex flex-col bg-[#000000] text-white font-sans selection:bg-[#dcae26] selection:text-white relative">
+      {/* Static black-and-gold atmospheric background */}
       <div
         aria-hidden="true"
-        className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_80%_60%_at_15%_15%,rgba(220,38,38,0.12),transparent_65%),radial-gradient(ellipse_75%_60%_at_85%_85%,rgba(185,28,28,0.1),transparent_65%)]"
+        className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_80%_60%_at_15%_15%,rgba(220,174,38,0.12),transparent_65%),radial-gradient(ellipse_75%_60%_at_85%_85%,rgba(185,146,28,0.1),transparent_65%)]"
       />
 
       <AnnouncementTicker />

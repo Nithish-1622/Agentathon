@@ -25,11 +25,11 @@ const CARD_THEMES: Record<
   }
 > = {
   1: {
-    bgGradient: 'linear-gradient(145deg, #e0ac72 0%, #b86c39 48%, #7d3612 100%)',
-    glowColor: 'rgba(234, 152, 82, 0.48)',
+    bgGradient: 'linear-gradient(145deg, #e0c472 0%, #b89839 48%, #7d6212 100%)',
+    glowColor: 'rgba(234, 196, 82, 0.48)',
     heightClass: 'min-h-[290px] sm:min-h-[340px] md:-translate-y-4',
-    trophyStops: ['#fff0d8', '#f0b684', '#c56b38', '#7a3110'],
-    badgeFill: '#722c0c',
+    trophyStops: ['#fff0d8', '#f0d584', '#c5a238', '#7a6010'],
+    badgeFill: '#72580c',
   },
   2: {
     bgGradient: 'linear-gradient(145deg, #c9c7ce 0%, #8b8790 50%, #545158 100%)',
@@ -39,11 +39,11 @@ const CARD_THEMES: Record<
     badgeFill: '#49464f',
   },
   3: {
-    bgGradient: 'linear-gradient(145deg, #d5b3a6 0%, #9f786a 50%, #68463b 100%)',
-    glowColor: 'rgba(212, 158, 138, 0.38)',
+    bgGradient: 'linear-gradient(145deg, #d5c9a6 0%, #9f926a 50%, #685d3b 100%)',
+    glowColor: 'rgba(212, 194, 138, 0.38)',
     heightClass: 'min-h-[260px] sm:min-h-[290px]',
-    trophyStops: ['#fff0e8', '#e6bfb0', '#b38271', '#694236'],
-    badgeFill: '#5d382c',
+    trophyStops: ['#fff9e8', '#e6d8b0', '#b3a271', '#695c36'],
+    badgeFill: '#5d512c',
   },
 };
 

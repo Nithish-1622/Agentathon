@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 
 const DIFFUSION_STATES = [
-  { bg: '#dc2626', fg: '#000000' }, // Red bg, Black text
+  { bg: '#dcae26', fg: '#000000' }, // gold bg, Black text
   { bg: '#000000', fg: '#ffffff' }, // Black bg, White text
-  { bg: '#ffffff', fg: '#dc2626' }, // White bg, Red text
+  { bg: '#ffffff', fg: '#dcae26' }, // White bg, gold text
 ] as const;
 
 export const BlinkingAgentathonBanner: React.FC = () => {

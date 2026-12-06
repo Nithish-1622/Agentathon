@@ -1,7 +1,7 @@
 /**
  * ScrollArrow — Scroll-driven arrow that emerges from the Y-stem bottom
  * when the heading fill reaches halfway through the first "A",
- * stays white over the hero div, turns red as it enters AboutSection,
+ * stays white over the hero div, turns gold as it enters AboutSection,
  * follows a sweeping curve with a loop-de-loop on the right, and vanishes at End.
  */
 import React, { useLayoutEffect, useRef } from 'react';
@@ -14,9 +14,9 @@ const ARROW_HEAD_LENGTH_RATIO = 1.4;    // arrowhead length = shaft × this
 const BIRTH_START_PROGRESS    = 0.41;   // Hero scrollYProgress where fill is halfway through first "A"
 const BIRTH_END_PROGRESS      = 0.72;   // Hero scrollYProgress where birth phase finishes
 const TRAIL_MAX_PX            = 180;    // max tail lag behind head during TRAVEL
-const BRAND_RED               = '#d92833'; // brand red (from REGISTER TEAM button)
-const BOUNDARY_BLEND_PX       = 30;     // half-width of soft white-to-red blend (60px total)
-const DEBUG                   = false;  // red guide path + S/E dots + console.log
+const BRAND_RED               = '#d9ad28'; // brand gold (from REGISTER TEAM button)
+const BOUNDARY_BLEND_PX       = 30;     // half-width of soft white-to-gold blend (60px total)
+const DEBUG                   = false;  // gold guide path + S/E dots + console.log
 // ─────────────────────────────────────────────────────────────────────────────
 
 const STEM_X0 = yGlyph.stem.x0;          // 291
@@ -234,7 +234,7 @@ export const ScrollArrow: React.FC<{
     head.style.transform = `scale(${headScale.toFixed(4)})`;
     head.style.opacity = vanishFrac >= 1 ? '0' : String(headScale);
 
-    // Live white-to-red gradient anchored to the hero div's bottom edge
+    // Live white-to-gold gradient anchored to the hero div's bottom edge
     grad.setAttribute('x1', '0');
     grad.setAttribute('x2', '0');
     grad.setAttribute('y1', String(heroBotY - BOUNDARY_BLEND_PX));
@@ -332,9 +332,9 @@ export const ScrollArrow: React.FC<{
 
       {DEBUG && (
         <>
-          <path ref={debugRef} fill="none" stroke="red" strokeWidth="2" opacity="0.5" />
+          <path ref={debugRef} fill="none" stroke="gold" strokeWidth="2" opacity="0.5" />
           <circle ref={debugSRef} r="6" fill="lime" />
-          <circle ref={debugERef} r="6" fill="red" />
+          <circle ref={debugERef} r="6" fill="gold" />
         </>
       )}
     </svg>

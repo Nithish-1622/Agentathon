@@ -126,7 +126,7 @@ export const ContactGlobe: React.FC = () => {
 
   return (
     <div ref={containerRef} className="relative mx-auto w-full max-w-[300px]">
-      <div aria-hidden="true" className="absolute inset-8 rounded-full bg-red-500/20 blur-3xl" />
+      <div aria-hidden="true" className="absolute inset-8 rounded-full bg-gold-500/20 blur-3xl" />
       <svg
         viewBox="0 0 300 300"
         role="img"
@@ -140,9 +140,9 @@ export const ContactGlobe: React.FC = () => {
       >
         <defs>
           <radialGradient id={gradientId} cx="35%" cy="28%" r="75%">
-            <stop offset="0%" stopColor="#fdb5b9" stopOpacity="0.34" />
-            <stop offset="68%" stopColor="#d92833" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#b91c1c" stopOpacity="0.08" />
+            <stop offset="0%" stopColor="#fdebb5" stopOpacity="0.34" />
+            <stop offset="68%" stopColor="#d9ad28" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#b9921c" stopOpacity="0.08" />
           </radialGradient>
           <clipPath id={clipId}>
             <circle cx="150" cy="150" r="132" />
@@ -153,7 +153,7 @@ export const ContactGlobe: React.FC = () => {
           <path
             d={globe.graticulePath}
             fill="none"
-            stroke="#fdb5b9"
+            stroke="#fdebb5"
             strokeOpacity="0.24"
             strokeWidth="0.7"
           />
@@ -161,9 +161,9 @@ export const ContactGlobe: React.FC = () => {
             <path
               key={id}
               d={path}
-              fill="#f65c65"
+              fill="#f6d05c"
               fillOpacity="0.23"
-              stroke="#fecaca"
+              stroke="#fef1ca"
               strokeOpacity="0.42"
               strokeWidth="0.45"
             />
@@ -172,13 +172,13 @@ export const ContactGlobe: React.FC = () => {
         <path
           d={globe.spherePath}
           fill="none"
-          stroke="#fa8b92"
+          stroke="#fade8b"
           strokeOpacity="0.65"
           strokeWidth="1.2"
         />
       </svg>
       {loadError && (
-        <p role="status" className="relative z-10 -mt-2 text-center text-[10px] text-red-700">
+        <p role="status" className="relative z-10 -mt-2 text-center text-[10px] text-gold-700">
           {loadError}
         </p>
       )}

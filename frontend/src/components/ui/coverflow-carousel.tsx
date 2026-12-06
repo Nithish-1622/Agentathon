@@ -320,9 +320,9 @@ export function CoverflowCarousel({
                   <>
                     {/* In-Card Track Pill Badge */}
                     {slide.meta?.find((m) => m.label === "Track") && (
-                      <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-red-400/40 shadow-xs pointer-events-none">
-                        <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
-                        <span className="font-mono text-[10px] font-black text-red-200 tracking-wider uppercase">
+                      <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-gold-400/40 shadow-xs pointer-events-none">
+                        <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
+                        <span className="font-mono text-[10px] font-black text-gold-200 tracking-wider uppercase">
                           {slide.meta.find((m) => m.label === "Track")?.value}
                         </span>
                       </div>
@@ -330,7 +330,7 @@ export function CoverflowCarousel({
 
                     {/* In-Card Category & Title */}
                     <div className="absolute bottom-3 left-3 right-3 z-10 pointer-events-none text-left">
-                      <p className="font-mono text-[9px] font-bold text-red-300 tracking-wider uppercase drop-shadow-sm">
+                      <p className="font-mono text-[9px] font-bold text-gold-300 tracking-wider uppercase drop-shadow-sm">
                         {slide.meta?.find((m) => m.label === "Category")?.value || slide.subtitle}
                       </p>
                       <p className="font-sans text-xs sm:text-sm font-black text-white leading-tight tracking-tight drop-shadow-md truncate">
