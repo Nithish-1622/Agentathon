@@ -1,11 +1,11 @@
-import boy1 from '../../../../VyugamPix/Boy1.jpg';
-import boy2 from '../../../../VyugamPix/Boy2.jpg';
-import boy3 from '../../../../VyugamPix/Boy3.jpg';
-import boy4 from '../../../../VyugamPix/Boy4.jpg';
-import girl1 from '../../../../VyugamPix/Girl1.jpg';
-import girl2 from '../../../../VyugamPix/Girl2.jpg';
-import girl3 from '../../../../VyugamPix/Girl3.jpg';
-import girl4 from '../../../../VyugamPix/Girl4.jpg';
+import boy1 from '@/assets/team-avatars/Boy1.jpg';
+import boy2 from '@/assets/team-avatars/Boy2.jpg';
+import boy3 from '@/assets/team-avatars/Boy3.jpg';
+import boy4 from '@/assets/team-avatars/Boy4.jpg';
+import girl1 from '@/assets/team-avatars/Girl1.jpg';
+import girl2 from '@/assets/team-avatars/Girl2.jpg';
+import girl3 from '@/assets/team-avatars/Girl3.jpg';
+import girl4 from '@/assets/team-avatars/Girl4.jpg';
 
 export type TeamAvatarId = 'initial' | 'Boy1' | 'Boy2' | 'Boy3' | 'Boy4' | 'Girl1' | 'Girl2' | 'Girl3' | 'Girl4';
 
