@@ -78,23 +78,23 @@ export const FAQPage: React.FC<FAQPageProps> = ({ setActiveTab }) => {
     <div className="min-h-screen bg-slate-50 flex flex-col">
       
       {/* Page Header */}
-      <section className="bg-gradient-to-b from-white via-red-50/30 to-slate-50 border-b border-slate-200 py-12 lg:py-16 relative overflow-hidden">
+      <section className="bg-gradient-to-b from-white via-gold-50/30 to-slate-50 border-b border-slate-200 py-12 lg:py-16 relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider">
-            <button onClick={() => setActiveTab('home')} className="hover:text-[#b91c1c] transition-colors cursor-pointer">
+            <button onClick={() => setActiveTab('home')} className="hover:text-[#b9921c] transition-colors cursor-pointer">
               Home
             </button>
             <span>/</span>
-            <span className="text-[#b91c1c]">FAQs</span>
+            <span className="text-[#b9921c]">FAQs</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-red-50 border border-red-200 text-[#b91c1c] text-xs font-bold shadow-2xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-gold-50 border border-gold-200 text-[#b9921c] text-xs font-bold shadow-2xs">
             <HelpCircle className="w-3.5 h-3.5" />
             <span>KNOWLEDGE BASE & SUPPORT</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-serif">
-            Frequently Asked <span className="text-[#b91c1c]">Questions</span>
+            Frequently Asked <span className="text-[#b9921c]">Questions</span>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 font-medium max-w-3xl">
@@ -110,7 +110,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ setActiveTab }) => {
                 placeholder="Search queries, rules, eligibility..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-none border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#b91c1c] shadow-2xs"
+                className="w-full pl-10 pr-4 py-2.5 rounded-none border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#b9921c] shadow-2xs"
               />
             </div>
           </div>
@@ -129,7 +129,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ setActiveTab }) => {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded-none text-xs font-bold transition-all cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-[#b91c1c] text-white shadow-2xs'
+                    ? 'bg-[#b9921c] text-white shadow-2xs'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -146,7 +146,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ setActiveTab }) => {
               <div className="space-y-3">
                 <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 font-serif leading-tight">
                   Got Questions? <br />
-                  <span className="text-[#b91c1c]">We've Got Answers.</span>
+                  <span className="text-[#b9921c]">We've Got Answers.</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   Can't find what you are looking for? Reach out directly to our helpdesk coordinators.
@@ -155,7 +155,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ setActiveTab }) => {
 
               <div className="p-6 bg-slate-50 border border-slate-200 rounded-none space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-none bg-red-100 text-[#b91c1c] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-none bg-gold-100 text-[#b9921c] flex items-center justify-center">
                     <MessageSquare className="w-5 h-5" />
                   </div>
                   <div>
@@ -166,7 +166,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ setActiveTab }) => {
 
                 <button
                   onClick={() => setActiveTab('contact')}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-none bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold text-xs shadow-2xs transition-all cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-none bg-[#b9921c] hover:bg-[#997a1b] text-white font-bold text-xs shadow-2xs transition-all cursor-pointer"
                 >
                   <span>Contact Organizing Team</span>
                   <ArrowRight className="w-4 h-4" />
@@ -204,7 +204,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ setActiveTab }) => {
                         <div
                           className={`w-7 h-7 rounded-none flex items-center justify-center shrink-0 border transition-all ${
                             isOpen 
-                              ? 'bg-[#b91c1c] text-white border-[#b91c1c]'
+                              ? 'bg-[#b9921c] text-white border-[#b9921c]'
                               : 'bg-white text-slate-600 border-slate-300'
                           }`}
                         >

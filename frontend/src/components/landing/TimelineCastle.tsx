@@ -169,7 +169,7 @@ export const TimelineCastle: React.FC = () => {
     >
       {staticTimeline && (
         <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-red-500">AI Agentathon 2027</p>
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-500">AI Agentathon 2027</p>
           <h2
             className="mt-3 text-6xl uppercase leading-none text-white sm:text-8xl"
             style={{ fontFamily: "'Anton', sans-serif", fontWeight: 400 }}
@@ -182,7 +182,7 @@ export const TimelineCastle: React.FC = () => {
           <ol className="mt-8 divide-y divide-white/10 border-y border-white/10">
             {NIGHT_GATES.map((gate) => (
               <li key={gate.n} className="grid gap-2 py-5 sm:grid-cols-[12rem_1fr]">
-                <span className="font-mono text-sm font-bold text-red-500">
+                <span className="font-mono text-sm font-bold text-gold-500">
                   {gate.day} · {gate.yr}
                 </span>
                 <div>
@@ -231,9 +231,9 @@ export const TimelineCastle: React.FC = () => {
               </span>
               <b className="block font-['Outfit'] text-[clamp(44px,7vw,108px)] font-black uppercase leading-[0.9] text-white">
                 {night.day}{' '}
-                <em className="ml-2 text-[0.42em] not-italic text-red-500">{night.yr}</em>
+                <em className="ml-2 text-[0.42em] not-italic text-gold-500">{night.yr}</em>
               </b>
-              <span className="mt-2.5 block font-['Outfit'] text-[clamp(20px,2.4vw,34px)] font-bold uppercase tracking-tight text-red-500">
+              <span className="mt-2.5 block font-['Outfit'] text-[clamp(20px,2.4vw,34px)] font-bold uppercase tracking-tight text-gold-500">
                 {night.what}
               </span>
               {night.at && (
@@ -247,10 +247,10 @@ export const TimelineCastle: React.FC = () => {
 
         {/* Final doors reveal */}
         <div className="castle__end pointer-events-none absolute inset-0 z-[3] flex flex-col items-center justify-center px-6 text-center opacity-0">
-          <div className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.28em] text-red-400 sm:text-sm">
+          <div className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.28em] text-gold-400 sm:text-sm">
             The doors open for the
           </div>
-          <div className="font-['Outfit'] text-[clamp(56px,11vw,160px)] font-extrabold italic uppercase leading-[0.86] text-white [text-shadow:0_0_70px_rgba(220,38,38,0.65)]">
+          <div className="font-['Outfit'] text-[clamp(56px,11vw,160px)] font-extrabold italic uppercase leading-[0.86] text-white [text-shadow:0_0_70px_rgba(220, 174, 38, 0.65)]">
             Grand Finale
           </div>
         </div>
@@ -260,7 +260,7 @@ export const TimelineCastle: React.FC = () => {
           <i
             ref={barRef}
             id="castleBar"
-            className="absolute inset-0 block origin-left scale-x-0 bg-gradient-to-r from-[#dc2626] via-red-400 to-white"
+            className="absolute inset-0 block origin-left scale-x-0 bg-gradient-to-r from-[#dcae26] via-gold-400 to-white"
           />
           <div className="pointer-events-none absolute inset-0">
             {gates.map((g, gateIndex) => {
@@ -274,13 +274,13 @@ export const TimelineCastle: React.FC = () => {
                 >
                   <i
                     className={`absolute left-1/2 top-[-5px] block h-3 w-0.5 -translate-x-1/2 transition-colors duration-300 ${
-                      isActive ? 'bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)]' : 'bg-red-500'
+                      isActive ? 'bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)]' : 'bg-gold-500'
                     }`}
                   />
                   {isDateRevealed && (
                     <span
                       className={`absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[9px] font-bold uppercase tracking-wider transition-colors duration-300 sm:text-[11px] ${
-                        isActive ? 'text-white' : 'text-red-400/90'
+                        isActive ? 'text-white' : 'text-gold-400/90'
                       } ${gateIndex % 2 ? 'bottom-[14px]' : 'top-[14px]'}`}
                     >
                       {g.day}

@@ -36,7 +36,7 @@ const TravelCard = React.forwardRef<HTMLDivElement, TravelCardProps>(
   ) => {
     return (
       <div className="relative flex w-full max-w-lg flex-col items-center gap-4">
-        {/* Top external Lock button (red & white, expands on hover) */}
+        {/* Top external Lock button (gold & white, expands on hover) */}
         <button
           type="button"
           onClick={onLockProblem}
@@ -44,7 +44,7 @@ const TravelCard = React.forwardRef<HTMLDivElement, TravelCardProps>(
             'group/lock inline-flex h-11 items-center overflow-hidden rounded-full border px-3.5 text-xs font-bold shadow-lg transition-all duration-300 cursor-pointer',
             isLocked
               ? 'border-emerald-400 bg-emerald-600 text-white'
-              : 'border-white/30 bg-[#dc2626] text-white hover:bg-white hover:text-[#dc2626]',
+              : 'border-white/30 bg-[#dcae26] text-white hover:bg-white hover:text-[#dcae26]',
           )}
           style={{ fontFamily: "'DM Sans', sans-serif" }}
           aria-label={isLocked ? 'Problem statement locked' : 'Lock the Problem statement?'}
@@ -70,7 +70,7 @@ const TravelCard = React.forwardRef<HTMLDivElement, TravelCardProps>(
         <div
           ref={ref}
           className={cn(
-            'group relative w-full overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl shadow-red-950/40',
+            'group relative w-full overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl shadow-gold-950/40',
             'transition-all duration-300 ease-in-out',
             className,
           )}
@@ -103,13 +103,13 @@ const TravelCard = React.forwardRef<HTMLDivElement, TravelCardProps>(
                   Category: <span className="font-bold text-white">{category}</span>
                 </p>
                 <p className="text-neutral-200">
-                  ID: <span className="font-bold text-red-400">{problemId}</span>
+                  ID: <span className="font-bold text-gold-400">{problemId}</span>
                 </p>
               </div>
             </div>
 
             <div style={{ fontFamily: "'DM Sans', sans-serif" }}>
-              <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-400">
+              <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400">
                 Overview
               </h4>
               <p className="mt-1 text-sm leading-relaxed text-neutral-100">{overview}</p>
@@ -117,12 +117,12 @@ const TravelCard = React.forwardRef<HTMLDivElement, TravelCardProps>(
           </div>
         </div>
 
-        {/* Bottom external Close X button (red & white) */}
+        {/* Bottom external Close X button (gold & white) */}
         <button
           type="button"
           onClick={onClose}
           aria-label="Close problem statement card"
-          className="inline-flex size-11 items-center justify-center rounded-full border border-white/30 bg-[#dc2626] text-white shadow-lg transition-colors hover:bg-white hover:text-[#dc2626] cursor-pointer"
+          className="inline-flex size-11 items-center justify-center rounded-full border border-white/30 bg-[#dcae26] text-white shadow-lg transition-colors hover:bg-white hover:text-[#dcae26] cursor-pointer"
         >
           <X className="h-5 w-5" />
         </button>

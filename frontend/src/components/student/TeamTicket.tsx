@@ -89,7 +89,7 @@ export const TeamTicket: React.FC<TeamTicketProps> = ({ teamName, leaderName, de
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onPointerCancel={handlePointerLeave}
-      className="relative mx-auto aspect-[741/425] w-full max-w-[980px] drop-shadow-[0_24px_36px_rgba(101,16,21,0.3)] will-change-transform"
+      className="relative mx-auto aspect-[741/425] w-full max-w-[980px] drop-shadow-[0_24px_36px_rgba(101, 80, 16, 0.3)] will-change-transform"
       style={{
         transform: 'perspective(1200px) rotateX(0deg) rotateY(0deg) scale(1)',
         transformStyle: 'preserve-3d',
@@ -99,13 +99,13 @@ export const TeamTicket: React.FC<TeamTicketProps> = ({ teamName, leaderName, de
       <article
         ref={ticketRef}
         aria-label={`AI Agentathon 2027 team ticket for ${teamName}`}
-        className="relative isolate flex h-full w-full overflow-hidden bg-gradient-to-br from-[#38080b] via-[#b91c1c] to-[#c2151f] text-white"
+        className="relative isolate flex h-full w-full overflow-hidden bg-gradient-to-br from-[#382c08] via-[#b9921c] to-[#c29715] text-white"
         style={{ clipPath }}
       >
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(252,132,139,0.28),transparent_58%),radial-gradient(ellipse_at_90%_100%,rgba(237,58,69,0.35),transparent_52%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(252, 222, 132, 0.28),transparent_58%),radial-gradient(ellipse_at_90%_100%,rgba(237, 192, 58, 0.35),transparent_52%)]" />
 
         <div className="absolute left-[7.7%] top-[13.6%]">
-          <p className="text-[clamp(0.55rem,1.25vw,0.8rem)] font-bold uppercase tracking-[0.2em] text-red-200">
+          <p className="text-[clamp(0.55rem,1.25vw,0.8rem)] font-bold uppercase tracking-[0.2em] text-gold-200">
             Sri Eshwar College Presents
           </p>
           <p className="mt-1 text-[clamp(0.65rem,1.45vw,0.95rem)] font-extrabold uppercase tracking-[0.18em] text-white">
@@ -119,7 +119,7 @@ export const TeamTicket: React.FC<TeamTicketProps> = ({ teamName, leaderName, de
 
         <div className="absolute bottom-[11%] left-[7.7%] right-[28%] grid grid-cols-2 gap-3 border-t border-white/25 pt-[2.4%]">
           <div className="min-w-0">
-            <p className="truncate text-[clamp(0.48rem,0.9vw,0.65rem)] font-bold uppercase tracking-[0.16em] text-red-200">
+            <p className="truncate text-[clamp(0.48rem,0.9vw,0.65rem)] font-bold uppercase tracking-[0.16em] text-gold-200">
               Team Leader
             </p>
             <p className="mt-1 truncate text-[clamp(0.62rem,1.2vw,0.85rem)] font-semibold text-white">
@@ -127,7 +127,7 @@ export const TeamTicket: React.FC<TeamTicketProps> = ({ teamName, leaderName, de
             </p>
           </div>
           <div className="min-w-0">
-            <p className="truncate text-[clamp(0.48rem,0.9vw,0.65rem)] font-bold uppercase tracking-[0.16em] text-red-200">
+            <p className="truncate text-[clamp(0.48rem,0.9vw,0.65rem)] font-bold uppercase tracking-[0.16em] text-gold-200">
               Department
             </p>
             <p className="mt-1 truncate text-[clamp(0.62rem,1.2vw,0.85rem)] font-semibold text-white">

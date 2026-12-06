@@ -28,7 +28,7 @@ export const PasswordStrengthMeter: React.FC<PasswordStrengthMeterProps> = ({
 
   const barColor =
     score <= 2 || hasSpaces
-      ? 'bg-rose-500'
+      ? 'bg-gold-500'
       : score <= 4
       ? 'bg-amber-500'
       : 'bg-emerald-500';
@@ -52,7 +52,7 @@ export const PasswordStrengthMeter: React.FC<PasswordStrengthMeterProps> = ({
             !password
               ? 'text-slate-500'
               : hasSpaces || score <= 2
-              ? 'text-rose-600'
+              ? 'text-gold-600'
               : score <= 4
               ? 'text-amber-600'
               : 'text-emerald-600'
@@ -83,13 +83,13 @@ export const PasswordStrengthMeter: React.FC<PasswordStrengthMeterProps> = ({
       </div>
 
       {hasSpaces && (
-        <p className="text-[11px] text-rose-600 font-medium">
+        <p className="text-[11px] text-gold-600 font-medium">
           Password must not contain spaces.
         </p>
       )}
 
       {showMatchMismatch && (
-        <p className="text-[11px] text-rose-600 font-medium">
+        <p className="text-[11px] text-gold-600 font-medium">
           Passwords do not match.
         </p>
       )}

@@ -98,12 +98,12 @@ export const LimelightNav: React.FC<LimelightNavProps> = ({
           >
             {showIcons && icon && cloneElement(icon as React.ReactElement<any>, {
               className: `w-4 h-4 transition-all duration-200 ease-in-out ${
-                isCurrent ? 'opacity-100 text-[#b91c1c] scale-110' : 'opacity-80 text-slate-700 hover:text-[#b91c1c] hover:opacity-100'
+                isCurrent ? 'opacity-100 text-[#b9921c] scale-110' : 'opacity-80 text-slate-700 hover:text-[#b9921c] hover:opacity-100'
               } ${(icon.props as any)?.className || ''} ${iconClassName || ''}`,
             })}
             {showLabels && label && (
               <span className={`text-sm lg:text-[15px] font-bold tracking-tight font-mono transition-colors duration-200 whitespace-nowrap ${
-                isCurrent ? 'text-[#b91c1c] font-black' : 'text-slate-700 hover:text-[#b91c1c]'
+                isCurrent ? 'text-[#b9921c] font-black' : 'text-slate-700 hover:text-[#b9921c]'
               }`}>
                 {label}
               </span>
@@ -115,12 +115,12 @@ export const LimelightNav: React.FC<LimelightNavProps> = ({
       {/* Limelight Spotlight Indicator */}
       <div 
         ref={limelightRef}
-        className={`absolute top-0 z-10 w-12 h-[3.5px] rounded-none bg-[#b91c1c] shadow-[0_12px_24px_rgba(101,16,21,0.35)] ${
+        className={`absolute top-0 z-10 w-12 h-[3.5px] rounded-none bg-[#b9921c] shadow-[0_12px_24px_rgba(101, 80, 16, 0.35)] ${
           isReady ? 'transition-[left] duration-300 ease-in-out' : ''
         } ${limelightClassName || ''}`}
         style={{ left: '-999px' }}
       >
-        <div className="absolute left-[-45%] top-[3.5px] w-[190%] h-10 [clip-path:polygon(10%_100%,30%_0,70%_0,90%_100%)] bg-gradient-to-b from-[#b91c1c]/20 to-transparent pointer-events-none" />
+        <div className="absolute left-[-45%] top-[3.5px] w-[190%] h-10 [clip-path:polygon(10%_100%,30%_0,70%_0,90%_100%)] bg-gradient-to-b from-[#b9921c]/20 to-transparent pointer-events-none" />
       </div>
     </nav>
   );

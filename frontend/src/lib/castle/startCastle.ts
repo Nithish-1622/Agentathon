@@ -67,16 +67,16 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   /* ---------- materials ---------- */
   // Lambert keeps per-pixel cost low; everything static is merged below into a few draw calls
   const M = {
-    shoji: new THREE.MeshLambertMaterial({ map: shojiTex, emissive: new THREE.Color("#ff9d4a"), emissiveMap: shojiTex, emissiveIntensity: 0.45, side: THREE.DoubleSide }),
-    shaftWall: new THREE.MeshLambertMaterial({ color: "#e5aa75", map: shaftPaper, emissive: "#ff983e", emissiveMap: shaftPaper, emissiveIntensity: 0.65 }),
+    shoji: new THREE.MeshLambertMaterial({ map: shojiTex, emissive: new THREE.Color("#ffd24a"), emissiveMap: shojiTex, emissiveIntensity: 0.45, side: THREE.DoubleSide }),
+    shaftWall: new THREE.MeshLambertMaterial({ color: "#e5c975", map: shaftPaper, emissive: "#ffcf3e", emissiveMap: shaftPaper, emissiveIntensity: 0.65 }),
     wood: new THREE.MeshLambertMaterial({ map: woodTex }),
-    beam: new THREE.MeshLambertMaterial({ color: "#1d0d08" }),
-    red: new THREE.MeshLambertMaterial({ color: "#8e0a1f", emissive: new THREE.Color("#3a0008") }),
+    beam: new THREE.MeshLambertMaterial({ color: "#1d1808" }),
+    gold: new THREE.MeshLambertMaterial({ color: "#8e6d0a", emissive: new THREE.Color("#3a2c00") }),
     tatami: new THREE.MeshLambertMaterial({ map: tatamiTex }),
-    lantern: new THREE.MeshLambertMaterial({ color: "#ffcf8a", emissive: new THREE.Color("#ff7a1a"), emissiveIntensity: 2.4 }),
+    lantern: new THREE.MeshLambertMaterial({ color: "#ffcf8a", emissive: new THREE.Color("#ffc61a"), emissiveIntensity: 2.4 }),
   };
   // floating rooms/stairs (instanced only) dissolve as they near the lens, so a tumbling block never fills the view
-  [M.shoji, M.wood, M.tatami, M.beam, M.red].forEach((mat) => {
+  [M.shoji, M.wood, M.tatami, M.beam, M.gold].forEach((mat) => {
     mat.onBeforeCompile = (sh) => {
       sh.vertexShader = sh.vertexShader
         .replace("void main() {", "#ifdef USE_INSTANCING\nvarying float vNearD;\n#endif\nvoid main() {")
@@ -87,8 +87,8 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
       );
     };
   });
-  scene.add(new THREE.HemisphereLight("#ff9a6a", "#1a0610", 0.5));
-  const camLight = new THREE.PointLight("#ff8a8a", 18, 26, 1.6);
+  scene.add(new THREE.HemisphereLight("#ffda6a", "#1a1506", 0.5));
+  const camLight = new THREE.PointLight("#ffe28a", 18, 26, 1.6);
   scene.add(camLight);
 
   const box = (w, h, d, mat) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -122,7 +122,7 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
         p.position.set(x, fy + 3, z);
         world.add(p);
       });
-      const lin = box(7.4, 0.45, 0.55, M.red);
+      const lin = box(7.4, 0.45, 0.55, M.gold);
       lin.position.set(0, fy + 6.1, z);
       world.add(lin);
       const lin2 = box(6.8, 0.25, 0.4, M.beam);
@@ -217,7 +217,7 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   const rooms = new THREE.Group();
   scene.add(rooms);
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const roomMats = [M.shoji, M.wood, M.tatami, M.beam, M.red];
+  const roomMats = [M.shoji, M.wood, M.tatami, M.beam, M.gold];
   const perMat = mobile ? 22 : 44;
   const boxGeo = new THREE.BoxGeometry(1, 1, 1);
   const instanced = [];
@@ -406,7 +406,7 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   routePoint(0, DY, DOOR_Z, doorway.position);
   doorway.rotation.x = -turnAngle(DOOR_Z);
   scene.add(doorway);
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 6.2), new THREE.MeshBasicMaterial({ color: "#ff1030", fog: false, toneMapped: false }));
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 6.2), new THREE.MeshBasicMaterial({ color: "#ffc310", fog: false, toneMapped: false }));
   glow.position.z = -0.6;
   doorway.add(glow);
   const doorL = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 6), M.shoji);
@@ -415,7 +415,7 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   const doorR = doorL.clone();
   doorR.position.x = 1.6;
   doorway.add(doorR);
-  const df = box(7.4, 0.5, 0.5, M.red);
+  const df = box(7.4, 0.5, 0.5, M.gold);
   df.position.y = 3.2;
   doorway.add(df);
 
@@ -431,7 +431,7 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
     if (!context) return { texture, draw: () => {}, animated: false };
 
     const rows = [
-      { text: gate.what.toUpperCase(), y: 336, font: "800 44px 'Outfit', sans-serif", color: "#ef4444" },
+      { text: gate.what.toUpperCase(), y: 336, font: "800 44px 'Outfit', sans-serif", color: "#efc444" },
       { text: gate.at, y: 404, font: "600 28px 'DM Sans', sans-serif", color: "rgba(255,255,255,.9)" },
     ].filter((row) => row.text);
     const visibleWidth = canvas.width - 128;
@@ -478,13 +478,13 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
     routePoint(0, gate.fy + 6, gate.z, board.position);
     board.rotation.x = -turnAngle(gate.z);
 
-    const beam = box(7.4, 0.42, 0.55, M.red);
+    const beam = box(7.4, 0.42, 0.55, M.gold);
     board.add(beam);
     const signFrame = box(6.45, 2.5, 0.2, M.beam);
     signFrame.position.set(0, -1.3, 0);
     board.add(signFrame);
     for (const x of [-2.65, 2.65]) {
-      const hanger = box(0.1, 0.95, 0.12, M.red);
+      const hanger = box(0.1, 0.95, 0.12, M.gold);
       hanger.position.set(x, -0.5, 0);
       board.add(hanger);
     }
@@ -540,7 +540,7 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   }
   const dg = new THREE.BufferGeometry();
   dg.setAttribute("position", new THREE.BufferAttribute(dust, 3));
-  const dustMat = new THREE.PointsMaterial({ color: "#ffb36b", size: 0.08, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
+  const dustMat = new THREE.PointsMaterial({ color: "#ffda6b", size: 0.08, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
   scene.add(new THREE.Points(dg, dustMat));
 
   /* ---------- biwa shifts: the castle rearranges itself ---------- */

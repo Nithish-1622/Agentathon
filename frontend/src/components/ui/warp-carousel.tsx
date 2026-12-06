@@ -108,17 +108,17 @@ export const WARP_CAROUSEL_CARDS: WarpCard[] = [
     numeral: ["#f4eeb6", "#c4c688"],
     accent: "#f6efc0",
     glow: "#dacbe9",
-    mesh: ["#ff623e", "#f57337", "#e49435", "#fba03f", "#ef6b36", "#f14c36", "#f29a3e", "#a0a92e", "#a2ba36", "#fffe65", "#ffd852", "#f2863b", "#a5b12e", "#46821d", "#6a6127", "#b88b44", "#b6bd41", "#c4b838", "#7e9f27", "#3b5a19", "#412c10", "#0d1700", "#255b0c", "#98ad28", "#a5b232", "#3e7c1e", "#002800", "#00300f", "#5b9745", "#c1b833", "#f3983b", "#b3b431", "#6fa31f", "#9bc976", "#edd896", "#fd8c3d", "#ff5f3b", "#ff7d47", "#ffa880", "#ffc1d8", "#ff8d99", "#ff5438"],
+    mesh: ["#ffcf3e", "#f5c637", "#e4b835", "#fbcc3f", "#efc136", "#f1c236", "#f2c53e", "#a0a92e", "#a2ba36", "#fffe65", "#ffd852", "#f2c43b", "#a5b12e", "#46821d", "#6a6127", "#b88b44", "#b6bd41", "#c4b838", "#7e9f27", "#3b5a19", "#413510", "#0d1700", "#255b0c", "#98ad28", "#a5b232", "#3e7c1e", "#002800", "#00300f", "#5b9745", "#c1b833", "#f3c53b", "#b3b431", "#6fa31f", "#9bc976", "#edd896", "#fdcd3d", "#ffce3b", "#ffd147", "#ffdf80", "#fff0c1", "#ffe28d", "#ffcd38"],
   },
   {
     title: "Components\nin the kit",
     value: "72",
     footer: "Made by hand",
     detail: "wave",
-    numeral: ["#fffdf8", "#e8603f"],
-    accent: "#ff6a3d",
+    numeral: ["#fffdf8", "#e8be3f"],
+    accent: "#ffce3d",
     glow: "#6cc0ea",
-    mesh: ["#48001c", "#400119", "#41011d", "#4b021e", "#47021a", "#480019", "#7e0036", "#8c0033", "#4b0120", "#10000c", "#1f010b", "#390116", "#e84396", "#ff568c", "#dc433c", "#0e0705", "#090004", "#2f0213", "#ff9fd9", "#ff6f90", "#a53625", "#190d05", "#050002", "#2f0110", "#ff67b5", "#b11348", "#000000", "#11000c", "#3e021b", "#8a0c31", "#e31771", "#5d0027", "#3a0021", "#620030", "#640627", "#dc184a", "#c10b5f", "#920245", "#ab054f", "#910041", "#650226", "#c01240"],
+    mesh: ["#483600", "#403001", "#413101", "#4b3902", "#473602", "#483600", "#7e5e00", "#8c6900", "#4b3801", "#10000c", "#1f1701", "#392b01", "#e84396", "#ffd556", "#dcb43c", "#0e0705", "#090004", "#2f2402", "#ff9fd9", "#ffdb6f", "#a58525", "#191405", "#050002", "#2f2401", "#ff67b5", "#b18a13", "#000000", "#11000c", "#3e2f02", "#8a6a0c", "#e3b017", "#5d4600", "#3a0021", "#624a00", "#644c06", "#dcab18", "#c1940b", "#926e02", "#ab8205", "#916d00", "#654c02", "#c09412"],
   },
 ];
 
@@ -292,7 +292,7 @@ function bspline(t: number, out: number[]) {
 }
 
 function meshGrid(mesh: string[] | undefined): [number, number, number][] {
-  const fallback = ["#140507", "#2b090e", "#dc2626", "#050507"];
+  const fallback = ["#140507", "#2b2309", "#dcae26", "#050507"];
   const src = mesh && mesh.length ? mesh : fallback;
   const cols = src.map((c) => parseColor(c));
   const out: [number, number, number][] = [];
@@ -401,7 +401,7 @@ function paintCard(
       ctx.drawImage(imgEl, (CW - dw) / 2, (CH - dh) / 2, dw, dh);
     } else {
       const ph = ctx.createLinearGradient(0, 0, CW, CH);
-      ph.addColorStop(0, "#1c080b");
+      ph.addColorStop(0, "#1c1708");
       ph.addColorStop(1, "#09090b");
       ctx.fillStyle = ph;
       ctx.fillRect(0, 0, CW, CH);
@@ -1072,7 +1072,7 @@ export function WarpCarousel({
     let disposed = false;
     const bg = parseColor(background, [0, 0, 0]);
     const glowOverride = glow ? parseColor(glow) : null;
-    const glowCols = list.map((c) => (glowOverride ? glowOverride : parseColor(c.glow || "#dc2626")));
+    const glowCols = list.map((c) => (glowOverride ? glowOverride : parseColor(c.glow || "#dcae26")));
 
     const paintAll = (w: number) => {
       cardCanvases = list.map((card, i) => {

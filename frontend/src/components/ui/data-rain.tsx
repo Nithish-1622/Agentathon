@@ -33,7 +33,7 @@ const TAU = Math.PI * 2;
 const AGE_BUCKETS = 6;
 const SEGS_PER_BUCKET = 3;
 
-// Red, black, and white VyugamAI palette defaults
+// Gold, black, and white VyugamAI palette defaults
 const DEFAULT_CALM: RGB = [247, 85, 95];
 const DEFAULT_MID: RGB = [194, 21, 31];
 const DEFAULT_HOT: RGB = [101, 16, 21];
@@ -592,7 +592,7 @@ export default function DataRain(props: DataRainProps) {
     const render = (): void => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      // Use source-over blending so red streams remain vivid on light red and white canvas
+      // Use source-over blending so gold streams remain vivid on light gold and white canvas
       ctx.globalCompositeOperation = "source-over";
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
@@ -647,7 +647,7 @@ export default function DataRain(props: DataRainProps) {
         }
       }
 
-      /* Deep-red head sparks: fastest lines and firing lines */
+      /* Deep-gold head sparks: fastest lines and firing lines */
       const prevHead = head === 0 ? L - 1 : head - 1;
       ctx.lineWidth = HEAD_WIDTH;
       for (let depth = 0; depth < 2; depth++) {

@@ -2,7 +2,7 @@
 
 // Stroke Draw Type: outline type that draws itself with a pen, then fills from below like
 // liquid rising in a glass. A small accent glow rides the leading end of every stroke.
-// The hero mounts the lettering once the scroll-controlled assembly reaches its last frame.
+// A supplied progress value lets the hero scrub the same drawing timeline in either direction.
 
 import {
   type ReactNode,
@@ -26,6 +26,7 @@ export interface StrokeDrawTypeProps {
   letterSpacing?: number;
   color?: string;
   accentColor?: string;
+  progress?: number;
   duration?: number;
   stagger?: number;
   completedWordFills?: Readonly<Record<string, ReactNode>>;
@@ -69,8 +70,8 @@ interface Drop {
 
 export function StrokeDrawType({
   text, fontFamily, fontSize = 100, fontWeight = 400,
-  letterSpacing = -0.045, color: ink = "#ffffff", accentColor: accent = "#dc2626",
-  duration = 1.1, stagger = 0.075, completedWordFills, className,
+  letterSpacing = -0.045, color: ink = "#ffffff", accentColor: accent = "#dcae26",
+  progress, duration = 1.1, stagger = 0.075, completedWordFills, className,
 }: StrokeDrawTypeProps) {
   const strokeWidth = 1.6;
   const fill = ink;
@@ -316,9 +317,10 @@ export function StrokeDrawType({
       timeline(t, draw, level);
       paint(draw, level, t, dt, settle);
     };
-    if (reduced) {
-      render(total, 0, true);
-      setFinished(true);
+    if (reduced || progress !== undefined) {
+      const fraction = reduced ? 1 : clamp01(progress ?? 0);
+      render(total * fraction, 0, true);
+      setFinished(fraction === 1);
       return;
     }
     setFinished(false);
@@ -335,7 +337,7 @@ export function StrokeDrawType({
     };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
-  }, [layout, n, reduced, total, timeline, paint]);
+  }, [layout, n, reduced, progress, total, timeline, paint]);
 
   const vb = layout?.vb;
   const textProps = {

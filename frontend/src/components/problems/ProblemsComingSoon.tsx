@@ -22,15 +22,15 @@ export const ProblemsComingSoon: React.FC<ProblemsComingSoonProps> = () => {
       ref={sectionRef}
       className="relative min-h-[65vh] flex items-center justify-center py-20 overflow-hidden bg-transparent"
     >
-      {/* Subtle red and white geometric accents */}
+      {/* Subtle gold and white geometric accents */}
       <motion.div
         style={{ y: decorLeftY }}
-        className="hidden lg:block absolute top-20 left-10 w-24 h-24 border-2 border-red-400/60 bg-red-200/40 backdrop-blur-xs pointer-events-none rotate-12 shadow-lg shadow-red-500/10"
+        className="hidden lg:block absolute top-20 left-10 w-24 h-24 border-2 border-gold-400/60 bg-gold-200/40 backdrop-blur-xs pointer-events-none rotate-12 shadow-lg shadow-gold-500/10"
         aria-hidden="true"
       />
       <motion.div
         style={{ y: decorRightY }}
-        className="hidden lg:block absolute bottom-20 right-10 w-32 h-32 border-2 border-red-300/75 bg-red-500/15 backdrop-blur-xs pointer-events-none -rotate-6 shadow-lg shadow-red-500/10"
+        className="hidden lg:block absolute bottom-20 right-10 w-32 h-32 border-2 border-gold-300/75 bg-gold-500/15 backdrop-blur-xs pointer-events-none -rotate-6 shadow-lg shadow-gold-500/10"
         aria-hidden="true"
       />
 
@@ -39,11 +39,11 @@ export const ProblemsComingSoon: React.FC<ProblemsComingSoonProps> = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-gradient-to-b from-white/95 via-white/90 to-red-50/85 backdrop-blur-md border border-red-300 shadow-[0_24px_70px_-15px_rgba(194,21,31,0.25)] px-6 py-14 sm:px-12 sm:py-16 text-center relative overflow-hidden"
+          className="bg-gradient-to-b from-white/95 via-white/90 to-gold-50/85 backdrop-blur-md border border-gold-300 shadow-[0_24px_70px_-15px_rgba(194, 151, 21, 0.25)] px-6 py-14 sm:px-12 sm:py-16 text-center relative overflow-hidden"
         >
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#b91c1c] via-[#c2151f] to-red-500" />
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#b9921c] via-[#c29715] to-gold-500" />
 
-          <div className="mx-auto mb-6 w-14 h-14 bg-gradient-to-br from-red-100 to-white border border-red-300 text-[#b91c1c] flex items-center justify-center shadow-sm">
+          <div className="mx-auto mb-6 w-14 h-14 bg-gradient-to-br from-gold-100 to-white border border-gold-300 text-[#b9921c] flex items-center justify-center shadow-sm">
             <Lock className="w-6 h-6 stroke-[2.2]" />
           </div>
 

@@ -12,7 +12,7 @@ interface Ripple {
  * CyberCanvas
  * High-performance 60fps canvas rendering the animated Dotted Matrix Grid with:
  * - Orthogonal matrix of circular dots matching the reference image
- * - Autonomous traveling light spotlight sweeps that illuminate clusters of dots bright white/red
+ * - Autonomous traveling light spotlight sweeps that illuminate clusters of dots bright white/gold
  * - Continuous propagating wave ripples across the dots
  * - Interactive mouse/laser-cursor illumination spotlight with radial falloff
  * - Click shockwave ripples expanding across the dotted field
@@ -101,7 +101,7 @@ export const CyberCanvas: React.FC = () => {
       }
 
       // Clear with dark high-tech background
-      ctx.fillStyle = '#180607';
+      ctx.fillStyle = '#181406';
       ctx.fillRect(0, 0, width, height);
 
       // Autonomous Moving Light Spotlight Orbs (matching user's reference image)
@@ -119,9 +119,9 @@ export const CyberCanvas: React.FC = () => {
       ctx.save();
       const drawAtmosphericHalo = (cx: number, cy: number, rad: number, intensity: number) => {
         const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
-        grad.addColorStop(0, `rgba(247, 85, 95, ${0.16 * intensity})`);
-        grad.addColorStop(0.4, `rgba(194, 21, 31, ${0.08 * intensity})`);
-        grad.addColorStop(1, 'rgba(24,6,7,0)');
+        grad.addColorStop(0, `rgba(247, 206, 85, ${0.16 * intensity})`);
+        grad.addColorStop(0.4, `rgba(194, 151, 21, ${0.08 * intensity})`);
+        grad.addColorStop(1, 'rgba(24,20,6,0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(cx, cy, rad, 0, Math.PI * 2);
@@ -141,7 +141,7 @@ export const CyberCanvas: React.FC = () => {
 
       // Batch 1: Standard dim background dots for maximum 60fps performance
       ctx.save();
-      ctx.fillStyle = 'rgba(184,148,150,0.16)';
+      ctx.fillStyle = 'rgba(184,175,148,0.16)';
       ctx.beginPath();
 
       const illuminatedDots: Array<{
@@ -217,14 +217,14 @@ export const CyberCanvas: React.FC = () => {
       ctx.fill();
       ctx.restore();
 
-      // Batch 2: Render illuminated dots with glowing red/white cores
+      // Batch 2: Render illuminated dots with glowing gold/white cores
       ctx.save();
       for (let i = 0; i < illuminatedDots.length; i++) {
         const dot = illuminatedDots[i];
 
         if (dot.isSuperBright) {
-          // Intense pure white core with a red halo
-          ctx.fillStyle = `rgba(247, 85, 95, ${dot.alpha * 0.4})`;
+          // Intense pure white core with a gold halo
+          ctx.fillStyle = `rgba(247, 206, 85, ${dot.alpha * 0.4})`;
           ctx.beginPath();
           ctx.arc(dot.x, dot.y, dot.radius * 1.5, 0, Math.PI * 2);
           ctx.fill();
@@ -234,8 +234,8 @@ export const CyberCanvas: React.FC = () => {
           ctx.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          // Soft red glow
-          ctx.fillStyle = `rgba(194, 21, 31, ${dot.alpha})`;
+          // Soft gold glow
+          ctx.fillStyle = `rgba(194, 151, 21, ${dot.alpha})`;
           ctx.beginPath();
           ctx.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2);
           ctx.fill();
@@ -246,8 +246,8 @@ export const CyberCanvas: React.FC = () => {
       // Subtle flowing cyber energy vectors across the bottom for branding continuity
       ctx.save();
       const waveConfigs = [
-        { freq: 0.002, speed: 0.7, amp: height * 0.12, yOffset: height * 0.55, color: 'rgba(199,2,14,0.14)' },
-        { freq: 0.0028, speed: -0.6, amp: height * 0.16, yOffset: height * 0.58, color: 'rgba(248,56,68,0.18)' },
+        { freq: 0.002, speed: 0.7, amp: height * 0.12, yOffset: height * 0.55, color: 'rgba(199, 150, 2, 0.14)' },
+        { freq: 0.0028, speed: -0.6, amp: height * 0.16, yOffset: height * 0.58, color: 'rgba(248, 200, 56, 0.18)' },
       ];
 
       waveConfigs.forEach(wave => {

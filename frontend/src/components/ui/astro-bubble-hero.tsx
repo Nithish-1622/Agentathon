@@ -174,13 +174,13 @@ const PALETTES: { [K in AstroPaletteName]: AstroPalette } = {
     name: "Nebula",
     accent: "#6a22ff",
     frame: "#c3a8ff",
-    colors: ["#6f3cff", "#4b1fd6", "#8f5bff", "#c04dff", "#ff4fd2", "#ff8ad9", "#3d6bff", "#b8a4ff", "#ead9ff", "#2a118f", "#ff6f91", "#7cd3ff"],
+    colors: ["#6f3cff", "#4b1fd6", "#8f5bff", "#c04dff", "#ff4fd2", "#ff8ad9", "#3d6bff", "#b8a4ff", "#ead9ff", "#2a118f", "#ffdb6f", "#7cd3ff"],
   },
   solar: {
     name: "Solar",
-    accent: "#e23d00",
-    frame: "#ffb48c",
-    colors: ["#ff5a1f", "#e23d00", "#ff7a00", "#ffa400", "#ffd23f", "#ff3d6e", "#ff8f6b", "#ffe08a", "#fff1cc", "#b52a00", "#ff5fa2", "#ffc2a1"],
+    accent: "#e2aa00",
+    frame: "#ffe28c",
+    colors: ["#ffc71f", "#e2aa00", "#ffbf00", "#ffa400", "#ffd23f", "#ffce3d", "#ffda6b", "#ffe08a", "#fff1cc", "#b58800", "#ffd75f", "#ffe8a1"],
   },
 }
 

@@ -1,158 +1,146 @@
 import { useEffect, useRef, useState } from 'react';
-import { StrokeDrawType } from '@/components/ui/stroke-draw-type';
-import GifText from '@/components/ui/gif-text';
 import { GradientText } from '@/components/ui/gradient-text-fill';
+import GifText from '@/components/ui/gif-text';
+import { StrokeDrawType } from '@/components/ui/stroke-draw-type';
 import { CountdownTimer } from '../common/CountdownTimer';
+import { OrbMotion } from './OrbMotion';
 import './HeroSection.css';
-
-const clamp = (value: number) => Math.max(0, Math.min(1, value));
-
-function RunningOrb({ active }: { active: boolean }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-
-  useEffect(() => {
-    const video = ref.current;
-    if (!video || !active) return;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let visible = false;
-    const update = () => {
-      if (visible && !document.hidden && !motion.matches) {
-        void video.play().catch(() => setPlaying(false));
-      } else {
-        video.pause();
-      }
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
-    });
-    if (video.readyState >= 1) video.currentTime = 0;
-    observer.observe(video);
-    document.addEventListener('visibilitychange', update);
-    motion.addEventListener('change', update);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener('visibilitychange', update);
-      motion.removeEventListener('change', update);
-      video.pause();
-      setPlaying(false);
-    };
-  }, [active]);
-
-  return <video ref={ref} className="orb-hero__running" data-playing={active && playing}
-    src="/hero/clockwork-running.mp4" preload="none" muted playsInline loop disablePictureInPicture
-    onPlaying={() => setPlaying(true)} />;
-}
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const idleRef = useRef<HTMLVideoElement>(null);
-  const [showTitle, setShowTitle] = useState(false);
+  const [assembly, setAssembly] = useState(0);
 
   useEffect(() => {
     const section = sectionRef.current;
     const stage = stageRef.current;
     const video = videoRef.current;
-    const idle = idleRef.current;
-    if (!section || !stage || !video || !idle) return;
+    if (!section || !stage || !video) return;
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
-    let desiredTime = 0;
-    let idleActive = false;
-    let assemblyComplete = false;
-
-    // Finish the outstanding seek before requesting the newest scroll position.
+    let target = 0;
+    let playBlocked = false;
+    let disposed = false;
     const seek = () => {
-      if (video.readyState >= 1 && !video.seeking && Math.abs(video.currentTime - desiredTime) >= 1 / 48) {
-        video.currentTime = desiredTime;
+      if (disposed) return;
+      if (motion.matches || video.error) {
+        video.pause();
+        setAssembly(target);
+        return;
       }
-      setShowTitle(assemblyComplete && (motion.matches || !!video.error ||
-        (video.readyState >= 2 && !video.seeking && Math.abs(video.currentTime - desiredTime) < 1 / 48)));
+      if (video.readyState < 1 || video.seeking || !Number.isFinite(video.duration)) return;
+      const lastFrame = video.duration - 1 / 24;
+      if (target === 1 && !playBlocked) {
+        if (video.ended) {
+          setAssembly(1);
+          return;
+        }
+        // A fast scroll can skip much of the assembly. Let the actual closing
+        // frames play into the orbit at their filmed speed before switching.
+        const closingShot = Math.max(0, video.duration - .75);
+        if (video.currentTime < closingShot - 1 / 48) {
+          video.currentTime = closingShot;
+          return;
+        }
+        setAssembly(Math.min(.9999, video.currentTime / lastFrame));
+        if (video.paused) void video.play().catch((error: DOMException) => {
+          if (error.name === 'AbortError' || disposed) return;
+          playBlocked = true;
+          seek();
+        });
+        return;
+      }
+      video.pause();
+      const time = target * lastFrame;
+      if (Math.abs(video.currentTime - time) >= 1 / 48) {
+        setAssembly(Math.min(1, video.currentTime / lastFrame));
+        video.currentTime = time;
+      } else {
+        setAssembly(target);
+      }
     };
-
-    const update = () => {
+    const updateReveal = () => {
       frame = 0;
       const distance = Math.max(1, section.offsetHeight - stage.offsetHeight);
-      const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
-      const progress = motion.matches ? 1 : clamp((stickyTop - section.getBoundingClientRect().top) / distance);
-      const assembly = clamp(progress / 0.65);
-      assemblyComplete = assembly === 1;
-      const countdown = clamp((progress - 0.82) / 0.12);
-      // Blend the floating pieces into their filmed positions as scrolling starts.
-      const idleOpacity = 1 - clamp(progress / 0.025);
-      stage.style.setProperty('--idle-opacity', String(idleOpacity));
-      const showIdle = idleOpacity > 0 && !document.hidden;
-      if (idleActive !== showIdle) {
-        idleActive = showIdle;
-        if (showIdle) {
-          void idle.play().catch(() => { /* The opening poster covers blocked autoplay. */ });
-        } else {
-          idle.pause();
-        }
-      }
-      stage.style.setProperty('--timer-reveal', String(countdown));
-      stage.style.setProperty('--assemble', String(assembly));
-      if (Number.isFinite(video.duration)) {
-        desiredTime = assembly * Math.max(0, video.duration - 1 / 24);
-      }
+      const top = parseFloat(getComputedStyle(stage).top) || 0;
+      const progress = (top - section.getBoundingClientRect().top) / distance;
+      target = motion.matches ? 1 : Math.max(0, Math.min(1, progress / 0.76));
       seek();
+      const reveal = motion.matches ? 1 : Math.max(0, Math.min(1, (progress - 0.5) / 0.32));
+      stage.style.setProperty('--timer-reveal', String(reveal));
     };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+    const scheduleReveal = () => {
+      if (!frame) frame = requestAnimationFrame(updateReveal);
     };
-
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    motion.addEventListener('change', schedule);
-    document.addEventListener('visibilitychange', schedule);
-    video.addEventListener('loadedmetadata', schedule);
-    video.addEventListener('loadeddata', schedule);
-    video.addEventListener('error', schedule);
+    updateReveal();
+    video.addEventListener('loadedmetadata', seek);
     video.addEventListener('seeked', seek);
+    const followClosingShot = () => { if (target === 1) seek(); };
+    video.addEventListener('timeupdate', followClosingShot);
+    video.addEventListener('ended', followClosingShot);
+    video.addEventListener('error', seek);
+    motion.addEventListener('change', scheduleReveal);
+    window.addEventListener('scroll', scheduleReveal, { passive: true });
+    window.addEventListener('resize', scheduleReveal);
     return () => {
+      disposed = true;
+      video.pause();
       cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      motion.removeEventListener('change', schedule);
-      document.removeEventListener('visibilitychange', schedule);
-      idle.pause();
-      video.removeEventListener('loadedmetadata', schedule);
-      video.removeEventListener('loadeddata', schedule);
-      video.removeEventListener('error', schedule);
+      motion.removeEventListener('change', scheduleReveal);
+      video.removeEventListener('loadedmetadata', seek);
       video.removeEventListener('seeked', seek);
+      video.removeEventListener('timeupdate', followClosingShot);
+      video.removeEventListener('ended', followClosingShot);
+      video.removeEventListener('error', seek);
+      window.removeEventListener('scroll', scheduleReveal);
+      window.removeEventListener('resize', scheduleReveal);
     };
   }, []);
 
   return (
     <section id="home" ref={sectionRef} className="orb-hero" aria-labelledby="orb-title">
       <div ref={stageRef} className="orb-hero__stage">
-        <div className="orb-hero__film" aria-hidden="true">
-          <video ref={videoRef} src="/hero/clockwork-orb.mp4" poster="/hero/clockwork-orb.jpg"
-            muted playsInline preload="auto" disablePictureInPicture />
-          <video ref={idleRef} className="orb-hero__idle" src="/hero/clockwork-idle.mp4"
-            poster="/hero/clockwork-orb.jpg" muted playsInline loop preload="none" disablePictureInPicture />
-          <RunningOrb active={showTitle} />
-        </div>
-        <h1 id="orb-title" className="orb-hero__title" aria-label="AI AGENTATHON">
-          {showTitle && (
-            <StrokeDrawType text="AI AGENTATHON" fontFamily="'BBH Bartle', 'Outfit', sans-serif"
+        <div className="orb-hero__scene">
+          <h1 id="orb-title" className="orb-hero__title" aria-label="AI AGENTATHON">
+            <StrokeDrawType text="AI AGENTATHON" progress={assembly}
+              fontFamily="'BBH Bartle', 'Outfit', sans-serif"
               completedWordFills={{
-                AI: <GifText text="AI" containerClassName="orb-hero__gif" className="orb-hero__gif-fill" />,
+                AI: (
+                  <GifText
+                    text="AI"
+                    gif="/hero/ai-fill.gif"
+                    className="orb-hero__ai-gif-text font-normal tracking-[-0.045em] text-[100px]"
+                    containerClassName="orb-hero__ai-gif-container"
+                  />
+                ),
                 AGENTATHON: (
-                  <GradientText className="orb-hero__word-fill" colors="#450a0a, #991b1b, #dc2626, #ef4444">
+                  <GradientText
+                    className="orb-hero__agentathon-gradient py-0"
+                    colors="#FFCF67, #d3a61d, #FFCF67, #d3a61d"
+                    style={{
+                      backgroundImage: 'linear-gradient(90deg, #FFCF67 0%, #d3a61d 100%)',
+                      fontFamily: "'BBH Bartle', 'Outfit', sans-serif",
+                      fontSize: 100,
+                      fontWeight: 400,
+                      letterSpacing: '-4.5px',
+                      fontKerning: 'normal',
+                    }}
+                  >
                     AGENTATHON
                   </GradientText>
                 ),
               }}
             />
-          )}
-        </h1>
-        <div className="orb-hero__timer" hidden={!showTitle}><CountdownTimer /></div>
+          </h1>
+          <div className="orb-hero__film" data-assembled={assembly === 1} aria-hidden="true">
+            <video ref={videoRef} src="/hero/tech-orb-full.mp4" poster="/hero/tech-orb-opening.jpg"
+              muted playsInline preload="auto" disablePictureInPicture />
+            <OrbMotion videoRef={videoRef} complete={assembly === 1} />
+          </div>
+        </div>
+        <div className="orb-hero__timer"><CountdownTimer /></div>
         <div className="orb-hero__cue" aria-hidden="true">Scroll <i /></div>
       </div>
     </section>

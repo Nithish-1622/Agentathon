@@ -17,8 +17,8 @@ export const ZOOM_END = 0.96; // Leaves ~28vh buffer at scale = 1 before unpinni
 export const START_SCALE_OVERRIDE: number | null = null;
 export const SYMBIOTE_SPEED = 0.35;
 export const VEIN_DENSITY = 5.5;
-export const RED_BRIGHT = '#ef4444';
-export const RED_DARK = '#7f1d1d';
+export const GOLD_BRIGHT = '#efc444';
+export const GOLD_DARK = '#7f661d';
 
 /* ==========================================================================
  * Endless 3D Cards Constants (preserved from endless.tsx)
@@ -193,8 +193,8 @@ uniform float uTime;
 uniform vec2 uResolution;
 uniform float uSpeed;
 uniform float uVeinDensity;
-uniform vec3 uRedBright;
-uniform vec3 uRedDark;
+uniform vec3 uGoldBright;
+uniform vec3 uGoldDark;
 
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -279,15 +279,15 @@ void main() {
   float pulse = 0.88 + 0.12 * sin(uTime * 1.6);
 
   vec3 deepBody = vec3(0.06, 0.005, 0.01);
-  vec3 bodyCol = mix(deepBody, uRedDark, warpNoise * 0.75);
-  bodyCol += uRedBright * (frontEdge * 1.25 + feelerMask * 0.65) * pulse;
+  vec3 bodyCol = mix(deepBody, uGoldDark, warpNoise * 0.75);
+  bodyCol += uGoldBright * (frontEdge * 1.25 + feelerMask * 0.65) * pulse;
   bodyCol += vec3(1.0, 0.45, 0.45) * spec * 0.55 * alpha;
 
-  // Target final state matching AgentathonTunnel's center red rectangle
+  // Target final state matching AgentathonTunnel's center gold rectangle
   float vy = abs(uv.y - 0.5) * 2.0;
-  vec3 rectGrad = mix(uRedBright, uRedDark, smoothstep(0.0, 0.95, vy));
+  vec3 rectGrad = mix(uGoldBright, uGoldDark, smoothstep(0.0, 0.95, vy));
   float bevel = smoothstep(0.92, 1.0, max(abs(uv.x - 0.5) * 2.0, vy));
-  rectGrad = mix(rectGrad, uRedDark * 0.65, bevel * 0.6);
+  rectGrad = mix(rectGrad, uGoldDark * 0.65, bevel * 0.6);
 
   float resolveMix = smoothstep(0.72, 1.0, uProgress);
   vec3 finalCol = mix(bodyCol, rectGrad, resolveMix);
@@ -410,15 +410,15 @@ export const SymbioteZoomTransition: React.FC = () => {
             uResLoc = gl.getUniformLocation(prog, 'uResolution');
             uSpeedLoc = gl.getUniformLocation(prog, 'uSpeed');
             uVeinLoc = gl.getUniformLocation(prog, 'uVeinDensity');
-            uBrightLoc = gl.getUniformLocation(prog, 'uRedBright');
-            uDarkLoc = gl.getUniformLocation(prog, 'uRedDark');
+            uBrightLoc = gl.getUniformLocation(prog, 'uGoldBright');
+            uDarkLoc = gl.getUniformLocation(prog, 'uGoldDark');
           }
         }
       }
     }
 
-    const brightVec = hexToVec3(RED_BRIGHT);
-    const darkVec = hexToVec3(RED_DARK);
+    const brightVec = hexToVec3(GOLD_BRIGHT);
+    const darkVec = hexToVec3(GOLD_DARK);
 
     let currentP = 0;
     let inView = true;
@@ -576,7 +576,7 @@ export const SymbioteZoomTransition: React.FC = () => {
           id="agentic-engineering"
           className="flex min-h-svh flex-col items-center justify-center bg-black px-6 py-24 text-center"
         >
-          <p className="text-xs font-bold uppercase tracking-[0.28em] text-red-500">What is</p>
+          <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold-500">What is</p>
           <h2 className="mt-3 font-['Outfit'] text-4xl font-extrabold uppercase tracking-tight text-white sm:text-6xl">
             Agentic Engineering
           </h2>

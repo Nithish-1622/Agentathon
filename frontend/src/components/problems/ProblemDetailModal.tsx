@@ -85,7 +85,7 @@ export const ProblemDetailModal: React.FC<ProblemDetailModalProps> = ({ problem,
       setIsLocked(true);
       setMessage({
         type: 'success',
-        text: `Problem Statement ${problem.id} locked for your team! Redirecting to Team Portal...`,
+        text: `Problem Statement ${problem.id} locked for your team! Goldirecting to Team Portal...`,
       });
       if (onSelectSuccess) onSelectSuccess();
 
@@ -108,13 +108,13 @@ export const ProblemDetailModal: React.FC<ProblemDetailModalProps> = ({ problem,
         <div className="p-6 border-b border-slate-200 flex items-start justify-between bg-slate-50">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="bg-[#b91c1c] text-white font-mono font-bold px-3 py-1 rounded-none text-xs">
+              <span className="bg-[#b9921c] text-white font-mono font-bold px-3 py-1 rounded-none text-xs">
                 {problem.id}
               </span>
               <span className="bg-slate-200 text-slate-800 px-3 py-1 rounded-none text-xs font-semibold">
                 {problem.category}
               </span>
-              <span className="bg-red-50 text-red-700 px-3 py-1 rounded-none text-xs font-bold border border-red-200">
+              <span className="bg-gold-50 text-gold-700 px-3 py-1 rounded-none text-xs font-bold border border-gold-200">
                 {problem.domain_bucket}
               </span>
             </div>
@@ -136,7 +136,7 @@ export const ProblemDetailModal: React.FC<ProblemDetailModalProps> = ({ problem,
           
           {message && (
             <div className={`p-4 rounded-none flex items-center gap-3 border text-xs font-bold ${
-              message.type === 'success' ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-rose-50 border-rose-300 text-rose-700'
+              message.type === 'success' ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-gold-50 border-gold-300 text-gold-700'
             }`}>
               {message.type === 'success' ? <CheckCircle className="w-5 h-5 shrink-0" /> : <AlertCircle className="w-5 h-5 shrink-0" />}
               <span>{message.text}</span>
@@ -145,7 +145,7 @@ export const ProblemDetailModal: React.FC<ProblemDetailModalProps> = ({ problem,
 
           {/* Organization Info */}
           <div className="bg-slate-50 p-4 rounded-none flex items-center gap-3 border border-slate-200">
-            <Building className="w-5 h-5 text-red-600 shrink-0" />
+            <Building className="w-5 h-5 text-gold-600 shrink-0" />
             <div>
               <div className="text-xs text-slate-500 font-semibold">Ministry / Organization</div>
               <div className="text-slate-900 font-extrabold">{problem.organization}</div>
@@ -154,7 +154,7 @@ export const ProblemDetailModal: React.FC<ProblemDetailModalProps> = ({ problem,
 
           {/* Problem Statement Detail */}
           <div>
-            <h4 className="text-xs font-bold text-red-700 uppercase tracking-wider mb-2 flex items-center gap-2">
+            <h4 className="text-xs font-bold text-gold-700 uppercase tracking-wider mb-2 flex items-center gap-2">
               <Layers className="w-4 h-4" />
               <span>Problem Background & Challenge Description</span>
             </h4>
@@ -178,14 +178,14 @@ export const ProblemDetailModal: React.FC<ProblemDetailModalProps> = ({ problem,
           {problem.dataset_url && (
             <div className="flex items-center justify-between p-4 bg-slate-50 border border-slate-200 rounded-none">
               <div className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-red-600" />
+                <ExternalLink className="w-4 h-4 text-gold-600" />
                 <span className="text-xs text-slate-700 font-semibold">Dataset / Reference Code Repository</span>
               </div>
               <a
                 href={problem.dataset_url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-xs font-bold text-red-600 hover:text-red-800 hover:underline flex items-center gap-1"
+                className="text-xs font-bold text-gold-600 hover:text-gold-800 hover:underline flex items-center gap-1"
               >
                 <span>View Repository</span>
                 <ExternalLink className="w-3 h-3" />
@@ -199,7 +199,7 @@ export const ProblemDetailModal: React.FC<ProblemDetailModalProps> = ({ problem,
         <div className="p-6 border-t border-slate-200 bg-slate-50 flex flex-col gap-3">
           {message && (
             <div className={`px-3.5 py-2.5 rounded-none flex items-center gap-2 border text-xs font-bold ${
-              message.type === 'success' ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-rose-50 border-rose-300 text-rose-700'
+              message.type === 'success' ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-gold-50 border-gold-300 text-gold-700'
             }`}>
               {message.type === 'success' ? <CheckCircle className="w-4 h-4 shrink-0" /> : <AlertCircle className="w-4 h-4 shrink-0" />}
               <span>{message.text}</span>
@@ -208,7 +208,7 @@ export const ProblemDetailModal: React.FC<ProblemDetailModalProps> = ({ problem,
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-xs text-slate-600 font-medium">
-              Round 1 submissions: <span className="font-bold text-red-700 font-mono">{problem.submissions_count}</span>
+              Round 1 submissions: <span className="font-bold text-gold-700 font-mono">{problem.submissions_count}</span>
             </div>
 
             <div className="flex items-center gap-3 w-full sm:w-auto relative z-20">
@@ -226,7 +226,7 @@ export const ProblemDetailModal: React.FC<ProblemDetailModalProps> = ({ problem,
                 className={`w-full sm:w-auto px-6 py-2.5 rounded-none font-bold text-xs shadow-md transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 ${
                   isLocked
                     ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                    : 'bg-[#b91c1c] hover:bg-red-900 active:scale-[0.98] text-white'
+                    : 'bg-[#b9921c] hover:bg-gold-900 active:scale-[0.98] text-white'
                 }`}
               >
                 {isLocked && <CheckCircle className="w-4 h-4" />}

@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <defs>
-    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff434a"/>
-      <stop offset=".48" stop-color="#e50919"/>
-      <stop offset="1" stop-color="#8f0010"/>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd043"/>
+      <stop offset=".48" stop-color="#e5ae09"/>
+      <stop offset="1" stop-color="#8f6b00"/>
     </linearGradient>
     <linearGradient id="gloss" x1="0" y1="0" x2=".15" y2="1">
       <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
@@ -26,10 +26,10 @@
       </feMerge>
     </filter>
   </defs>
-  <rect x="4" y="4" width="248" height="248" rx="20" fill="#310008"/>
-  <rect x="8" y="8" width="240" height="240" rx="17" fill="url(#red)"/>
+  <rect x="4" y="4" width="248" height="248" rx="20" fill="#312500"/>
+  <rect x="8" y="8" width="240" height="240" rx="17" fill="url(#gold)"/>
   <rect x="8" y="8" width="240" height="240" rx="17" fill="url(#shine)"/>
   <path d="M25 14h206a9 9 0 0 1 9 9v83c-52 27-143 24-232-1V23a9 9 0 0 1 17-9Z" fill="url(#gloss)"/>
   <text x="128" y="188" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="168" font-weight="900" fill="#070707" filter="url(#shadow)">?</text>
-  <rect x="8.5" y="8.5" width="239" height="239" rx="16.5" fill="none" stroke="#ff8b91" stroke-opacity=".48"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="16.5" fill="none" stroke="#ffe28b" stroke-opacity=".48"/>
 </svg>

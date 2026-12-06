@@ -312,40 +312,40 @@ export function CursorMultifollow({ global = false }: { global?: boolean }) {
   return (
     <Stage global={global}>
       <Cursor
-        style={{ backgroundColor: "#ce222c", width: 6, height: 6, borderRadius: "50%" }}
+        style={{ backgroundColor: "#cea322", width: 6, height: 6, borderRadius: "50%" }}
         variants={{ pressed: { scale: 0.5 } }}
       />
       <Cursor
         style={{
           borderRadius: 20,
-          border: "2px solid #f7555f",
+          border: "2px solid #f7ce55",
           backgroundColor: "transparent",
           width: 14,
           height: 14,
         }}
-        variants={{ pressed: { scale: 0.6, borderColor: "#fc848b" } }}
+        variants={{ pressed: { scale: 0.6, borderColor: "#fcde84" } }}
         spring={{ stiffness: 1000, damping: 50 }}
       />
       <Cursor
         style={{
           borderRadius: 20,
-          border: "2px solid #fc848b",
+          border: "2px solid #fcde84",
           backgroundColor: "transparent",
           width: 22,
           height: 22,
         }}
-        variants={{ pressed: { scale: 0.7, borderColor: "#f97981" } }}
+        variants={{ pressed: { scale: 0.7, borderColor: "#f9d979" } }}
         spring={{ stiffness: 800, damping: 70 }}
       />
       <Cursor
         style={{
           borderRadius: 20,
-          border: "2px solid #f97981",
+          border: "2px solid #f9d979",
           backgroundColor: "transparent",
           width: 30,
           height: 30,
         }}
-        variants={{ pressed: { scale: 0.8, borderColor: "#f83844" } }}
+        variants={{ pressed: { scale: 0.8, borderColor: "#f8c838" } }}
         spring={{ stiffness: 700, damping: 90 }}
       />
     </Stage>

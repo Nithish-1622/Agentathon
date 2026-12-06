@@ -10,16 +10,16 @@ export interface WovenLightHeroProps {
 }
 
 const HERO_BUBBLE_COLORS = [
-  '#7f1d1d',
-  '#dc2626',
-  '#ef4444',
+  '#7f661d',
+  '#dcae26',
+  '#efc444',
   '#ffffff',
-  '#fca5a5',
-  '#991b1b',
-  '#450a0a',
-  '#fecaca',
-  '#b91c1c',
-  '#f87171',
+  '#fce6a5',
+  '#997a1b',
+  '#45360a',
+  '#fef1ca',
+  '#b9921c',
+  '#f8d671',
 ];
 
 export const WovenLightHero: React.FC<WovenLightHeroProps> = () => {
@@ -71,7 +71,7 @@ export const WovenLightHero: React.FC<WovenLightHeroProps> = () => {
   );
 };
 
-/* --- Extruded 3D Zenith-style geometric shapes in Red / Black / White --- */
+/* --- Extruded 3D Zenith-style geometric shapes in Gold / Black / White --- */
 function createPlusShape(size: number, arm: number): THREE.Shape {
   const s = new THREE.Shape();
   const h = size;
@@ -138,7 +138,7 @@ const WovenCanvas: React.FC = () => {
     rimLight.position.set(5, -3, 2);
     scene.add(ambLight, keyLight, rimLight);
 
-    // Floating 3D geometric shapes around edges (Zenith-inspired, Red/Black/White)
+    // Floating 3D geometric shapes around edges (Zenith-inspired, Gold/Black/White)
     const shapesGroup = new THREE.Group();
     scene.add(shapesGroup);
 
@@ -152,12 +152,12 @@ const WovenCanvas: React.FC = () => {
 
     const plusGeo = new THREE.ExtrudeGeometry(createPlusShape(0.72, 0.25), extrudeOpts);
     plusGeo.center();
-    const redMat = new THREE.MeshStandardMaterial({
-      color: '#dc2626',
+    const goldMat = new THREE.MeshStandardMaterial({
+      color: '#dcae26',
       roughness: 0.32,
       metalness: 0.25,
     });
-    const plusMesh = new THREE.Mesh(plusGeo, redMat);
+    const plusMesh = new THREE.Mesh(plusGeo, goldMat);
     plusMesh.scale.setScalar(1.2);
     plusMesh.rotation.set(0.45, 0.3, 0.2);
     shapesGroup.add(plusMesh);
@@ -186,7 +186,7 @@ const WovenCanvas: React.FC = () => {
     shapesGroup.add(starMesh);
 
     const icoGeo = new THREE.IcosahedronGeometry(0.55, 0);
-    const icoMesh = new THREE.Mesh(icoGeo, redMat);
+    const icoMesh = new THREE.Mesh(icoGeo, goldMat);
     icoMesh.scale.setScalar(1.15);
     shapesGroup.add(icoMesh);
 
@@ -204,7 +204,7 @@ const WovenCanvas: React.FC = () => {
       const halfH = (z: number) => Math.tan(halfFovRad) * (camera.position.z - z);
       const halfW = (z: number) => halfH(z) * camera.aspect;
 
-      // Red plus -> Top-left edge (partially visible)
+      // Gold plus -> Top-left edge (partially visible)
       plusMesh.position.set(-halfW(-0.5) * 0.65, halfH(-0.5) + 0.15, -0.5);
       // White star -> Bottom-left edge (partially visible)
       starBaseY = -halfH(-0.4) + 0.25;
@@ -212,7 +212,7 @@ const WovenCanvas: React.FC = () => {
       // Dark torus -> Bottom-right edge (partially visible)
       torusBaseY = -halfH(-0.4) - 0.05;
       torusMesh.position.set(halfW(-0.4) * 0.72, torusBaseY, -0.4);
-      // Red icosahedron -> Top-right corner/edge (partially visible)
+      // Gold icosahedron -> Top-right corner/edge (partially visible)
       icoMesh.position.set(halfW(-0.9) - 0.1, halfH(-0.9) - 0.05, -0.9);
       // 5th shape: White octahedron -> Middle-right edge (partially visible)
       octaBaseY = 0.25;
@@ -254,12 +254,12 @@ const WovenCanvas: React.FC = () => {
       const paletteRoll = Math.random();
       const col = new THREE.Color(
         paletteRoll < 0.45
-          ? '#dc2626'
+          ? '#dcae26'
           : paletteRoll < 0.7
-            ? '#ef4444'
+            ? '#efc444'
             : paletteRoll < 0.88
               ? '#ffffff'
-              : '#991b1b',
+              : '#997a1b',
       );
       colors[i * 3] = col.r;
       colors[i * 3 + 1] = col.g;
@@ -272,10 +272,10 @@ const WovenCanvas: React.FC = () => {
     const points = new THREE.Points(geometry, material);
     scene.add(points);
 
-    // Load /images/agentathon-logo.png and isolate the "A" glyph
+    // Load the supplied gold wordmark and isolate the "A" glyph
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.src = '/images/agentathon-logo.png';
+    img.src = '/images/agentathon-gold-logo.png';
     img.onload = () => {
       if (disposed) return;
       const off = document.createElement('canvas');
@@ -446,7 +446,7 @@ const WovenCanvas: React.FC = () => {
       starGeo.dispose();
       icoGeo.dispose();
       octaGeo.dispose();
-      redMat.dispose();
+      goldMat.dispose();
       darkMat.dispose();
       whiteMat.dispose();
       renderer.dispose();

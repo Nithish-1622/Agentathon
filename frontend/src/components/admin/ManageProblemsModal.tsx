@@ -60,7 +60,7 @@ export const ManageProblemsModal: React.FC<ManageProblemsModalProps> = ({ isOpen
         
         <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-white">
           <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
-            <PlusCircle className="w-5 h-5 text-[#c8102e]" />
+            <PlusCircle className="w-5 h-5 text-[#c89a10]" />
             <span>Publish New Problem Statement</span>
           </h3>
           <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors">
@@ -70,7 +70,7 @@ export const ManageProblemsModal: React.FC<ManageProblemsModalProps> = ({ isOpen
 
         <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-4 text-xs text-slate-600">
           {msg && (
-            <div className="p-3 bg-rose-50 border border-rose-200 text-rose-600 rounded-xl">
+            <div className="p-3 bg-gold-50 border border-gold-200 text-gold-600 rounded-xl">
               {msg}
             </div>
           )}
@@ -84,7 +84,7 @@ export const ManageProblemsModal: React.FC<ManageProblemsModalProps> = ({ isOpen
                 value={psId}
                 onChange={(e) => setPsId(e.target.value)}
                 placeholder="VYUGAM-009"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#c8102e] focus:ring-1 focus:ring-[#c8102e]"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#c89a10] focus:ring-1 focus:ring-[#c89a10]"
               />
             </div>
             <div>
@@ -92,7 +92,7 @@ export const ManageProblemsModal: React.FC<ManageProblemsModalProps> = ({ isOpen
               <select
                 value={domainBucket}
                 onChange={(e) => setDomainBucket(e.target.value as any)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#c8102e] focus:ring-1 focus:ring-[#c8102e]"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#c89a10] focus:ring-1 focus:ring-[#c89a10]"
               >
                 <option value="Software">Software</option>
                 <option value="Hardware">Hardware</option>
@@ -109,7 +109,7 @@ export const ManageProblemsModal: React.FC<ManageProblemsModalProps> = ({ isOpen
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Automated Code Repair LLM Agent"
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#c8102e] focus:ring-1 focus:ring-[#c8102e]"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#c89a10] focus:ring-1 focus:ring-[#c89a10]"
             />
           </div>
 
@@ -122,7 +122,7 @@ export const ManageProblemsModal: React.FC<ManageProblemsModalProps> = ({ isOpen
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 placeholder="AI & Machine Learning"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#c8102e] focus:ring-1 focus:ring-[#c8102e]"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#c89a10] focus:ring-1 focus:ring-[#c89a10]"
               />
             </div>
             <div>
@@ -133,7 +133,7 @@ export const ManageProblemsModal: React.FC<ManageProblemsModalProps> = ({ isOpen
                 value={organization}
                 onChange={(e) => setOrganization(e.target.value)}
                 placeholder="Department of AI"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#c8102e] focus:ring-1 focus:ring-[#c8102e]"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#c89a10] focus:ring-1 focus:ring-[#c89a10]"
               />
             </div>
           </div>
@@ -145,7 +145,7 @@ export const ManageProblemsModal: React.FC<ManageProblemsModalProps> = ({ isOpen
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#c8102e] focus:ring-1 focus:ring-[#c8102e]"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#c89a10] focus:ring-1 focus:ring-[#c89a10]"
             />
           </div>
 
@@ -156,7 +156,7 @@ export const ManageProblemsModal: React.FC<ManageProblemsModalProps> = ({ isOpen
               rows={2}
               value={desiredOutcome}
               onChange={(e) => setDesiredOutcome(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#c8102e] focus:ring-1 focus:ring-[#c8102e]"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#c89a10] focus:ring-1 focus:ring-[#c89a10]"
             />
           </div>
 
@@ -166,7 +166,7 @@ export const ManageProblemsModal: React.FC<ManageProblemsModalProps> = ({ isOpen
               <select
                 value={complexity}
                 onChange={(e) => setComplexity(e.target.value as any)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#c8102e] focus:ring-1 focus:ring-[#c8102e]"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#c89a10] focus:ring-1 focus:ring-[#c89a10]"
               >
                 <option value="Easy">Easy</option>
                 <option value="Medium">Medium</option>
@@ -179,7 +179,7 @@ export const ManageProblemsModal: React.FC<ManageProblemsModalProps> = ({ isOpen
                 type="url"
                 value={datasetUrl}
                 onChange={(e) => setDatasetUrl(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#c8102e] focus:ring-1 focus:ring-[#c8102e]"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#c89a10] focus:ring-1 focus:ring-[#c89a10]"
               />
             </div>
           </div>
@@ -195,7 +195,7 @@ export const ManageProblemsModal: React.FC<ManageProblemsModalProps> = ({ isOpen
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-2 bg-[#c8102e] hover:bg-red-700 text-white font-bold rounded-xl shadow-md transition-colors disabled:opacity-50"
+              className="px-6 py-2 bg-[#c89a10] hover:bg-gold-700 text-white font-bold rounded-xl shadow-md transition-colors disabled:opacity-50"
             >
               {isSubmitting ? 'Publishing...' : 'Publish PS'}
             </button>

@@ -345,7 +345,7 @@ export const AdminDashboard: React.FC = () => {
       <div className="py-16 max-w-md mx-auto px-4">
         <div className="bg-white p-8 rounded-2xl border border-slate-200 space-y-6 shadow-lg">
           <div className="text-center space-y-2">
-            <div className="w-14 h-14 bg-red-50 border border-red-200 rounded-2xl flex items-center justify-center mx-auto text-[#b91c1c]">
+            <div className="w-14 h-14 bg-gold-50 border border-gold-200 rounded-2xl flex items-center justify-center mx-auto text-[#b9921c]">
               <Shield className="w-7 h-7" />
             </div>
             <h2 className="text-2xl font-black text-slate-900 font-serif">Admin Control Center</h2>
@@ -355,7 +355,7 @@ export const AdminDashboard: React.FC = () => {
           </div>
 
           {adminLoginErr && (
-            <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold rounded-xl">
+            <div className="p-3 bg-gold-50 border border-gold-200 text-gold-700 text-xs font-semibold rounded-xl">
               {adminLoginErr}
             </div>
           )}
@@ -373,7 +373,7 @@ export const AdminDashboard: React.FC = () => {
                   value={adminName}
                   onChange={(e) => setAdminName(e.target.value)}
                   placeholder="Enter admin name"
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-red-600"
+                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-gold-600"
                 />
               </div>
             </div>
@@ -388,7 +388,7 @@ export const AdminDashboard: React.FC = () => {
                   value={adminPass}
                   onChange={(e) => setAdminPass(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-red-600"
+                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-gold-600"
                 />
               </div>
             </div>
@@ -396,7 +396,7 @@ export const AdminDashboard: React.FC = () => {
             <button
               type="submit"
               disabled={isLoggingIn}
-              className="w-full py-3 bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md transition-all cursor-pointer disabled:opacity-50"
+              className="w-full py-3 bg-[#b9921c] hover:bg-[#997a1b] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md transition-all cursor-pointer disabled:opacity-50"
             >
               {isLoggingIn ? 'Logging in...' : 'Login as Admin'}
             </button>
@@ -472,11 +472,11 @@ export const AdminDashboard: React.FC = () => {
 
       {/* Top Admin Command Banner */}
       <div className="bg-white p-6 sm:p-7 rounded-none border border-slate-200 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xs relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-72 h-72 bg-red-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute right-0 top-0 w-72 h-72 bg-gold-500/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="space-y-2 relative z-10">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono font-bold text-red-800 bg-red-50 border border-red-200 px-3 py-1 rounded-none uppercase">
+            <span className="text-xs font-mono font-bold text-gold-800 bg-gold-50 border border-gold-200 px-3 py-1 rounded-none uppercase">
               Admin Control Center
             </span>
             <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-none flex items-center gap-1.5">
@@ -513,7 +513,7 @@ export const AdminDashboard: React.FC = () => {
 
           <button
             onClick={() => setIsAddPsOpen(true)}
-            className="flex items-center gap-2 px-5 py-2.5 bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold text-xs shadow-md transition-all cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 bg-[#b9921c] hover:bg-[#997a1b] text-white font-bold text-xs shadow-md transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4 text-white" />
             <span>Publish Problem Statement</span>
@@ -558,13 +558,13 @@ export const AdminDashboard: React.FC = () => {
             <div
               key={idx}
               onClick={() => setActiveSubTab(st.tab)}
-              className="bg-white p-5 rounded-2xl border border-slate-200 hover:border-red-300 shadow-xs cursor-pointer transition-all group"
+              className="bg-white p-5 rounded-2xl border border-slate-200 hover:border-gold-300 shadow-xs cursor-pointer transition-all group"
             >
               <div className="flex items-center justify-between text-xs text-slate-500 font-semibold">
                 <span>{st.label}</span>
-                <IconComponent className="w-4 h-4 text-red-700 group-hover:scale-110 transition-transform" />
+                <IconComponent className="w-4 h-4 text-gold-700 group-hover:scale-110 transition-transform" />
               </div>
-              <div className="text-2xl sm:text-3xl font-black text-[#b91c1c] font-mono my-1.5">{st.val}</div>
+              <div className="text-2xl sm:text-3xl font-black text-[#b9921c] font-mono my-1.5">{st.val}</div>
               <div className="text-[11px] text-slate-500 font-medium">{st.sub}</div>
             </div>
           );
@@ -587,7 +587,7 @@ export const AdminDashboard: React.FC = () => {
               onClick={() => setActiveSubTab(tab.id as any)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-[#b91c1c] text-white shadow-xs'
+                  ? 'bg-[#b9921c] text-white shadow-xs'
                   : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200/80'
               }`}
             >
@@ -610,7 +610,7 @@ export const AdminDashboard: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by team name, leader name, email, roll number (e.g. 24AD001), or PS ID..."
-                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-red-600"
+                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-gold-600"
               />
             </div>
 
@@ -649,13 +649,13 @@ export const AdminDashboard: React.FC = () => {
               {filteredTeams.map((team: any) => (
                 <div
                   key={team.id}
-                  className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4 hover:border-red-200 transition-all"
+                  className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4 hover:border-gold-200 transition-all"
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-lg font-black text-[#b91c1c]">Team {team.name}</h3>
-                        <span className="px-2.5 py-0.5 text-[11px] font-mono font-bold bg-red-50 text-[#c8102e] border border-red-200 rounded-md">
+                        <h3 className="text-lg font-black text-[#b9921c]">Team {team.name}</h3>
+                        <span className="px-2.5 py-0.5 text-[11px] font-mono font-bold bg-gold-50 text-[#c89a10] border border-gold-200 rounded-md">
                           {team.track || 'Software'}
                         </span>
                         <span
@@ -664,7 +664,7 @@ export const AdminDashboard: React.FC = () => {
                               ? 'bg-amber-50 text-amber-800 border-amber-300'
                               : team.status === 'submitted'
                               ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                              : 'bg-red-50 text-red-800 border-red-200'
+                              : 'bg-gold-50 text-gold-800 border-gold-200'
                           }`}
                         >
                           {team.status || 'forming'}
@@ -680,7 +680,7 @@ export const AdminDashboard: React.FC = () => {
                     <div className="flex flex-wrap items-center gap-2">
                       <div className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
                         <span className="text-slate-400 font-semibold mr-1.5">Locked PS:</span>
-                        <span className="font-mono font-bold text-[#c8102e]">
+                        <span className="font-mono font-bold text-[#c89a10]">
                           {team.problem_statement_id || 'Not Selected'}
                         </span>
                         {team.problem_title && (
@@ -710,7 +710,7 @@ export const AdminDashboard: React.FC = () => {
 
                       <button
                         onClick={() => handleDeleteTeam(team.id, team.name)}
-                        className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer"
+                        className="p-2 text-gold-500 hover:bg-gold-50 rounded-xl transition-colors cursor-pointer"
                         title="Delete Team"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -728,7 +728,7 @@ export const AdminDashboard: React.FC = () => {
                         >
                           <div className="flex items-center justify-between">
                             <span className="font-bold text-slate-900 truncate">{m.name}</span>
-                            <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 bg-white border border-slate-200 text-red-800 rounded">
+                            <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 bg-white border border-slate-200 text-gold-800 rounded">
                               {m.college_id_no || `24AD00${idx + 1}`}
                             </span>
                           </div>
@@ -768,13 +768,13 @@ export const AdminDashboard: React.FC = () => {
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-red-50 text-red-900 border border-red-200 rounded-md">
+                      <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-gold-50 text-gold-900 border border-gold-200 rounded-md">
                         {sub.problem_statement_id || 'VYUGAM-001'}
                       </span>
                       <h3 className="text-lg font-black text-slate-900">{sub.idea_title}</h3>
                     </div>
                     <p className="text-xs text-slate-500">
-                      Submitted by <strong className="text-[#b91c1c]">Team {sub.team_name}</strong> ({sub.team_track || 'Software'}) &bull;{' '}
+                      Submitted by <strong className="text-[#b9921c]">Team {sub.team_name}</strong> ({sub.team_track || 'Software'}) &bull;{' '}
                       Problem: <strong className="text-slate-700">{sub.problem_title}</strong>
                     </p>
                   </div>
@@ -785,7 +785,7 @@ export const AdminDashboard: React.FC = () => {
                         href={sub.ppt_url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-red-50 hover:bg-red-100 text-[#c8102e] border border-red-200 rounded-xl text-xs font-bold transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gold-50 hover:bg-gold-100 text-[#c89a10] border border-gold-200 rounded-xl text-xs font-bold transition-colors"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>View PPT Deck</span>
@@ -807,7 +807,7 @@ export const AdminDashboard: React.FC = () => {
                         href={sub.demo_video_url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-900 border border-red-200 rounded-xl text-xs font-bold transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gold-50 hover:bg-gold-100 text-gold-900 border border-gold-200 rounded-xl text-xs font-bold transition-colors"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>Demo Video</span>
@@ -827,7 +827,7 @@ export const AdminDashboard: React.FC = () => {
                     </div>
                     <p className="text-slate-600 leading-relaxed">{sub.proposed_solution}</p>
                     {sub.tech_stack && (
-                      <p className="pt-1 text-[11px] font-mono font-bold text-[#c8102e]">
+                      <p className="pt-1 text-[11px] font-mono font-bold text-[#c89a10]">
                         Stack: {sub.tech_stack}
                       </p>
                     )}
@@ -835,7 +835,7 @@ export const AdminDashboard: React.FC = () => {
                 </div>
 
                 {/* Inline Admin Evaluation & Scoring Bar */}
-                <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-red-50/40 p-3.5 rounded-xl border border-red-100">
+                <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-gold-50/40 p-3.5 rounded-xl border border-gold-100">
                   <div className="flex flex-wrap items-center gap-3 flex-1">
                     <div className="flex items-center gap-2">
                       <label className="text-xs font-bold text-slate-800">Jury Score (0–100):</label>
@@ -846,7 +846,7 @@ export const AdminDashboard: React.FC = () => {
                         value={scoreInputs[sub.id] ?? ''}
                         onChange={(e) => setScoreInputs({ ...scoreInputs, [sub.id]: e.target.value })}
                         placeholder="92"
-                        className="w-20 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-mono font-bold text-[#b91c1c] focus:outline-none focus:border-red-600"
+                        className="w-20 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-mono font-bold text-[#b9921c] focus:outline-none focus:border-gold-600"
                       />
                     </div>
                     <input
@@ -854,14 +854,14 @@ export const AdminDashboard: React.FC = () => {
                       value={feedbackInputs[sub.id] ?? ''}
                       onChange={(e) => setFeedbackInputs({ ...feedbackInputs, [sub.id]: e.target.value })}
                       placeholder="Add jury evaluation remarks..."
-                      className="flex-1 min-w-[200px] px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-red-600"
+                      className="flex-1 min-w-[200px] px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-gold-600"
                     />
                   </div>
 
                   <button
                     onClick={() => handleSaveScore(sub.id)}
                     disabled={savingEvalId === sub.id}
-                    className="px-4 py-2 bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                    className="px-4 py-2 bg-[#b9921c] hover:bg-[#997a1b] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-50"
                   >
                     {savingEvalId === sub.id ? 'Saving...' : 'Save Score to Leaderboard'}
                   </button>
@@ -884,7 +884,7 @@ export const AdminDashboard: React.FC = () => {
             </div>
             <button
               onClick={() => setIsAddPsOpen(true)}
-              className="flex items-center gap-1.5 px-4 py-2 bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 bg-[#b9921c] hover:bg-[#997a1b] text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add Problem Statement</span>
@@ -908,11 +908,11 @@ export const AdminDashboard: React.FC = () => {
                 <tbody className="divide-y divide-slate-100">
                   {problems.map((ps: any) => (
                     <tr key={ps.id} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="p-3.5 font-mono font-bold text-[#c8102e] whitespace-nowrap">{ps.id}</td>
+                      <td className="p-3.5 font-mono font-bold text-[#c89a10] whitespace-nowrap">{ps.id}</td>
                       <td className="p-3.5 font-bold text-slate-900 max-w-xs">{ps.title}</td>
                       <td className="p-3.5 text-slate-600">{ps.category}</td>
                       <td className="p-3.5">
-                        <span className="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-red-50 text-red-800 border border-red-200">
+                        <span className="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-gold-50 text-gold-800 border border-gold-200">
                           {ps.domain_bucket}
                         </span>
                       </td>
@@ -921,7 +921,7 @@ export const AdminDashboard: React.FC = () => {
                       <td className="p-3.5 text-right">
                         <button
                           onClick={() => handleDeleteProblem(ps.id)}
-                          className="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                          className="p-1.5 text-gold-500 hover:bg-gold-50 rounded-lg transition-colors cursor-pointer"
                           title="Delete Problem Statement"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -943,7 +943,7 @@ export const AdminDashboard: React.FC = () => {
           <div className="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 space-y-4 shadow-2xs">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center gap-2">
-                <Trophy className="w-5 h-5 text-[#b91c1c]" />
+                <Trophy className="w-5 h-5 text-[#b9921c]" />
                 <h3 className="text-base font-bold text-slate-900">Live Evaluator Score Leaderboard</h3>
               </div>
               <span className="text-xs text-slate-500 font-mono">Ranked Out of 100</span>
@@ -963,11 +963,11 @@ export const AdminDashboard: React.FC = () => {
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {rankedLeaderboard.map((team: any, idx: number) => (
-                      <tr key={idx} className="hover:bg-red-50/30 transition-colors">
-                        <td className="p-3 font-mono font-black text-[#b91c1c]">#{idx + 1}</td>
+                      <tr key={idx} className="hover:bg-gold-50/30 transition-colors">
+                        <td className="p-3 font-mono font-black text-[#b9921c]">#{idx + 1}</td>
                         <td className="p-3 font-bold text-slate-900">{team.team_name}</td>
                         <td className="p-3 text-slate-700">{team.idea_title}</td>
-                        <td className="p-3 font-mono text-[#c8102e] font-bold">
+                        <td className="p-3 font-mono text-[#c89a10] font-bold">
                           {team.problem_statement_id || 'VYUGAM-001'}
                         </td>
                         <td className="p-3 text-right font-mono font-black text-emerald-700 text-sm">
@@ -988,7 +988,7 @@ export const AdminDashboard: React.FC = () => {
           {/* Right Column: Broadcast Live Announcement */}
           <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-5 shadow-2xs">
             <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-              <Megaphone className="w-5 h-5 text-red-700" />
+              <Megaphone className="w-5 h-5 text-gold-700" />
               <h3 className="text-base font-bold text-slate-900">Broadcast Announcement</h3>
             </div>
 
@@ -1001,7 +1001,7 @@ export const AdminDashboard: React.FC = () => {
                   value={annTitle}
                   onChange={(e) => setAnnTitle(e.target.value)}
                   placeholder="e.g. Round 1 Jury Evaluation Starts at 2:00 PM"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-red-600"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-gold-600"
                 />
               </div>
 
@@ -1010,7 +1010,7 @@ export const AdminDashboard: React.FC = () => {
                 <select
                   value={annCategory}
                   onChange={(e) => setAnnCategory(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-red-600"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-gold-600"
                 >
                   <option value="Urgent">Urgent</option>
                   <option value="General">General</option>
@@ -1026,14 +1026,14 @@ export const AdminDashboard: React.FC = () => {
                   value={annMessage}
                   onChange={(e) => setAnnMessage(e.target.value)}
                   placeholder="Enter announcement message for all participants..."
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-red-600"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-gold-600"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isPostingAnn}
-                className="w-full flex items-center justify-center gap-2 py-2.5 bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 py-2.5 bg-[#b9921c] hover:bg-[#997a1b] text-white font-bold rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-50"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{isPostingAnn ? 'Broadcasting...' : 'Publish to Live Ticker'}</span>
@@ -1049,7 +1049,7 @@ export const AdminDashboard: React.FC = () => {
                     className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-start justify-between gap-2"
                   >
                     <div>
-                      <span className="text-[10px] font-mono font-bold text-red-700 uppercase mr-1.5">
+                      <span className="text-[10px] font-mono font-bold text-gold-700 uppercase mr-1.5">
                         [{a.category || 'Notice'}]
                       </span>
                       <strong className="text-slate-900">{a.title}:</strong>{' '}
@@ -1057,7 +1057,7 @@ export const AdminDashboard: React.FC = () => {
                     </div>
                     <button
                       onClick={() => handleDeleteAnnouncement(a.id)}
-                      className="text-slate-400 hover:text-rose-500 p-1 cursor-pointer shrink-0"
+                      className="text-slate-400 hover:text-gold-500 p-1 cursor-pointer shrink-0"
                       title="Delete announcement"
                     >
                       <Trash2 className="w-3.5 h-3.5" />

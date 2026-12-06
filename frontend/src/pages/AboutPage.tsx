@@ -28,23 +28,23 @@ export const AboutPage: React.FC<AboutPageProps> = ({ setActiveTab, onOpenAuthMo
     <div className="min-h-screen bg-slate-50 flex flex-col">
       
       {/* Page Header / Breadcrumb Hero */}
-      <section className="bg-gradient-to-b from-white via-red-50/30 to-slate-50 border-b border-slate-200 py-12 lg:py-16 relative overflow-hidden">
+      <section className="bg-gradient-to-b from-white via-gold-50/30 to-slate-50 border-b border-slate-200 py-12 lg:py-16 relative overflow-hidden">
         <div className="absolute inset-0 vyugam-network-bg opacity-30 pointer-events-none" />
         
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider">
-            <button onClick={() => setActiveTab('home')} className="hover:text-red-600 transition-colors cursor-pointer">
+            <button onClick={() => setActiveTab('home')} className="hover:text-gold-600 transition-colors cursor-pointer">
               Home
             </button>
             <span>/</span>
-            <span className="text-red-600">About AI Agentathon</span>
+            <span className="text-gold-600">About AI Agentathon</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-serif">
-            Why <span className="text-[#b91c1c]">AI Agentathon</span>?
+            Why <span className="text-[#b9921c]">AI Agentathon</span>?
           </h1>
 
-          <p className="text-base sm:text-lg text-red-600 font-bold max-w-3xl">
+          <p className="text-base sm:text-lg text-gold-600 font-bold max-w-3xl">
             Ideas × Intelligence × Impact
           </p>
         </div>
@@ -69,7 +69,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ setActiveTab, onOpenAuthMo
               {/* Mission & Vision Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6">
                 <div className="p-6 bg-slate-50 border border-slate-200 rounded-none space-y-3">
-                  <div className="w-10 h-10 rounded-none bg-red-100/80 text-[#b91c1c] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-none bg-gold-100/80 text-[#b9921c] flex items-center justify-center">
                     <Target className="w-5 h-5" />
                   </div>
                   <h3 className="text-base font-bold text-slate-900">Our Mission</h3>
@@ -79,7 +79,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ setActiveTab, onOpenAuthMo
                 </div>
 
                 <div className="p-6 bg-slate-50 border border-slate-200 rounded-none space-y-3">
-                  <div className="w-10 h-10 rounded-none bg-red-100/80 text-[#b91c1c] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-none bg-gold-100/80 text-[#b9921c] flex items-center justify-center">
                     <Compass className="w-5 h-5" />
                   </div>
                   <h3 className="text-base font-bold text-slate-900">Our Vision</h3>
@@ -94,13 +94,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ setActiveTab, onOpenAuthMo
             <div className="lg:col-span-4 space-y-6">
               <div className="bg-[#111111] text-white p-7 rounded-none shadow-xl space-y-6 border border-slate-800">
                 <div className="space-y-1">
-                  <span className="text-[11px] font-mono text-red-400 font-bold uppercase tracking-wider">At a Glance</span>
+                  <span className="text-[11px] font-mono text-gold-400 font-bold uppercase tracking-wider">At a Glance</span>
                   <h3 className="text-xl font-bold font-serif text-white">Event Credentials</h3>
                 </div>
 
                 <div className="space-y-4 text-xs">
                   <div className="flex items-start gap-3 pb-3 border-b border-slate-800">
-                    <Building2 className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                    <Building2 className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
                     <div>
                       <div className="text-slate-400">Host Campus</div>
                       <div className="font-bold text-white mt-0.5">Sri Eshwar College of Engineering</div>
@@ -108,7 +108,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ setActiveTab, onOpenAuthMo
                   </div>
 
                   <div className="flex items-start gap-3 pb-3 border-b border-slate-800">
-                    <Brain className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                    <Brain className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
                     <div>
                       <div className="text-slate-400">Organizing Body</div>
                       <div className="font-bold text-white mt-0.5">Dept. of AI & Data Science</div>
@@ -116,7 +116,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ setActiveTab, onOpenAuthMo
                   </div>
 
                   <div className="flex items-start gap-3 pb-3 border-b border-slate-800">
-                    <Users className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                    <Users className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
                     <div>
                       <div className="text-slate-400">Eligibility</div>
                       <div className="font-bold text-white mt-0.5">SECE Students (All Departments &amp; Years)</div>
@@ -124,7 +124,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ setActiveTab, onOpenAuthMo
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Trophy className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                    <Trophy className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
                     <div>
                       <div className="text-slate-400">Grand Finale</div>
                       <div className="font-bold text-white mt-0.5">24-Hour Offline Physical Hackathon</div>
@@ -135,7 +135,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ setActiveTab, onOpenAuthMo
                 <div className="pt-2 space-y-2">
                   <button
                     onClick={() => setActiveTab('problems')}
-                    className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-none bg-[#b91c1c] hover:bg-red-900 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-none bg-[#b9921c] hover:bg-gold-900 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
                   >
                     <span>View Problem Statements</span>
                     <ArrowRight className="w-4 h-4" />
@@ -158,7 +158,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ setActiveTab, onOpenAuthMo
           <div className="space-y-6 pt-6">
             <div className="text-center max-w-2xl mx-auto space-y-2">
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-serif">
-                Pillars of <span className="text-[#b91c1c]">Innovation</span>
+                Pillars of <span className="text-[#b9921c]">Innovation</span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-500">
                 Core values anchoring the AI Agentathon hackathon experience.
@@ -186,12 +186,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ setActiveTab, onOpenAuthMo
                   tag: 'Ecosystem Backing'
                 }
               ].map((pillar, i) => (
-                <div key={i} className="p-6 bg-slate-50 border border-slate-200 rounded-none hover:border-red-300 hover:shadow-md transition-all space-y-4">
-                  <div className="w-12 h-12 rounded-none bg-white border border-slate-200 text-red-600 flex items-center justify-center shadow-xs">
+                <div key={i} className="p-6 bg-slate-50 border border-slate-200 rounded-none hover:border-gold-300 hover:shadow-md transition-all space-y-4">
+                  <div className="w-12 h-12 rounded-none bg-white border border-slate-200 text-gold-600 flex items-center justify-center shadow-xs">
                     <pillar.icon className="w-6 h-6" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-red-700 uppercase tracking-wider bg-red-50 px-2.5 py-0.5 rounded-none border border-red-200">
+                    <span className="text-[10px] font-bold text-gold-700 uppercase tracking-wider bg-gold-50 px-2.5 py-0.5 rounded-none border border-gold-200">
                       {pillar.tag}
                     </span>
                     <h4 className="text-lg font-bold text-slate-900 mt-2">{pillar.title}</h4>

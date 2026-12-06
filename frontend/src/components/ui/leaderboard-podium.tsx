@@ -26,9 +26,9 @@ const PODIUM_CONFIG = {
   1: {
     icon: Crown,
     color: "text-white",
-    crownColor: "text-red-400",
-    bg: "bg-gradient-to-t from-[#7f1d1d] via-[#b91c1c] to-[#dc2626] border border-red-400/50 shadow-[0_0_40px_rgba(220,38,38,0.35)]",
-    badgeBg: "bg-[#dc2626] border border-white/30",
+    crownColor: "text-gold-400",
+    bg: "bg-gradient-to-t from-[#7f661d] via-[#b9921c] to-[#dcae26] border border-gold-400/50 shadow-[0_0_40px_rgba(220, 174, 38, 0.35)]",
+    badgeBg: "bg-[#dcae26] border border-white/30",
     height: "h-36",
     heightSm: "h-28",
     heightLg: "h-48 sm:h-56",
@@ -46,7 +46,7 @@ const PODIUM_CONFIG = {
   3: {
     icon: Crown,
     color: "text-neutral-200",
-    crownColor: "text-red-500/80",
+    crownColor: "text-gold-500/80",
     bg: "bg-gradient-to-t from-black via-zinc-950 to-zinc-800 border border-white/15",
     badgeBg: "bg-black border border-white/20",
     height: "h-22",

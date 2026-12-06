@@ -63,21 +63,21 @@ const NIMBUS_CSS = `
 .nimbus-nav{--n-tint:rgba(255,255,255,.14);--n-fg:#0B132B;--n-fg-soft:rgba(11,19,43,.6);--n-rim:rgba(255,255,255,.7);
   position:relative;display:inline-flex;align-items:center;gap:2px;padding:5px;border-radius:999px;isolation:isolate;
   font-family:'DM Sans',ui-sans-serif,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-tap-highlight-color:transparent}
-.nimbus-nav[data-tone="dark"]{--n-tint:rgba(10,6,8,.76);--n-fg:#FFFFFF;--n-fg-soft:rgba(255,255,255,.68);--n-rim:rgba(220,38,38,.42)}
+.nimbus-nav[data-tone="dark"]{--n-tint:rgba(10,6,8,.76);--n-fg:#FFFFFF;--n-fg-soft:rgba(255,255,255,.68);--n-rim:rgba(220, 174, 38, .42)}
 .nimbus-glass{position:absolute;inset:0;border-radius:inherit;z-index:-2;overflow:hidden;background:var(--n-tint);
   -webkit-backdrop-filter:blur(12px) saturate(1.25) brightness(0.96);backdrop-filter:blur(12px) saturate(1.25) brightness(0.96);
-  box-shadow:inset 0 1px 1px var(--n-rim),inset 0 0 0 1px rgba(220,38,38,.22),0 12px 32px -14px rgba(0,0,0,.85),0 2px 8px rgba(127,29,29,.25)}
+  box-shadow:inset 0 1px 1px var(--n-rim),inset 0 0 0 1px rgba(220, 174, 38, .22),0 12px 32px -14px rgba(0,0,0,.85),0 2px 8px rgba(127, 102, 29, .25)}
 .nimbus-nav[data-refract="on"] .nimbus-glass{-webkit-backdrop-filter:url(#nimbus-refract) blur(3px) saturate(1.2) brightness(0.98);backdrop-filter:url(#nimbus-refract) blur(3px) saturate(1.2) brightness(0.98)}
 .nimbus-water{position:absolute;left:${-PAD}px;top:${-PAD}px;z-index:-1;pointer-events:none}
 .nimbus-nav[data-gl="off"] .nimbus-water{display:none}
 .nimbus-drop{display:none;position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;z-index:-1;pointer-events:none;will-change:transform,width;
-  background:radial-gradient(120% 140% at 30% 0%,rgba(239,68,68,.5),rgba(0,0,0,0) 60%),rgba(127,29,29,.65);
-  box-shadow:inset 0 1px 1px rgba(255,190,190,.45),inset 0 -2px 6px rgba(220,38,38,.4),inset 0 0 0 1px rgba(220,38,38,.5),0 6px 16px -6px rgba(185,28,28,.55)}
+  background:radial-gradient(120% 140% at 30% 0%,rgba(239, 196, 68, .5),rgba(0,0,0,0) 60%),rgba(127, 102, 29, .65);
+  box-shadow:inset 0 1px 1px rgba(255, 239, 190, .45),inset 0 -2px 6px rgba(220, 174, 38, .4),inset 0 0 0 1px rgba(220, 174, 38, .5),0 6px 16px -6px rgba(185, 146, 28, .55)}
 .nimbus-nav[data-gl="off"] .nimbus-drop{display:block}
 .nimbus-item{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border:0;border-radius:999px;background:none;color:var(--n-fg-soft);
   font-family:inherit;font-weight:600;font-size:13px;line-height:1;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:color .25s}
 .nimbus-item:hover,.nimbus-item[aria-current="page"]{color:var(--n-fg)}
-.nimbus-item:focus-visible{outline:2px solid #dc2626;outline-offset:2px}
+.nimbus-item:focus-visible{outline:2px solid #dcae26;outline-offset:2px}
 .nv-ico{position:relative;display:inline-flex;flex:none}
 .nv-ico svg{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
 .nimbus-item[aria-current="page"] .nv-ico svg{transform:translateY(-1px) scale(1.08)}
@@ -87,7 +87,7 @@ const NIMBUS_CSS = `
 .nv-ico[data-fx="plane"] svg{animation:nvPlane 1.15s cubic-bezier(.55,0,.3,1) both}
 @keyframes nvPlane{0%{transform:none}12%{transform:translate(-3px,2px) rotate(7deg)}42%{transform:translate(64px,-26px) rotate(-24deg) scale(.9);opacity:0}43%{transform:translate(-60px,16px) rotate(-12deg) scale(.9);opacity:0}58%{opacity:1}80%{transform:translate(3px,-1px) rotate(2deg)}100%{transform:translateY(-1px) scale(1.08)}}
 .nv-ico[data-fx="plane"]::after{content:"";position:absolute;left:55%;top:48%;height:2px;width:46px;border-radius:2px;transform-origin:0 50%;
-  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(239,68,68,.95));animation:nvTrail 1.15s ease-out both;pointer-events:none}
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(239, 196, 68, .95));animation:nvTrail 1.15s ease-out both;pointer-events:none}
 @keyframes nvTrail{0%,8%{opacity:0;transform:rotate(-22deg) scaleX(0)}30%{opacity:.9;transform:rotate(-22deg) scaleX(1)}55%,100%{opacity:0;transform:rotate(-22deg) translateX(30px) scaleX(.2)}}
 .nv-ico[data-fx="drop"] svg{animation:nvDrop .95s cubic-bezier(.4,0,.3,1) both;transform-origin:50% 100%}
 @keyframes nvDrop{0%{transform:translateY(-1px)}26%{transform:translateY(-13px) scale(.88,1.12)}46%{transform:translateY(3px) scale(1.3,.68)}62%{transform:translateY(-3px) scale(.92,1.08)}80%{transform:translateY(0) scale(1.04,.97)}100%{transform:translateY(-1px) scale(1.08)}}
@@ -101,7 +101,7 @@ const NIMBUS_CSS = `
 .nv-ico[data-fx="glow"] svg{animation:nvHop .8s cubic-bezier(.3,1.4,.5,1) both;transform-origin:50% 100%}
 @keyframes nvHop{0%{transform:none}30%{transform:translateY(-5px) scale(1.04,.96)}55%{transform:translateY(0) scale(1.12,.88)}75%{transform:translateY(-2px) scale(.98,1.04)}100%{transform:translateY(-1px) scale(1.08)}}
 .nv-ico[data-fx="glow"] .nv-door{animation:nvDoor 1.3s ease both}
-@keyframes nvDoor{0%{fill:transparent}30%{fill:#FCA5A5}100%{fill:rgba(220,38,38,.7)}}
+@keyframes nvDoor{0%{fill:transparent}30%{fill:#fce6a5}100%{fill:rgba(220, 174, 38, .7)}}
 .nv-ico[data-fx="wave"] svg{animation:nvWave .9s ease-in-out both;transform-origin:50% 92%}
 @keyframes nvWave{0%{transform:none}20%{transform:rotate(-15deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}100%{transform:translateY(-1px) scale(1.08)}}
 .nimbus-nav[data-compact="true"] .nimbus-item{padding:0 11px}

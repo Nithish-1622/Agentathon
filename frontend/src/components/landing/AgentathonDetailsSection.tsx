@@ -22,16 +22,16 @@ const sponsorPlaceholderImages: TiltedGridImage[] = Array.from(
 
 const teamFormationRules: React.ReactNode[] = [
   <>
-    Every team must have <span className="font-semibold text-red-400">3 or 4 members</span>. Solo entries and
+    Every team must have <span className="font-semibold text-gold-400">3 or 4 members</span>. Solo entries and
     teams of more than four are not accepted.
   </>,
   <>
     Teams may include students from{' '}
-    <span className="font-semibold text-red-400">different departments and academic years</span>. Each
-    participant may join <span className="font-semibold text-red-400">one team only</span>.
+    <span className="font-semibold text-gold-400">different departments and academic years</span>. Each
+    participant may join <span className="font-semibold text-gold-400">one team only</span>.
   </>,
   <>
-    Nominate <span className="font-semibold text-red-400">one team lead</span> as the organisers’ point of
+    Nominate <span className="font-semibold text-gold-400">one team lead</span> as the organisers’ point of
     contact for all official communication.
   </>,
 ];
@@ -123,7 +123,7 @@ export const AgentathonDetailsSection: React.FC = () => {
               detailTitle: 'FINALIST FLOW',
               details: [
                 ['Shortlist', 'Round 2 qualifiers only'],
-                ['Checkout', 'Redirect to Ticket9'],
+                ['Checkout', 'Goldirect to Ticket9'],
                 ['Confirmation', 'Proof + WhatsApp group'],
               ],
             },
@@ -154,7 +154,7 @@ export const AgentathonDetailsSection: React.FC = () => {
           ].map((item) => (
             <div
               key={item.eyebrow}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#0a0a0b] p-6 transition-all duration-300 ease-out hover:border-red-600/70 hover:bg-[#101014] sm:flex-row sm:items-center"
+              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#0a0a0b] p-6 transition-all duration-300 ease-out hover:border-gold-600/70 hover:bg-[#101014] sm:flex-row sm:items-center"
             >
               {/* Bare Glance View */}
               <div className="min-w-0 shrink-0">
@@ -165,7 +165,7 @@ export const AgentathonDetailsSection: React.FC = () => {
                   <span className="font-['Outfit'] text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
                     {item.value}
                   </span>
-                  <span className="rounded bg-[#dc2626]/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red-400">
+                  <span className="rounded bg-[#dcae26]/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-400">
                     {item.badge}
                   </span>
                 </div>
@@ -177,14 +177,14 @@ export const AgentathonDetailsSection: React.FC = () => {
               {/* Hover-Expanded Detail Breakdown */}
               <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-out group-hover:mt-4 group-hover:grid-rows-[1fr] group-hover:opacity-100 sm:group-hover:mt-0 sm:group-hover:ml-6 sm:group-hover:border-l sm:group-hover:border-white/15 sm:group-hover:pl-6">
                 <div className="overflow-hidden">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-red-400">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400">
                     {item.detailTitle}
                   </p>
                   <div className="mt-2 space-y-1">
                     {item.details.map(([k, v]) => (
                       <p key={k} className="whitespace-nowrap text-xs text-neutral-300">
                         <span className="font-semibold text-white">{k}</span> —{' '}
-                        <span className="text-red-400">{v}</span>
+                        <span className="text-gold-400">{v}</span>
                       </p>
                     ))}
                   </div>
@@ -232,8 +232,8 @@ export const AgentathonDetailsSection: React.FC = () => {
               onClick={() => setPsTrackFilter(track)}
               className={`border px-4 py-1.5 text-xs font-bold uppercase tracking-widest transition-colors ${
                 active
-                  ? 'border-red-500 bg-[#dc2626] text-white'
-                  : 'border-white/15 bg-white/5 text-neutral-300 hover:border-red-500/60 hover:text-white'
+                  ? 'border-gold-500 bg-[#dcae26] text-white'
+                  : 'border-white/15 bg-white/5 text-neutral-300 hover:border-gold-500/60 hover:text-white'
               }`}
             >
               {track} ({count})
@@ -323,7 +323,7 @@ export const AgentathonDetailsSection: React.FC = () => {
           >
             {teamFormationRules.map((rule, idx) => (
               <li key={idx} className="flex items-start gap-4 text-lg leading-relaxed text-neutral-100 sm:text-xl">
-                <span className="mt-1 font-mono text-sm font-bold text-red-500">
+                <span className="mt-1 font-mono text-sm font-bold text-gold-500">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <span>{rule}</span>
@@ -356,7 +356,7 @@ export const AgentathonDetailsSection: React.FC = () => {
           style={{ fontFamily: "'Outfit', sans-serif" }}
         >
           <span className="block text-white">ONE REGISTRATION.</span>
-          <span className="block text-[#dc2626]">TWO PHASES.</span>
+          <span className="block text-[#dcae26]">TWO PHASES.</span>
         </h2>
 
         {/* 3-Column Numbered Step Strip */}
@@ -385,7 +385,7 @@ export const AgentathonDetailsSection: React.FC = () => {
               } ${i > 0 ? 'md:pl-8' : ''}`}
             >
               <p
-                className="text-4xl font-black text-[#dc2626]"
+                className="text-4xl font-black text-[#dcae26]"
                 style={{ fontFamily: "'Outfit', sans-serif" }}
               >
                 {step.num}
@@ -418,7 +418,7 @@ export const AgentathonDetailsSection: React.FC = () => {
             <ul className="mt-6 space-y-4">
               {hackathonWorkingRules.map((rule) => (
                 <li key={rule} className="flex items-start gap-3 text-sm leading-6 text-neutral-300">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-red-400" />
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-gold-400" />
                   <span>{rule}</span>
                 </li>
               ))}
@@ -426,9 +426,9 @@ export const AgentathonDetailsSection: React.FC = () => {
           </div>
 
           {/* Right Card: Conduct, Commits & Round 2 */}
-          <div className="border border-red-500/25 bg-[#23090c] p-7 sm:p-9">
-            <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-red-300">
-              <span className="inline-block h-2 w-2 bg-[#dc2626]" />
+          <div className="border border-gold-500/25 bg-[#231c09] p-7 sm:p-9">
+            <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-gold-300">
+              <span className="inline-block h-2 w-2 bg-[#dcae26]" />
               PHASE 02 · ₹400 FINALISTS
             </p>
             <h3
@@ -440,7 +440,7 @@ export const AgentathonDetailsSection: React.FC = () => {
             <ul className="mt-6 space-y-4">
               {hackathonEthicsRules.map((rule) => (
                 <li key={rule} className="flex items-start gap-3 text-sm leading-6 text-neutral-200">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-red-400" />
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-gold-400" />
                   <span>{rule}</span>
                 </li>
               ))}
@@ -504,8 +504,8 @@ export const AgentathonDetailsSection: React.FC = () => {
           className="mt-4 text-sm leading-6 text-neutral-300 sm:text-base"
           style={{ fontFamily: "'DM Sans', sans-serif" }}
         >
-          <strong className="text-red-400">Round 1 is FREE for all.</strong> Selected Round 2 finalist teams
-          pay a <strong className="bg-[#dc2626] px-2 py-0.5 text-white">₹400</strong> registration fee.
+          <strong className="text-gold-400">Round 1 is FREE for all.</strong> Selected Round 2 finalist teams
+          pay a <strong className="bg-[#dcae26] px-2 py-0.5 text-white">₹400</strong> registration fee.
         </p>
       </div>
     </section>

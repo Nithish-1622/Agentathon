@@ -52,7 +52,7 @@ const GradientText = memo(function GradientText({
   className,
   children,
   as: Component = "span",
-  colors = "#cc0066, #1aff53, #004d99, #f5f56b, #a600e6",
+  colors = "#cc9900, #1aff53, #004d99, #f5f56b, #a600e6",
   style,
   ...props
 }: GradientTextProps) {

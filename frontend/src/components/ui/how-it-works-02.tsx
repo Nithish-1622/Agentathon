@@ -26,7 +26,7 @@ const steps = [
   },
   {
     icon: ExternalLink,
-    title: 'Redirect to Payment Portal (Round 2 — ₹400)',
+    title: 'Goldirect to Payment Portal (Round 2 — ₹400)',
     body: 'Shortlisted Round 2 finalists follow the payment link in Team Portal to complete the ₹400 registration.',
   },
   {
@@ -52,7 +52,7 @@ export default function HowItWorks02() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col gap-3 text-center"
         >
-          <span className="text-xs font-bold uppercase tracking-[0.22em] text-red-500">
+          <span className="text-xs font-bold uppercase tracking-[0.22em] text-gold-500">
             Student Flow
           </span>
           <h2
@@ -67,7 +67,7 @@ export default function HowItWorks02() {
           </h2>
         </motion.div>
 
-        <ol className="relative mt-14 flex flex-col gap-6 border-l border-dashed border-red-600/50 pl-10 sm:pl-12">
+        <ol className="relative mt-14 flex flex-col gap-6 border-l border-dashed border-gold-600/50 pl-10 sm:pl-12">
           {steps.map((s, i) => (
             <motion.li
               key={s.title}
@@ -81,11 +81,11 @@ export default function HowItWorks02() {
               }}
               className="group relative"
             >
-              <span className="absolute -left-[3.65rem] top-1 grid size-9 place-items-center rounded-full border border-red-600/60 bg-black font-mono text-xs font-bold text-red-400 shadow-sm transition-colors duration-300 group-hover:border-red-500 group-hover:bg-[#dc2626] group-hover:text-white sm:-left-[4.15rem]">
+              <span className="absolute -left-[3.65rem] top-1 grid size-9 place-items-center rounded-full border border-gold-600/60 bg-black font-mono text-xs font-bold text-gold-400 shadow-sm transition-colors duration-300 group-hover:border-gold-500 group-hover:bg-[#dcae26] group-hover:text-white sm:-left-[4.15rem]">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <div className="flex items-start gap-3.5 rounded-xl border border-white/15 bg-[#0a0a0b] p-4 transition-all duration-300 group-hover:translate-x-1 group-hover:border-red-600/70 sm:p-5">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#dc2626]/15 text-red-400 transition-colors duration-300 group-hover:bg-[#dc2626] group-hover:text-white">
+              <div className="flex items-start gap-3.5 rounded-xl border border-white/15 bg-[#0a0a0b] p-4 transition-all duration-300 group-hover:translate-x-1 group-hover:border-gold-600/70 sm:p-5">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#dcae26]/15 text-gold-400 transition-colors duration-300 group-hover:bg-[#dcae26] group-hover:text-white">
                   <s.icon className="size-4" />
                 </span>
                 <div className="flex flex-col gap-1">

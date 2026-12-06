@@ -54,23 +54,23 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab }) => {
     <div className="min-h-screen bg-slate-50 flex flex-col">
       
       {/* Page Header */}
-      <section className="bg-gradient-to-b from-white via-red-50/30 to-slate-50 border-b border-slate-200 py-12 lg:py-16 relative overflow-hidden">
+      <section className="bg-gradient-to-b from-white via-gold-50/30 to-slate-50 border-b border-slate-200 py-12 lg:py-16 relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider">
-            <button onClick={() => setActiveTab('home')} className="hover:text-[#b91c1c] transition-colors cursor-pointer">
+            <button onClick={() => setActiveTab('home')} className="hover:text-[#b9921c] transition-colors cursor-pointer">
               Home
             </button>
             <span>/</span>
-            <span className="text-[#b91c1c]">Contact Us</span>
+            <span className="text-[#b9921c]">Contact Us</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-red-50 border border-red-200 text-[#b91c1c] text-xs font-bold shadow-2xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-gold-50 border border-gold-200 text-[#b9921c] text-xs font-bold shadow-2xs">
             <MessageSquare className="w-3.5 h-3.5" />
             <span>CENTRAL HELPDESK</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-serif">
-            Contact <span className="text-[#b91c1c]">Organizing Committee</span>
+            Contact <span className="text-[#b9921c]">Organizing Committee</span>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 font-medium max-w-3xl">
@@ -89,7 +89,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab }) => {
             <div className="bg-slate-50 p-8 sm:p-10 rounded-none border border-slate-200 space-y-6 flex flex-col justify-between shadow-2xs">
               <div className="space-y-4">
                 <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2 font-serif">
-                  <MessageSquare className="w-5 h-5 text-[#b91c1c]" />
+                  <MessageSquare className="w-5 h-5 text-[#b9921c]" />
                   <span>Contact Center Information</span>
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -99,7 +99,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab }) => {
 
               <div className="space-y-4 text-xs sm:text-sm">
                 <div className="flex items-start gap-4 p-4 bg-white border border-slate-200 rounded-none shadow-2xs">
-                  <MapPin className="w-5 h-5 text-[#b91c1c] shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-[#b9921c] shrink-0 mt-0.5" />
                   <div>
                     <div className="font-bold text-slate-900">Department of AI &amp; Data Science</div>
                     <div className="text-slate-600 mt-1">Sri Eshwar College of Engineering, COIMBATORE - 641 202</div>
@@ -107,7 +107,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab }) => {
                 </div>
 
                 <div className="flex items-center gap-4 p-4 bg-white border border-slate-200 rounded-none shadow-2xs">
-                  <Mail className="w-5 h-5 text-[#b91c1c] shrink-0" />
+                  <Mail className="w-5 h-5 text-[#b9921c] shrink-0" />
                   <div>
                     <div className="font-bold text-slate-900">Official Communication</div>
                     <div className="text-slate-600 mt-1">hackathon@sece.ac.in</div>
@@ -115,7 +115,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab }) => {
                 </div>
 
                 <div className="flex items-center gap-4 p-4 bg-white border border-slate-200 rounded-none shadow-2xs">
-                  <Phone className="w-5 h-5 text-[#b91c1c] shrink-0" />
+                  <Phone className="w-5 h-5 text-[#b9921c] shrink-0" />
                   <div>
                     <div className="font-bold text-slate-900">Helpline Coordinator</div>
                     <div className="text-slate-600 mt-1">+91 94899 99999 / +91 98765 43210</div>
@@ -130,7 +130,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab }) => {
 
               {responseMsg && (
                 <div className={`p-4 rounded-none flex items-center gap-3 text-xs font-semibold border ${
-                  responseMsg.type === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-rose-50 border-rose-200 text-rose-700'
+                  responseMsg.type === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-gold-50 border-gold-200 text-gold-700'
                 }`}>
                   {responseMsg.type === 'success' && <CheckCircle className="w-4 h-4 shrink-0" />}
                   <span>{responseMsg.text}</span>
@@ -146,7 +146,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab }) => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Arjun Vikram"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-none px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-[#b91c1c] focus:ring-1 focus:ring-[#b91c1c]"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-none px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-[#b9921c] focus:ring-1 focus:ring-[#b9921c]"
                   />
                 </div>
 
@@ -158,7 +158,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab }) => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="arjun@sece.ac.in"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-none px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-[#b91c1c] focus:ring-1 focus:ring-[#b91c1c]"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-none px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-[#b9921c] focus:ring-1 focus:ring-[#b9921c]"
                   />
                 </div>
               </div>
@@ -170,7 +170,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab }) => {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Subject or Query Title"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-none px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-[#b91c1c] focus:ring-1 focus:ring-[#b91c1c]"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-none px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-[#b9921c] focus:ring-1 focus:ring-[#b9921c]"
                 />
               </div>
 
@@ -182,14 +182,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({ setActiveTab }) => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Describe your query or request..."
-                  className="w-full bg-slate-50 border border-slate-300 rounded-none px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-[#b91c1c] focus:ring-1 focus:ring-[#b91c1c]"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-none px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-[#b9921c] focus:ring-1 focus:ring-[#b9921c]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSending}
-                className="w-full py-3 px-6 rounded-none bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold text-xs shadow-md transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-6 rounded-none bg-[#b9921c] hover:bg-[#997a1b] text-white font-bold text-xs shadow-md transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Send className="w-4 h-4 text-white" />
                 <span>{isSending ? 'Sending...' : 'Send Message to Organizing Team'}</span>
