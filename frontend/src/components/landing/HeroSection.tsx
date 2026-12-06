@@ -144,7 +144,7 @@ export function HeroSection() {
               completedWordFills={{
                 AI: <GifText text="AI" containerClassName="orb-hero__gif" className="orb-hero__gif-fill" />,
                 AGENTATHON: (
-                  <GradientText className="orb-hero__word-fill" colors="#2e0e84, #6a04b6, #db66f9, #fe40fb">
+                  <GradientText className="orb-hero__word-fill" colors="#450a0a, #991b1b, #dc2626, #ef4444">
                     AGENTATHON
                   </GradientText>
                 ),

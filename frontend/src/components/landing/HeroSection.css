@@ -93,19 +93,13 @@
   animation: orb-word-fill-in 1.2s ease-in-out both;
 }
 
-/* Colorize the GIF's moving highlights, then uncover the same frames in purple. */
+/* Keep the GIF's moving highlights tinted red throughout the animation. */
 .orb-hero__gif-fill[data-loaded='true']::after {
   content: '';
   position: absolute;
   inset: 0;
   background: #dc2626;
   mix-blend-mode: color;
-  animation: orb-release-crimson 3.4s ease-in-out both;
-}
-
-@keyframes orb-release-crimson {
-  0%, 32% { opacity: 1; }
-  100% { opacity: 0; }
 }
 
 /* The parent glyph clip keeps the extra red stroke entirely inside AI. */
