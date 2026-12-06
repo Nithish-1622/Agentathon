@@ -5,18 +5,18 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const IMAGE_URLS = [
-  "/images/endless/scene-1.jpg",
-  "/images/endless/scene-2.jpg",
-  "/images/endless/scene-3.jpg",
-  "/images/endless/scene-2.jpg",
-  "/images/endless/scene-1.jpg",
-  "/images/endless/scene-3.jpg",
-  "/images/endless/scene-1.jpg",
-  "/images/endless/scene-2.jpg",
-  "/images/endless/scene-3.jpg",
-  "/images/endless/scene-2.jpg",
-  "/images/endless/scene-1.jpg",
-  "/images/endless/scene-3.jpg",
+  "/images/endless/logo-01.png",
+  "/images/endless/logo-02.png",
+  "/images/endless/logo-03.png",
+  "/images/endless/logo-04.png",
+  "/images/endless/logo-05.png",
+  "/images/endless/logo-06.png",
+  "/images/endless/logo-07.png",
+  "/images/endless/logo-08.png",
+  "/images/endless/logo-09.png",
+  "/images/endless/logo-10.png",
+  "/images/endless/logo-11.png",
+  "/images/endless/logo-12.png",
 ];
 
 const Z_FAR = -2400;

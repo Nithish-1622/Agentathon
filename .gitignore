@@ -82,3 +82,7 @@ uploads/
 
 # Local execution notes
 EXECUTION.md
+
+# Claude & Agent local config
+.claude/
+*/.claude/

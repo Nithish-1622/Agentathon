@@ -337,13 +337,13 @@ const LAYOUT: Record<TicketVariant, Layout> = {
     body: [470, 316, 672],
   },
   crimson: {
-    tag: [300, 50],
-    bar: [548, 50, 150, 14],
+    tag: [150, 50],
+    bar: [450, 50, 300, 14],
     quote: [884, 50],
     notes: [884, 68],
     word: [230, 132, 740, 186],
     align: "center",
-    body: [290, 332, 620],
+    body: [290, 354, 620],
   },
 }
 
@@ -881,14 +881,12 @@ const CSS =
 export default function EngravedTicket({
   word = "Breathe",
   variant = "paper",
- tagline = "No rights reserved",
+  tagline = "No rights reserved",
   quote = "“Just stay calm”",
   body = DEFAULT_BODY,
   notes = DEFAULT_NOTES,
-  code,
   dot = 1,
   rhythm = [4, 2, 6, 1],
-  phases = ["Inhale", "Hold", "Exhale", "Rest"],
   breathe = true,
   splats,
   seed = 7,
@@ -916,27 +914,24 @@ export default function EngravedTicket({
   const artRef = React.useRef<HTMLCanvasElement>(null)
   const inkRef = React.useRef<SVGSVGElement>(null)
   const typeRef = React.useRef<HTMLDivElement>(null)
+  const brandRef = React.useRef<HTMLDivElement>(null)
   const glareRef = React.useRef<HTMLDivElement>(null)
   const letterRefs = React.useRef<(SVGGElement | null)[]>([])
   const shadowRefs = React.useRef<(SVGGElement | null)[]>([])
   const dotRef = React.useRef<SVGRectElement>(null)
   const dotShadowRef = React.useRef<SVGRectElement>(null)
-  const barRefs = React.useRef<(SVGRectElement | null)[]>([])
-  const phaseRef = React.useRef<HTMLSpanElement>(null)
-  const countRef = React.useRef<HTMLSpanElement>(null)
 
   const [spray, setSpray] = React.useState(0)
   const [holding, setHolding] = React.useState(false)
 
   const layout = React.useMemo(() => layoutWord(word), [word])
   const paths = React.useMemo(() => layout.glyphs.map((g) => glyphPath(g.ch)), [layout])
-  const bars = React.useMemo(() => barcode(code || word + "-" + seed, L.bar[2]), [code, word, seed, L.bar])
   const splatCount = splats ?? (variant === "paper" ? 5 : 0)
   const marks = React.useMemo(() => makeSplats(seed + spray, splatCount, variant), [seed, spray, splatCount, variant])
 
   // Everything the frame loop reads, kept current without restarting it.
-  const live = React.useRef({ rhythm, phases, breathe, tilt, onBreath, n: layout.glyphs.length, dot, bars: bars.length, pal })
-  live.current = { rhythm, phases, breathe, tilt, onBreath, n: layout.glyphs.length, dot, bars: bars.length, pal }
+  const live = React.useRef({ rhythm, breathe, tilt, onBreath, n: layout.glyphs.length, dot })
+  live.current = { rhythm, breathe, tilt, onBreath, n: layout.glyphs.length, dot }
 
   const input = React.useRef({
     holding: false,
@@ -991,8 +986,6 @@ export default function EngravedTicket({
     let value = 0
     let cycle = 0
     let count = 0
-    let lit = -1
-    let label = ""
     let vx = 0
     let vy = 0
     let written = -1
@@ -1015,7 +1008,6 @@ export default function EngravedTicket({
 
     const completed = () => {
       count++
-      if (countRef.current) countRef.current.textContent = "Nº " + String(count).padStart(3, "0")
       const cb = live.current.onBreath
       if (cb) cb(count)
     }
@@ -1026,19 +1018,13 @@ export default function EngravedTicket({
       last = now
       const cfg = live.current
       const inp = input.current
-      let phase = 3
-      let left = 0
 
       if (inp.holding && !manual) manual = true
       if (manual) {
         if (inp.holding) {
           value = Math.min(1, value + dt / Math.max(0.5, cfg.rhythm[0]))
-          phase = value >= 1 ? 1 : 0
-          left = (1 - value) * cfg.rhythm[0]
         } else {
           value = Math.max(0, value - dt / Math.max(0.5, cfg.rhythm[2]))
-          phase = 2
-          left = value * cfg.rhythm[2]
           if (value <= 0) {
             manual = false
             t0 = now
@@ -1053,8 +1039,6 @@ export default function EngravedTicket({
           completed()
         }
         value = b.value
-        phase = b.phase
-        left = b.left
       } else {
         value = 0
         t0 = now
@@ -1078,23 +1062,6 @@ export default function EngravedTicket({
         const dy = String(100 - 100 * dotScale - DOT_GAP - DOT)
         if (dotRef.current) dotRef.current.setAttribute("y", dy)
         if (dotShadowRef.current) dotShadowRef.current.setAttribute("y", dy)
-        // The barcode doubles as the breath meter.
-        const on = Math.round(shown * cfg.bars)
-        if (on !== lit) {
-          lit = on
-          for (let i = 0; i < barRefs.current.length; i++) {
-            const bar = barRefs.current[i]
-            if (bar) bar.setAttribute("fill", i < on ? cfg.pal.accent : "currentColor")
-          }
-        }
-      }
-      const text =
-        !manual && (!cfg.breathe || reduced)
-          ? "Hold to breathe"
-          : cfg.phases[phase] + " · " + Math.max(1, Math.ceil(left - 1e-3))
-      if (text !== label && phaseRef.current) {
-        label = text
-        phaseRef.current.textContent = text
       }
 
       // Tilt, parallax and glare ease toward the pointer.
@@ -1117,6 +1084,15 @@ export default function EngravedTicket({
         typeEl.style.setProperty("--et-mx", (vx * 4).toFixed(3))
         typeEl.style.setProperty("--et-my", (vy * 3).toFixed(3))
         typeEl.style.transform = "translate3d(" + (vx * 3 * unit).toFixed(2) + "px," + (vy * 2 * unit).toFixed(2) + "px,0)"
+      }
+      const brand = brandRef.current
+      if (brand) {
+        brand.style.transform =
+          "perspective(260px) rotateX(" +
+          ((shown - 0.5) * -12 - vy * 4).toFixed(2) +
+          "deg) rotateY(" +
+          (vx * 7).toFixed(2) +
+          "deg)"
       }
       const glare = glareRef.current
       if (glare) {
@@ -1362,37 +1338,22 @@ export default function EngravedTicket({
             </div>
 
             <div
-              className="absolute"
-              style={{ left: px(L.bar[0]), top: py(L.bar[1]), width: px(L.bar[2]) }}
+              ref={brandRef}
+              aria-label="AI Agentathon"
+              className="absolute whitespace-nowrap text-center text-white"
+              style={{
+                left: px(L.bar[0]),
+                top: py(L.bar[1]),
+                width: px(L.bar[2]),
+                fontFamily: "'BBH Bartle', " + FONT,
+                fontSize: cq(8.5),
+                lineHeight: 1.1,
+                letterSpacing: "0.1em",
+                transformOrigin: "center",
+                willChange: "transform",
+              }}
             >
-              <svg
-                aria-hidden="true"
-                viewBox={"0 0 " + L.bar[2] + " " + L.bar[3]}
-                preserveAspectRatio="none"
-                className="block"
-                style={{ width: "100%", height: "auto", aspectRatio: L.bar[2] + " / " + L.bar[3], maxWidth: "none" }}
-              >
-                {bars.map((b, i) => (
-                  <rect
-                    key={i}
-                    ref={(el) => { barRefs.current[i] = el }}
-                    x={b.x}
-                    y={0}
-                    width={b.w}
-                    height={L.bar[3]}
-                    fill="currentColor"
-                  />
-                ))}
-              </svg>
-              <div
-                className="flex justify-between"
-                style={{ ...small, fontSize: cq(5.6), marginTop: cq(3), letterSpacing: "0.12em" }}
-              >
-                <span ref={phaseRef} aria-live="off">
-                  {phases[0]}
-                </span>
-                <span ref={countRef}>{"Nº 000"}</span>
-              </div>
+              AI AGENTATHON
             </div>
 
             <div
@@ -1436,7 +1397,7 @@ export default function EngravedTicket({
                 left: px(L.body[0]),
                 top: py(L.body[1]),
                 width: px(L.body[2]),
-                fontSize: cq(7),
+                fontSize: cq(8),
                 fontWeight: 600,
                 lineHeight: 1.22,
                 textAlign: "justify",

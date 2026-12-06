@@ -11,7 +11,7 @@ import {
 const steps = [
   {
     icon: Target,
-    title: 'Take a PS',
+    title: 'Take a Problem Statement',
     body: 'Lock one problem statement from the 4 Software or 2 Hardware tracks for your 3–4 member team.',
   },
   {
@@ -21,18 +21,18 @@ const steps = [
   },
   {
     icon: FileUp,
-    title: 'Submission Form (Round 1 — Free)',
-    body: 'Open Team Portal → Idea Submission & PPT and submit your PPT, GitHub repository URL, and demo link at no cost.',
+    title: 'Submission Form (Round 1)',
+    body: 'Open Team Portal → Idea Submission & PPT and submit your PPT, GitHub repository URL, and demo link.',
   },
   {
     icon: ExternalLink,
-    title: 'Redirect to Ticket9 (Round 2 — ₹400)',
-    body: 'Shortlisted Round 2 finalists click Redirect to Ticket9 ↗ in the portal to complete the ₹400 registration.',
+    title: 'Redirect to Payment Portal (Round 2 — ₹400)',
+    body: 'Shortlisted Round 2 finalists follow the payment link in Team Portal to complete the ₹400 registration.',
   },
   {
     icon: ShieldCheck,
     title: 'Add Screenshot of Payment Proof & Submit (Final)',
-    body: 'Return to Idea Submission & PPT, upload your Ticket9 payment proof screenshot, and click Submit Final Proof.',
+    body: 'Return to Idea Submission & PPT, upload your payment proof screenshot, and click Submit Final Proof.',
   },
   {
     icon: MessageSquare,
@@ -65,9 +65,6 @@ export default function HowItWorks02() {
           >
             6 Steps from Problem Statement to Grand Finale
           </h2>
-          <p className="text-xs font-semibold uppercase tracking-widest text-neutral-400">
-            Round 1 Free · Round 2 ₹400 via Ticket9
-          </p>
         </motion.div>
 
         <ol className="relative mt-14 flex flex-col gap-6 border-l border-dashed border-red-600/50 pl-10 sm:pl-12">

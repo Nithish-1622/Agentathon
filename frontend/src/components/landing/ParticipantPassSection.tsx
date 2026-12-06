@@ -59,12 +59,15 @@ export const ParticipantPassSection = () => {
           <p className="mb-4 font-mono text-[0.65rem] font-bold uppercase tracking-[0.28em] text-red-500">
             — AI AGENTATHON 2027 · PARTICIPANT PASS —
           </p>
-          <h2 className="text-4xl font-black uppercase leading-none tracking-tight sm:text-6xl">
-            Get your <span className="text-red-600">hacker pass</span>
+          <h2
+            className="text-3xl font-normal uppercase leading-tight tracking-[0.03em] text-white sm:text-5xl"
+            style={{ fontFamily: "'BBH Bartle', sans-serif" }}
+          >
+            Make the invite official
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-6 text-neutral-400 sm:text-base">
-            Add your name and team name to create a keepsake pass. No photo upload or account is
-            needed; your details stay in this browser.
+            Create a personalized AI Agentathon invite with your team name and participant name.
+            No photo upload or account is needed.
           </p>
           <p className="mx-auto mt-5 max-w-xl rounded-xl border border-red-900/60 bg-red-950/10 px-4 py-3 text-xs leading-5 text-neutral-400">
             This pass is a keepsake and does not replace event registration.
@@ -137,15 +140,14 @@ export const ParticipantPassSection = () => {
               <EngravedTicket
                 word={normalizedTeamName || 'YOUR TEAM'}
                 variant="crimson"
-                tagline="AI AGENTATHON 2027"
-                quote={normalizedName || 'PARTICIPANT NAME'}
+                tagline="MAKE THE INVITE OFFICIAL"
+                quote="OFFICIAL INVITE"
                 body={
                   normalizedName
-                    ? `${normalizedName} · ${normalizedTeamName || 'Your team'} · AI Agentathon 2027`
-                    : 'A participant pass for AI Agentathon 2027. Not an event entry ticket.'
+                    ? normalizedName
+                    : 'PARTICIPANT NAME'
                 }
                 notes={'TEAM PASS\n2027'}
-                code={`${normalizedTeamName || 'TEAM'}-${normalizedName || 'PARTICIPANT'}`}
                 width="100%"
                 className="mx-auto"
               />

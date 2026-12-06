@@ -23,9 +23,6 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                 className="h-9 w-auto object-contain"
               />
               <div>
-                <h3 className="text-lg sm:text-xl font-bold tracking-wider text-white uppercase leading-none" style={{ fontFamily: '"Outfit", sans-serif' }}>
-                  AI <span className="text-red-500">AGENTATHON</span>
-                </h3>
                 <p className="text-[11px] text-neutral-400 font-medium mt-1">
                   Department of AI &amp; DS &bull; Sri Eshwar College
                 </p>

@@ -34,7 +34,7 @@ export const NIGHT_GATES: TimelineGateSeed[] = [
     yr: '2027',
     what: 'Round 1 Submission Deadline',
     at: '11:59 PM IST · PPT, GitHub & Prototype',
-    z: -74,
+    z: -58,
     fy: CASTLE_FLOOR_A,
   },
   {
