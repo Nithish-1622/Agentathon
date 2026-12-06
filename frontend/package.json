@@ -37,6 +37,7 @@
     "tailwindcss": "^4.3.3",
     "three": "^0.186.1",
     "three-stdlib": "^2.36.1",
+    "threejs-components": "0.0.22",
     "topojson-client": "^3.1.0"
   },
   "devDependencies": {

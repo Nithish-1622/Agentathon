@@ -1,8 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import WovenGlassButton from '@/components/ui/woven-glass-button';
 import { ArrowRight, Menu, X } from '@/components/ui/google-material-icons';
 import { useAuth } from '../../context/AuthContext';
 import { EVENT_START_TIME } from './CountdownTimer';
+import { LiquidEffectAnimation } from '@/components/ui/liquid-effect-animation';
+import LiquidText from '@/components/ui/liquid-text';
+import { LiquidMenuEdge } from './LiquidMenuEdge';
 import './Navbar.css';
 
 interface NavbarProps {
@@ -34,6 +38,7 @@ function getTimeLeft() {
 export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
   const { user, isAuthenticated } = useAuth();
   const containerRef = useRef<HTMLDivElement>(null);
+  const [liquidLink, setLiquidLink] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuVisible, setMenuVisible] = useState(false);
   const [timeLeft, setTimeLeft] = useState(getTimeLeft);
@@ -162,7 +167,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
           </button>
 
           <div className="sg-header-actions">
-            <button
+            <WovenGlassButton
               type="button"
               className={`sg-menu-toggle${menuOpen ? ' is-open' : ''}`}
               onClick={toggleMenu}
@@ -172,7 +177,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
             >
               <span>{menuOpen ? 'Close' : 'Explore'}</span>
               {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-            </button>
+            </WovenGlassButton>
           </div>
         </div>
       </header>
@@ -181,7 +186,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
         className="sg-nav-overlay-wrapper"
         data-nav={menuOpen ? 'open' : 'closed'}
         aria-hidden={!menuOpen}
+        inert={!menuOpen}
       >
+        <LiquidMenuEdge open={menuOpen} navigation={containerRef} />
         <button
           type="button"
           className="sg-menu-overlay"
@@ -189,11 +196,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
           tabIndex={menuOpen ? 0 : -1}
           aria-label="Close navigation menu"
         />
+        {menuVisible && <LiquidEffectAnimation />}
         <nav id="agentathon-navigation-menu" className="sg-menu-content" aria-label="Main navigation">
           <div className="sg-menu-bg" aria-hidden="true">
-            <div className="sg-backdrop-layer sg-backdrop-first" />
-            <div className="sg-backdrop-layer sg-backdrop-second" />
-            <div className="sg-backdrop-layer sg-backdrop-third" />
+
             <div className="sg-ambient-background-shapes">
               <svg className="sg-bg-shape sg-bg-shape-1" viewBox="0 0 400 400" fill="none">
                 <circle className="sg-shape-element" cx="80" cy="120" r="40" fill="rgba(220,38,38,.32)" />
@@ -243,12 +249,18 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
                   <button
                     type="button"
                     className={`sg-nav-link${activeTab === tab.id ? ' is-active' : ''}`}
+                    aria-label={tab.label}
+                    onPointerEnter={() => setLiquidLink(tab.id)}
+                    onPointerLeave={() => setLiquidLink(null)}
+                    onFocus={() => setLiquidLink(tab.id)}
+                    onBlur={() => setLiquidLink(null)}
                     onClick={() => selectTab(tab)}
                     tabIndex={menuOpen ? 0 : -1}
                     style={{ transitionDelay: menuOpen ? `${0.32 + index * 0.045}s` : '0s' }}
                   >
                     <span className="sg-nav-link-index">{String(index + 1).padStart(2, '0')}</span>
-                    <span className="sg-nav-link-text">{tab.label}</span>
+                    <span className="sg-nav-link-text"><LiquidText text={tab.label} interactive={menuOpen && liquidLink === tab.id}
+                      color="#ef4444" highlight="#fff4e8" accentColor="#dc2626" fontFamily="'Space Grotesk', sans-serif" /></span>
                     <ArrowRight aria-hidden="true" />
                   </button>
                 </li>
