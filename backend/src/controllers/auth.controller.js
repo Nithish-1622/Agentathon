@@ -126,6 +126,7 @@ export function createAuthController({
             role: profile.role,
           },
           csrfToken,
+          accessToken: data.session.access_token,
         });
       } catch (err) {
         return next(err);
@@ -163,6 +164,7 @@ export function createAuthController({
             role: profile.role,
           },
           csrfToken,
+          accessToken: data.session.access_token,
         });
       } catch (err) {
         return next(err);

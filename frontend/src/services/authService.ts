@@ -1,9 +1,14 @@
-import { agentathonApi, setCsrfToken } from './apiClient';
+import {
+  agentathonApi,
+  setAdminAccessToken,
+  setCsrfToken,
+} from './apiClient';
 import type { AdminUser, ApiResponse } from '../types/agentathon';
 
 interface AuthPayload {
   admin: AdminUser;
   csrfToken: string | null;
+  accessToken?: string;
 }
 
 export const authService = {
@@ -15,6 +20,9 @@ export const authService = {
     if (res.data.data.csrfToken) {
       setCsrfToken(res.data.data.csrfToken);
     }
+    if (res.data.data.accessToken) {
+      setAdminAccessToken(res.data.data.accessToken);
+    }
     return res.data.data.admin;
   },
 
@@ -22,6 +30,9 @@ export const authService = {
     const res = await agentathonApi.post<ApiResponse<AuthPayload>>('/admin/refresh');
     if (res.data.data.csrfToken) {
       setCsrfToken(res.data.data.csrfToken);
+    }
+    if (res.data.data.accessToken) {
+      setAdminAccessToken(res.data.data.accessToken);
     }
     return res.data.data.admin;
   },
@@ -31,6 +42,7 @@ export const authService = {
       await agentathonApi.post('/admin/logout');
     } finally {
       setCsrfToken(null);
+      setAdminAccessToken(null);
     }
   },
 

@@ -11,7 +11,10 @@ const DEFAULT_BASE_URL =
 export const AGENTATHON_API_BASE_URL =
   import.meta.env.VITE_AGENTATHON_API_URL || DEFAULT_BASE_URL;
 
+const ADMIN_TOKEN_SESSION_KEY = 'agentathon_admin_access_token';
+
 let csrfTokenMemory: string | null = null;
+let adminAccessTokenMemory: string | null = null;
 
 export function setCsrfToken(token: string | null): void {
   csrfTokenMemory = token;
@@ -24,6 +27,32 @@ export function getCsrfToken(): string | null {
   return match ? decodeURIComponent(match[1]) : null;
 }
 
+export function setAdminAccessToken(token: string | null): void {
+  adminAccessTokenMemory = token;
+  if (typeof sessionStorage === 'undefined') return;
+  try {
+    if (token) {
+      sessionStorage.setItem(ADMIN_TOKEN_SESSION_KEY, token);
+    } else {
+      sessionStorage.removeItem(ADMIN_TOKEN_SESSION_KEY);
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function getAdminAccessToken(): string | null {
+  if (adminAccessTokenMemory) return adminAccessTokenMemory;
+  if (typeof sessionStorage === 'undefined') return null;
+  try {
+    const stored = sessionStorage.getItem(ADMIN_TOKEN_SESSION_KEY);
+    if (stored) adminAccessTokenMemory = stored;
+    return stored;
+  } catch {
+    return null;
+  }
+}
+
 export const agentathonApi = axios.create({
   baseURL: AGENTATHON_API_BASE_URL,
   withCredentials: true,
@@ -32,6 +61,15 @@ export const agentathonApi = axios.create({
 
 agentathonApi.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   const method = (config.method || 'get').toUpperCase();
+  const url = config.url || '';
+
+  if (url.startsWith('/admin') && !url.startsWith('/admin/login') && !url.startsWith('/admin/refresh')) {
+    const accessToken = getAdminAccessToken();
+    if (accessToken && !config.headers.has('Authorization')) {
+      config.headers.set('Authorization', `Bearer ${accessToken}`);
+    }
+  }
+
   if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
     const csrf = getCsrfToken();
     if (csrf) {
@@ -61,15 +99,21 @@ agentathonApi.interceptors.response.use(
             .then((res) => {
               const newCsrf = res.data?.data?.csrfToken;
               if (newCsrf) setCsrfToken(newCsrf);
+              const newAccess = res.data?.data?.accessToken;
+              if (newAccess) setAdminAccessToken(newAccess);
               return true;
             })
-            .catch(() => false)
+            .catch(() => {
+              setAdminAccessToken(null);
+              return false;
+            })
             .finally(() => {
               refreshPromise = null;
             });
         }
         const refreshed = await refreshPromise;
         if (refreshed) {
+          originalRequest.headers.delete('Authorization');
           return agentathonApi(originalRequest);
         }
       } catch {
