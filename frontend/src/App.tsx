@@ -7,6 +7,7 @@ import { HeroSection } from './components/landing/HeroSection';
 import { AgentathonDetailsSection } from './components/landing/AgentathonDetailsSection';
 import { FAQSection } from './components/landing/FAQSection';
 import { ContactSection } from './components/landing/ContactSection';
+import { ParticipantPassSection } from './components/landing/ParticipantPassSection';
 import { TestimonialsSection } from './components/ui/testimonials-with-marquee';
 import { EdgeMechanicalSparks } from './components/ui/edge-mechanical-sparks';
 import { useAuth } from './context/AuthContext';
@@ -60,7 +61,7 @@ const MainAppContent: React.FC = () => {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      const validTabs = ['home', 'about', 'sectors', 'problems-section', 'process', 'timeline', 'sponsors', 'faq', 'contact', 'agentic-engineering', 'event-details', 'prizes', 'rules', 'student-portal', 'evaluator-portal', 'admin-portal', 'admin'];
+      const validTabs = ['home', 'about', 'sectors', 'problems-section', 'process', 'timeline', 'sponsors', 'faq', 'contact', 'pass', 'agentic-engineering', 'event-details', 'prizes', 'rules', 'student-portal', 'evaluator-portal', 'admin-portal', 'admin'];
       if (validTabs.includes(hash)) {
         const normalizedTab = hash === 'timeline' ? 'process' : hash === 'admin' ? 'admin-portal' : hash;
         setActiveTab(normalizedTab);
@@ -74,6 +75,8 @@ const MainAppContent: React.FC = () => {
           setTimeout(() => document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' }), 120);
         } else if (normalizedTab === 'contact') {
           setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 120);
+        } else if (normalizedTab === 'pass') {
+          setTimeout(() => document.getElementById('pass')?.scrollIntoView({ behavior: 'smooth' }), 120);
         } else if (['agentic-engineering', 'event-details', 'problems-section', 'sponsors', 'prizes', 'rules'].includes(normalizedTab)) {
           setTimeout(() => document.getElementById(normalizedTab)?.scrollIntoView({ behavior: 'smooth' }), 120);
         }
@@ -90,13 +93,14 @@ const MainAppContent: React.FC = () => {
 
   // Sync activeTab with scroll position when on main page
   useEffect(() => {
-    if (!['home', 'about', 'sectors', 'problems-section', 'process', 'prizes', 'sponsors', 'faq', 'contact', 'agentic-engineering', 'event-details', 'rules'].includes(activeTab)) return;
+    if (!['home', 'about', 'sectors', 'problems-section', 'process', 'prizes', 'sponsors', 'faq', 'contact', 'pass', 'agentic-engineering', 'event-details', 'rules'].includes(activeTab)) return;
 
     const handleScroll = () => {
       const scrollPos = window.scrollY + 250;
       const sections = [
-        ['contact', 'contact'],
         ['faq', 'faq'],
+        ['pass', 'pass'],
+        ['contact', 'contact'],
         ['sponsors', 'sponsors'],
         ['prizes', 'prizes'],
         ['timeline', 'process'],
@@ -122,7 +126,7 @@ const MainAppContent: React.FC = () => {
   }, [activeTab]);
 
   const handleTabChange = (tab: string) => {
-    if (['agentic-engineering', 'event-details', 'problems-section', 'sponsors', 'prizes', 'rules'].includes(tab)) {
+    if (['agentic-engineering', 'event-details', 'problems-section', 'sponsors', 'prizes', 'rules', 'pass'].includes(tab)) {
       setActiveTab(tab);
       window.location.hash = `#${tab}`;
       document.getElementById(tab)?.scrollIntoView({ behavior: 'smooth' });
@@ -233,12 +237,14 @@ const MainAppContent: React.FC = () => {
       case 'sponsors':
       case 'prizes':
       case 'rules':
+      case 'pass':
         return (
           <>
             <HeroSection />
             <AgentathonDetailsSection />
-            <FAQSection setActiveTab={handleTabChange} />
             <ContactSection />
+            <ParticipantPassSection />
+            <FAQSection setActiveTab={handleTabChange} />
             <TestimonialsSection
               title="WORDS FROM PARTICIPANTS"
               description="Reflections from builders, researchers, and finalists who shipped autonomous systems at Agentathon."
