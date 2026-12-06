@@ -25,7 +25,7 @@ BEGIN
     400,
     'INR',
     'https://www.theticket9.com/event/thiran-2027',
-    3,
+    1,
     4,
     '2027-01-11T23:59:59+05:30',
     TRUE,

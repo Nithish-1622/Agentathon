@@ -18,8 +18,8 @@ import { SubmissionSuccess } from './SubmissionSuccess';
 
 const DRAFT_STORAGE_KEY = 'agentathon_submission_draft';
 
-function createInitialDraft(minTeamSize = 3): SubmissionDraft {
-  const initialAdditionalCount = Math.max(1, minTeamSize - 1);
+function createInitialDraft(minTeamSize = 1): SubmissionDraft {
+  const initialAdditionalCount = Math.max(0, minTeamSize - 1);
   return {
     teamName: '',
     teamLeadName: '',
@@ -51,10 +51,7 @@ function loadSessionDraft(minTeamSize: number): SubmissionDraft {
     return {
       ...base,
       ...parsed,
-      teamMembers:
-        Array.isArray(parsed.teamMembers) && parsed.teamMembers.length > 0
-          ? parsed.teamMembers
-          : base.teamMembers,
+      teamMembers: Array.isArray(parsed.teamMembers) ? parsed.teamMembers : base.teamMembers,
       idempotencyKey: parsed.idempotencyKey || base.idempotencyKey,
     };
   } catch {
@@ -69,7 +66,7 @@ export const SubmissionPage: React.FC = () => {
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const [step, setStep] = useState<1 | 2>(1);
-  const [draft, setDraft] = useState<SubmissionDraft>(() => loadSessionDraft(3));
+  const [draft, setDraft] = useState<SubmissionDraft>(() => loadSessionDraft(1));
   const [paymentScreenshot, setPaymentScreenshot] = useState<File | null>(null);
   const [projectPpt, setProjectPpt] = useState<File | null>(null);
 

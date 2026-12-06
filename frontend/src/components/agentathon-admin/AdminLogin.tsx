@@ -40,7 +40,7 @@ export const AdminLogin: React.FC = () => {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-[#000000] px-5 py-12 text-white selection:bg-[#dc2626]">
+    <div className="admin-professional-font relative flex min-h-screen items-center justify-center bg-[#000000] px-5 py-12 text-white selection:bg-[#dc2626]">
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_75%_60%_at_20%_20%,rgba(220,38,38,0.14),transparent_65%),radial-gradient(ellipse_70%_55%_at_80%_80%,rgba(185,28,28,0.12),transparent_65%)]"

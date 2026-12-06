@@ -44,7 +44,8 @@ export const PaymentSection: React.FC<PaymentSectionProps> = ({
           </div>
           <div className="font-heading text-2xl font-bold text-white">{formattedTotalFee}</div>
           <div className="mt-0.5 text-[11px] font-medium text-red-300">
-            {formattedPerPersonFee} &times; {teamSize} {teamSize === 1 ? 'member' : 'members'} (incl. Team Lead)
+            {formattedPerPersonFee} &times; {teamSize} {teamSize === 1 ? 'member' : 'members'}{' '}
+            {teamSize === 1 ? '(Solo — Team Lead only)' : '(incl. Team Lead)'}
           </div>
         </div>
       </div>

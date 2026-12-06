@@ -256,6 +256,37 @@ describe('Submission API integration', () => {
     expect(closedRes.status).toBe(422);
   });
 
+  it('allows solo participant (1 member) when min_team_size is 1 and rejects > max_team_size', async () => {
+    const { app } = buildTestSubmissionApp({
+      event: { min_team_size: 1, max_team_size: 4 },
+    });
+
+    const soloRes = await attachValidSubmissionFields(
+      request(app).post('/api/agentathon/register'),
+      {
+        teamMembers: JSON.stringify([]),
+        teamLeadEmail: 'solo@example.com',
+        idempotencyKey: 'solo-valid-0001',
+      }
+    )
+      .attach('paymentScreenshot', pngBuffer(), { filename: 'pay.png', contentType: 'image/png' })
+      .attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+    expect(soloRes.status).toBe(201);
+    expect(soloRes.body.data.teamId).toBe('AG101');
+
+    const tooManyRes = await attachValidSubmissionFields(
+      request(app).post('/api/agentathon/register'),
+      {
+        teamMembers: JSON.stringify(['M2', 'M3', 'M4', 'M5']),
+        teamLeadEmail: 'five@example.com',
+        idempotencyKey: 'five-err-0001',
+      }
+    )
+      .attach('paymentScreenshot', pngBuffer(), { filename: 'pay.png', contentType: 'image/png' })
+      .attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+    expect(tooManyRes.status).toBe(422);
+  });
+
   it('cleans up uploaded private storage objects when the database transaction fails', async () => {
     const { app, state } = buildTestSubmissionApp({ failTransaction: true });
     const res = await attachValidSubmissionFields(request(app).post('/api/agentathon/register'))

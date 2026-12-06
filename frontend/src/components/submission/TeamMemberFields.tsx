@@ -20,7 +20,7 @@ export const TeamMemberFields: React.FC<TeamMemberFieldsProps> = ({
 }) => {
   const maxAdditional = Math.max(0, maxTeamSize - 1);
   const minAdditional = Math.max(0, minTeamSize - 1);
-  const totalSize = 1 + members.filter((m) => m.trim().length > 0).length;
+  const totalSize = 1 + members.length;
   const isSizeValid = totalSize >= minTeamSize && totalSize <= maxTeamSize;
 
   const handleMemberChange = (index: number, value: string) => {
@@ -35,7 +35,7 @@ export const TeamMemberFields: React.FC<TeamMemberFieldsProps> = ({
   };
 
   const handleRemoveMember = (index: number) => {
-    if (members.length <= minAdditional && members.length <= 1) return;
+    if (members.length <= minAdditional) return;
     const next = members.filter((_, i) => i !== index);
     onChange(next);
   };
@@ -45,7 +45,12 @@ export const TeamMemberFields: React.FC<TeamMemberFieldsProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <label className="block text-sm font-bold text-white">
-            Team Members Name <span className="text-[#dc2626]">*</span>
+            Team Members Name{' '}
+            {minAdditional > 0 ? (
+              <span className="text-[#dc2626]">*</span>
+            ) : (
+              <span className="text-xs font-normal text-neutral-400">(Optional for Solo Entry)</span>
+            )}
           </label>
           <p className="mt-1 text-xs text-neutral-400">
             Do not enter the Team Lead again below. Team Lead ({teamLeadName.trim() || 'Member 1'}) is
@@ -67,34 +72,42 @@ export const TeamMemberFields: React.FC<TeamMemberFieldsProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {members.map((member, index) => (
-          <div key={index} className="flex items-center gap-2">
-            <div className="flex h-12 w-11 shrink-0 items-center justify-center border border-white/15 bg-[#0a0a0b] text-xs font-bold text-neutral-400">
-              #{index + 2}
+      {members.length === 0 ? (
+        <div className="border border-dashed border-white/15 bg-[#0a0a0b] px-4 py-3 text-xs text-neutral-300">
+          Solo participation selected (<strong className="text-white">1 member</strong> — Team Lead
+          only). Click <strong className="text-white">Add Member</strong> below to add up to{' '}
+          {maxAdditional} {maxAdditional === 1 ? 'teammate' : 'teammates'}.
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {members.map((member, index) => (
+            <div key={index} className="flex items-center gap-2">
+              <div className="flex h-12 w-11 shrink-0 items-center justify-center border border-white/15 bg-[#0a0a0b] text-xs font-bold text-neutral-400">
+                #{index + 2}
+              </div>
+              <input
+                type="text"
+                value={member}
+                onChange={(e) => handleMemberChange(index, e.target.value)}
+                placeholder={`Team Member ${index + 2} Full Name`}
+                aria-label={`Team Member ${index + 2} Name`}
+                required
+                maxLength={120}
+                className="h-12 w-full border border-white/15 bg-[#0a0a0b] px-4 text-[15px] text-white placeholder:text-neutral-500 focus:border-[#dc2626] focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => handleRemoveMember(index)}
+                disabled={members.length <= minAdditional}
+                aria-label={`Remove Team Member ${index + 2}`}
+                className="inline-flex h-12 w-11 shrink-0 items-center justify-center border border-white/15 bg-[#0a0a0b] text-neutral-400 transition-colors hover:border-[#dc2626] hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
-            <input
-              type="text"
-              value={member}
-              onChange={(e) => handleMemberChange(index, e.target.value)}
-              placeholder={`Team Member ${index + 2} Full Name`}
-              aria-label={`Team Member ${index + 2} Name`}
-              required
-              maxLength={120}
-              className="h-12 w-full border border-white/15 bg-[#0a0a0b] px-4 text-[15px] text-white placeholder:text-neutral-500 focus:border-[#dc2626] focus:outline-none"
-            />
-            <button
-              type="button"
-              onClick={() => handleRemoveMember(index)}
-              disabled={members.length <= minAdditional}
-              aria-label={`Remove Team Member ${index + 2}`}
-              className="inline-flex h-12 w-11 shrink-0 items-center justify-center border border-white/15 bg-[#0a0a0b] text-neutral-400 transition-colors hover:border-[#dc2626] hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <Trash2 className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <button
