@@ -22,7 +22,7 @@
   width: min(100%, 108rem);
   margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1rem, 3vw, 4rem);
 }
@@ -30,6 +30,7 @@
 .orb-hero__title {
   min-width: 0;
   margin: 0;
+  transform: scale(1.08, 1.35);
 }
 
 @keyframes orb-hero-gradient-reveal {
@@ -130,7 +131,7 @@
     align-content: center;
     gap: clamp(1rem, 4svh, 2rem);
   }
-  .orb-hero__title { width: 90%; }
+  .orb-hero__title { width: 90%; transform: scale(1.04, 1.25); }
   .orb-hero__film { width: min(92%, 60.44svh); }
 }
 
