@@ -1,5 +1,5 @@
 import { env } from '../config/env.js';
-import { getSmtpTransporter, isSmtpConfigured } from '../config/smtp.js';
+import { getGmailClient, isGmailConfigured } from '../config/gmail.js';
 import { emailRepository } from '../repositories/email.repository.js';
 import { buildSubmissionConfirmationEmail } from '../templates/emails/submissionConfirmation.js';
 import { buildTeamApprovedEmail } from '../templates/emails/teamApproved.js';
@@ -29,14 +29,14 @@ export function computeNextRetryDate(attemptCount) {
 
 export function createEmailService({
   emailRepo = emailRepository,
-  getTransporter = getSmtpTransporter,
+  getClient = getGmailClient,
   config = env,
 } = {}) {
   return {
     async deliverClaimedJob(emailJob) {
-      const transporter = getTransporter();
-      if (!transporter || !isSmtpConfigured(config)) {
-        const errMsg = 'SMTP is not configured on the backend server';
+      const gmailClient = getClient();
+      if (!gmailClient || !isGmailConfigured(config)) {
+        const errMsg = 'Gmail API credentials are not configured on the backend server';
         const shouldFailPermanently = emailJob.attempt_count >= config.EMAIL_MAX_RETRIES;
         await emailRepo.markRetryOrFailed(emailJob.id, {
           shouldFailPermanently,
@@ -48,8 +48,9 @@ export function createEmailService({
 
       try {
         const rendered = renderEmailTemplate(emailJob, config);
-        await transporter.sendMail({
-          from: `"${config.SMTP_FROM_NAME}" <${config.SMTP_FROM_EMAIL}>`,
+        const result = await gmailClient.sendMail({
+          fromName: config.GMAIL_SENDER_NAME,
+          fromEmail: config.GMAIL_SENDER_EMAIL,
           to: emailJob.recipient_email,
           subject: rendered.subject,
           html: rendered.html,
@@ -57,14 +58,15 @@ export function createEmailService({
         });
 
         await emailRepo.markSent(emailJob.id);
-        logger.info('Email sent successfully', {
+        logger.info('Email sent via Gmail API', {
           emailId: emailJob.id,
           teamId: emailJob.team_id,
           emailType: emailJob.email_type,
+          gmailMessageId: result?.id,
         });
-        return { delivered: true };
+        return { delivered: true, gmailMessageId: result?.id };
       } catch (err) {
-        const errMsg = err?.message || 'SMTP send failed';
+        const errMsg = err?.message || 'Gmail API send failed';
         const shouldFailPermanently = emailJob.attempt_count >= config.EMAIL_MAX_RETRIES;
         await emailRepo.markRetryOrFailed(emailJob.id, {
           shouldFailPermanently,

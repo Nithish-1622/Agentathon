@@ -27,13 +27,11 @@ const envSchema = z.object({
   SUPABASE_ANON_KEY: z.string().min(10),
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(10),
 
-  SMTP_HOST: z.string().default(''),
-  SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
-  SMTP_SECURE: booleanFromEnv.default(false),
-  SMTP_USER: z.string().default(''),
-  SMTP_PASS: z.string().default(''),
-  SMTP_FROM_NAME: z.string().default('Agentathon'),
-  SMTP_FROM_EMAIL: z.string().email().default('noreply@agentathon.example.com'),
+  GMAIL_CLIENT_ID: z.string().default(''),
+  GMAIL_CLIENT_SECRET: z.string().default(''),
+  GMAIL_REFRESH_TOKEN: z.string().default(''),
+  GMAIL_SENDER_NAME: z.string().default('Agentathon'),
+  GMAIL_SENDER_EMAIL: z.string().email().default('ai.agentathon@gmail.com'),
 
   PAYMENT_GATEWAY_URL: z.string().url().default('https://www.theticket9.com/event/thiran-2027'),
   REGISTRATION_FEE: z.coerce.number().nonnegative().default(400),
