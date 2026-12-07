@@ -137,7 +137,7 @@ function getSeamGlowMask(atlas: HTMLImageElement) {
 }
 
 export function drawOrbFleet(ctx: CanvasRenderingContext2D, atlas: HTMLImageElement, time: number) {
-  ctx.fillStyle = '#000';
+  ctx.fillStyle = '#06080c';
   ctx.fillRect(0, 0, 960, 540);
   const ordered = fleet.map(craft => ({ craft, point: project(craft, time) }))
     .sort((left, right) => left.point.z - right.point.z);

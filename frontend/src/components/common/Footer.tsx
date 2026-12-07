@@ -6,10 +6,34 @@ interface FooterProps {
   setActiveTab: (tab: string) => void;
 }
 
+const EXPLORE_LINKS = [
+  'Hackathons',
+  'Tech Fest',
+  'Spotlight Events',
+  'Cultural Contests',
+  'Sports',
+  'Celebrity Shows',
+] as const;
+
+const REGISTRATION_CONTACTS = [
+  { name: 'Dr. P. Kalpana', detail: 'AP/IT', phone: '+91 96009 83981' },
+  { name: 'Mr.U.Prakash', detail: 'AP/IT', phone: '+91 9942932159' },
+] as const;
+
+const ACCOMMODATION_CONTACTS = [
+  { name: 'Boys', phone: '+91 7502931447' },
+  { name: 'Girls', phone: '+91 9943028357' },
+] as const;
+
+const STALL_CONTACTS = [
+  { name: 'Ms. Girija Selvaraj', phone: '+91 9994340054' },
+  { name: 'Ms. S. Saranya Devi', phone: '+91 8531008587' },
+] as const;
+
 export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
   return (
     <>
-      <footer className="bg-black text-neutral-300 pt-16 pb-8 border-t border-gold-900/40 relative z-10">
+      <footer className="bg-[#06080c] text-neutral-300 pt-16 pb-8 border-t border-gold-900/40 relative z-10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* 4-Column Clean Layout */}
@@ -167,8 +191,8 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
       </footer>
 
       <footer
-        aria-label="AI Agentathon event information"
-        className="relative isolate overflow-hidden border-t border-gold-500/20 bg-[#080807] text-neutral-300"
+        aria-label="Thiran 2027 event information"
+        className="relative isolate overflow-hidden border-t border-gold-500/25 bg-[#06080c] text-neutral-300"
       >
         <div
           aria-hidden="true"
@@ -176,39 +200,34 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/3 top-0 h-px w-1/3 bg-gradient-to-r from-transparent via-gold-300 to-transparent shadow-[0_0_16px_rgba(234,179,8,0.65)]"
+          className="pointer-events-none absolute left-1/3 top-0 h-px w-1/3 bg-gradient-to-r from-transparent via-gold-300 to-transparent shadow-[0_0_16px_rgba(234,179,8,0.65)] motion-safe:animate-pulse"
         />
 
         <div className="relative mx-auto max-w-7xl px-6 py-12 sm:px-8 lg:px-12 lg:py-16">
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1.15fr_1.15fr] lg:gap-12">
             <div className="space-y-4">
               <img
-                src="/images/agentathon-gold-logo.png"
-                alt="AI Agentathon"
-                className="h-10 w-auto object-contain"
+                src="/images/thiran-2027-logo.png"
+                alt="Sri Eshwar Thiran 2027 — Confluence of Talents"
+                className="h-14 w-auto max-w-[190px] object-contain object-left mix-blend-screen"
               />
               <p className="max-w-sm text-sm leading-6 text-neutral-400">
-                An inter-college AI hackathon hosted by Sri Eshwar College of Engineering, bringing builders together to create agents for real-world challenges.
+                An international-level inter-college techno-cultural-sports fest hosted by Sri Eshwar College of Engineering, Coimbatore — three days of hackathons, workshops, contests and celebrity shows.
               </p>
               <p className="text-sm font-semibold text-white">
-                January 28, 2027 <span className="text-gold-400">·</span> Coimbatore, Tamil Nadu
+                Jan 28, 29 &amp; 30, 2027 <span className="text-gold-400">·</span> Coimbatore, Tamil Nadu
               </p>
             </div>
 
-            <nav aria-label="Explore Agentathon">
+            <nav aria-label="Explore Thiran">
               <h4 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">Explore</h4>
-              <ul className="space-y-3 text-sm text-neutral-400">
-                {[
-                  ['Hackathon Overview', 'event-details'],
-                  ['Problem Statements', 'problems-section'],
-                  ['Participant Pass', 'pass'],
-                  ['FAQs', 'faq'],
-                  ['Meet the Crew', 'contact'],
-                ].map(([label, tab]) => (
-                  <li key={tab}>
+              <ul className="space-y-3 text-sm text-neutral-300">
+                {EXPLORE_LINKS.map((label) => (
+                  <li key={label}>
                     <button
-                      onClick={() => setActiveTab(tab)}
-                      className="cursor-pointer transition-colors hover:text-gold-300"
+                      type="button"
+                      onClick={() => setActiveTab('event-details')}
+                      className="cursor-pointer transition-colors hover:text-gold-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400"
                     >
                       {label}
                     </button>
@@ -218,17 +237,25 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
             </nav>
 
             <div>
-              <h4 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">Registration &amp; Support</h4>
-              <p className="mb-3 text-xs font-bold uppercase tracking-wide text-gold-400">Student coordinators</p>
+              <h4 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">Registration &amp; Stay</h4>
+              <p className="mb-3 text-xs font-bold uppercase tracking-wide text-gold-400">Registration queries</p>
               <ul className="space-y-3">
-                {STUDENT_COORDINATORS.map(({ name, phone }) => (
+                {REGISTRATION_CONTACTS.map(({ name, detail, phone }) => (
                   <li key={phone} className="text-sm">
                     <span className="block font-semibold text-white">{name}</span>
-                    <a
-                      href={`tel:${phone.replace(/\s/g, '')}`}
-                      className="mt-0.5 inline-block text-neutral-400 transition-colors hover:text-gold-300"
-                    >
-                      {phone}
+                    <a href={`tel:${phone.replace(/\D/g, '')}`} className="text-neutral-300 transition-colors hover:text-gold-200">
+                      {detail} {phone}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mb-3 mt-6 text-xs font-bold uppercase tracking-wide text-gold-400">Accommodation assistance</p>
+              <ul className="space-y-3">
+                {ACCOMMODATION_CONTACTS.map(({ name, phone }) => (
+                  <li key={name} className="text-sm">
+                    <span className="block font-semibold text-white">{name}</span>
+                    <a href={`tel:${phone.replace(/\D/g, '')}`} className="text-neutral-300 transition-colors hover:text-gold-200">
+                      --- {phone}
                     </a>
                   </li>
                 ))}
@@ -236,26 +263,32 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
             </div>
 
             <div>
-              <h4 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">Venue &amp; Event</h4>
-              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-gold-400">Venue</p>
+              <h4 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">Stalls &amp; Venue</h4>
+              <p className="mb-3 text-xs font-bold uppercase tracking-wide text-gold-400">Stall related queries</p>
+              <ul className="space-y-3">
+                {STALL_CONTACTS.map(({ name, phone }) => (
+                  <li key={phone} className="text-sm">
+                    <span className="block font-semibold text-white">{name}</span>
+                    <a href={`tel:${phone.replace(/\D/g, '')}`} className="text-neutral-300 transition-colors hover:text-gold-200">
+                      Coordinator {phone}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mb-2 mt-6 text-xs font-bold uppercase tracking-wide text-gold-400">Venue</p>
               <a
                 href="https://sece.ac.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-semibold text-white transition-colors hover:text-gold-300"
+                className="text-sm leading-6 text-neutral-300 transition-colors hover:text-gold-200"
               >
-                Sri Eshwar College of Engineering
+                Sri Eshwar College of Engineering Campus, Coimbatore, Tamil Nadu, India
               </a>
-              <p className="mt-1 text-sm leading-6 text-neutral-400">
-                Coimbatore, Tamil Nadu, India
-              </p>
-              <p className="mt-5 text-xs font-bold uppercase tracking-wide text-gold-400">Event hours</p>
-              <p className="mt-2 text-sm text-neutral-400">9:30 AM–5:00 PM · January 28, 2027</p>
             </div>
           </div>
 
           <div className="mt-10 border-t border-white/10 pt-5 text-center text-xs tracking-wide text-neutral-500">
-            AI AGENTATHON <span className="px-1 text-gold-500">·</span> BUILD WHAT&apos;S NEXT
+            THIRAN 2027 <span className="px-1 text-gold-500">·</span> CONFLUENCE OF TALENTS
           </div>
         </div>
       </footer>

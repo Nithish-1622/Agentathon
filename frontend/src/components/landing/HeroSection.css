@@ -9,7 +9,7 @@
   min-height: max(38rem, 100svh);
   padding-inline: 3.45%;
   color: #f8f6ed;
-  background: #060a0e;
+  background: #06080c;
 }
 .orb-hero__background {
   position: absolute;
@@ -31,8 +31,8 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(90deg, #060a0e 0%, #060a0ef0 16%, #060a0e85 30%, transparent 47%),
-    linear-gradient(0deg, #04090fe8, transparent 20%, transparent 84%, #04090f9c);
+  background: linear-gradient(90deg, #06080c 0%, #06080cf0 16%, #06080c85 30%, transparent 47%),
+    linear-gradient(0deg, #06080ce8, transparent 20%, transparent 84%, #06080c9c);
 }
 .orb-hero__navigation { min-width: 0; margin-inline: -3.7%; }
 .orb-hero__navigation .sg-nav-shell { max-width: none; }
@@ -66,7 +66,7 @@
   .orb-hero__copy { align-self: start; width: 78%; padding-top: 5svh; }
   .orb-hero h1 > span { height: 3.4rem; }
   .orb-hero__background { width: 136%; height: 42%; top: auto; bottom: 8%; right: -15%; transform: none; object-fit: cover; }
-  .orb-hero::before { background: linear-gradient(0deg,#060a0e 3%,transparent 22%,transparent 47%,#060a0e 59%); }
+  .orb-hero::before { background: linear-gradient(0deg,#06080c 3%,transparent 22%,transparent 47%,#06080c 59%); }
   .orb-hero__countdown { --countdown-size: clamp(1.2rem, 5.8vw, 1.75rem); margin-top: 1rem; }
   .orb-hero__facts { display: grid; grid-template-columns: 1fr auto; gap: .5rem; }
   .orb-hero__facts > span::before { display: none; }

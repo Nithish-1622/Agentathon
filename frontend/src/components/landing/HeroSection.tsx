@@ -10,8 +10,8 @@ const titleFont = "'BBH Bartle', 'Outfit', sans-serif";
 const wordFills = {
   AI: <GifText text="AI" gif="/hero/ai-fill.gif" className="orb-hero__ai-gif-text font-normal tracking-[-0.045em] text-[100px]" containerClassName="orb-hero__ai-gif-container" />,
   AGENTATHON: <GradientText className="orb-hero__agentathon-gradient py-0"
-    colors="#FFCF67, #EFA24F, #E06B33, #D3321D"
-    style={{ backgroundImage: 'linear-gradient(90deg, #FFCF67, #D3321D)', fontFamily: titleFont,
+    colors="#FFF1B8, #F5D46A, #DCAE26, #B8860B"
+    style={{ backgroundImage: 'linear-gradient(90deg, #FFF1B8, #DCAE26, #B8860B)', fontFamily: titleFont,
       fontSize: 100, fontWeight: 400, letterSpacing: '-4.5px', fontKerning: 'normal' }}>
     AGENTATHON
   </GradientText>,

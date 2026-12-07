@@ -5,6 +5,7 @@
   --font-serif: 'Outfit', sans-serif;
   --font-heading: 'Space Grotesk', sans-serif;
   --font-mono: 'DM Sans', sans-serif;
+  --color-black: #06080c;
   --color-gold-50: #fffbeb;
   --color-gold-100: #fef3c7;
   --color-gold-200: #fde68a;
@@ -83,7 +84,7 @@
   }
   
   body {
-    background-color: #0a0a0b;
+    background-color: #06080c;
     color: #f8fafc;
     min-height: 100vh;
     overflow-x: hidden;
@@ -579,8 +580,8 @@ h1, h1 * {
 }
 
 .scroller-mask {
-  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #06080c 8%, #06080c 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #06080c 8%, #06080c 92%, transparent 100%);
 }
 
 @keyframes marquee {
