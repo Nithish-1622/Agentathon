@@ -8,7 +8,7 @@ export const AdminEntryRedirect: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#000000]">
+      <div className="flex min-h-screen items-center justify-center bg-[#060a0e]">
         <PencilLoader size={120} text="Checking authorization..." />
       </div>
     );

@@ -13,13 +13,13 @@ interface ProjectSubmissionFormProps {
   draft: SubmissionDraft;
   problemStatements: ProblemStatementItem[];
   optionalFields: OptionalFieldsConfig;
-  paymentScreenshot: File | null;
+  paymentScreenshots: Array<File | null>;
   projectPpt: File | null;
   errors: Record<string, string>;
   submitError: string | null;
   isSubmitting: boolean;
   onUpdateField: <K extends keyof SubmissionDraft>(field: K, value: SubmissionDraft[K]) => void;
-  onScreenshotChange: (file: File | null) => void;
+  onScreenshotChange: (index: number, file: File | null) => void;
   onPptChange: (file: File | null) => void;
   onPrevious: () => void;
   onValidateAndOpenConfirm: () => boolean;
@@ -30,7 +30,7 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
   draft,
   problemStatements,
   optionalFields,
-  paymentScreenshot,
+  paymentScreenshots,
   projectPpt,
   errors,
   submitError,
@@ -45,10 +45,23 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   const selectedProblem = problemStatements.find((p) => p.id === draft.problemStatementId) || null;
+  const memberSlots = [
+    {
+      role: 'Team Lead',
+      name: draft.teamLeadName.trim() || 'Member 1',
+    },
+    ...draft.teamMembers.map((name, idx) => ({
+      role: `Member ${idx + 2}`,
+      name: name.trim() || `Team Member ${idx + 2}`,
+    })),
+  ];
+  const uploadedScreenshotCount = memberSlots.filter((_, idx) => Boolean(paymentScreenshots[idx])).length;
 
   const inputClass = (hasError?: string) =>
-    `h-12 w-full border bg-black px-4 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none ${
-      hasError ? 'border-red-500 focus:border-red-400' : 'border-white/15 focus:border-[#dc2626]'
+    `h-12 w-full border bg-[#060a0e] px-4 text-[15px] text-white outline-none transition placeholder:text-neutral-500 ${
+      hasError
+        ? 'border-red-500 focus:border-red-400 focus:ring-2 focus:ring-red-500/20'
+        : 'border-white/15 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20'
     }`;
 
   const handleSubmitAttempt = (e: React.FormEvent) => {
@@ -68,12 +81,12 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
   return (
     <form onSubmit={handleSubmitAttempt} noValidate className="space-y-8">
       <div className="border-b border-white/10 pb-5">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-red-400">Step 2</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-400">Step 2</p>
         <h2 className="mt-1 font-heading text-2xl font-bold text-white sm:text-[1.75rem]">
           Project Submission
         </h2>
         <p className="mt-1.5 text-sm text-neutral-400">
-          Upload your payment screenshot, project presentation PDF, and project links to complete registration.
+          Upload one payment screenshot for every team member, your project presentation PDF, and project links to complete registration.
         </p>
       </div>
 
@@ -86,34 +99,68 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-7">
-        <FileUpload
-          label="Payment Screenshot"
-          required
-          accept=".jpg,.jpeg,.png,image/jpeg,image/png"
-          helperText="Upload a clear screenshot of your registration fee payment (JPG, JPEG, or PNG, max 1 MB / 1,048,576 bytes)."
-          file={paymentScreenshot}
-          error={errors.paymentScreenshot}
-          mode="image"
-          onFileSelect={onScreenshotChange}
-        />
+      <div className="space-y-5 border border-white/15 bg-[#060a0e]/70 p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <h3 className="text-base font-bold text-white">
+              Member Payment Screenshots <span className="text-gold-400">*</span>
+            </h3>
+            <p className="mt-1 text-xs text-neutral-400">
+              Upload one clear payment confirmation screenshot per team member (JPG, JPEG, or PNG, max 1 MB each).
+            </p>
+          </div>
+          <span
+            className={`border px-3 py-1 text-xs font-bold uppercase tracking-wider ${
+              uploadedScreenshotCount === memberSlots.length
+                ? 'border-emerald-500/50 bg-emerald-950/30 text-emerald-300'
+                : 'border-gold-500/40 bg-gold-500/10 text-gold-300'
+            }`}
+          >
+            {uploadedScreenshotCount} / {memberSlots.length} Uploaded
+          </span>
+        </div>
 
-        <FileUpload
-          label="Project PPT (PDF)"
-          required
-          accept=".pdf,application/pdf"
-          helperText="Compress your presentation into PDF format before uploading. File size must be strictly less than 2 MB (2,097,152 bytes)."
-          file={projectPpt}
-          error={errors.projectPpt}
-          mode="pdf"
-          onFileSelect={onPptChange}
-        />
+        {errors.paymentScreenshots && (
+          <div
+            role="alert"
+            className="border border-red-500/70 bg-red-950/40 px-4 py-2.5 text-xs text-red-200"
+          >
+            {errors.paymentScreenshots}
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {memberSlots.map((slot, idx) => (
+            <FileUpload
+              key={`${idx}-${slot.role}`}
+              label={`${slot.role}: ${slot.name}`}
+              required
+              accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+              helperText="Payment proof for this member (JPG, JPEG, or PNG, max 1 MB)."
+              file={paymentScreenshots[idx] ?? null}
+              error={errors[`paymentScreenshots.${idx}`]}
+              mode="image"
+              onFileSelect={(file) => onScreenshotChange(idx, file)}
+            />
+          ))}
+        </div>
       </div>
+
+      <FileUpload
+        label="Project PPT (PDF)"
+        required
+        accept=".pdf,application/pdf"
+        helperText="Compress your presentation into PDF format before uploading. File size must be strictly less than 2 MB (2,097,152 bytes)."
+        file={projectPpt}
+        error={errors.projectPpt}
+        mode="pdf"
+        onFileSelect={onPptChange}
+      />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-7">
         <div className="space-y-2">
           <label htmlFor="problemStatementId" className="block text-sm font-semibold text-white">
-            Problem Statement <span className="text-[#dc2626]">*</span>
+            Problem Statement <span className="text-gold-400">*</span>
           </label>
           <select
             id="problemStatementId"
@@ -138,7 +185,7 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
 
         <div>
           <label htmlFor="projectName" className="mb-2 block text-sm font-semibold text-white">
-            Project Name <span className="text-[#dc2626]">*</span>
+            Project Name <span className="text-gold-400">*</span>
           </label>
           <input
             id="projectName"
@@ -158,8 +205,8 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
       </div>
 
       {selectedProblem && (
-        <div className="border border-white/15 bg-black/70 p-4 text-xs leading-relaxed text-neutral-300 sm:text-sm">
-          <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-red-400">
+        <div className="border border-gold-500/30 bg-[#060a0e]/85 p-4 text-xs leading-relaxed text-neutral-300 sm:text-sm">
+          <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-gold-400">
             Selected Problem Description
           </div>
           <p>{selectedProblem.description}</p>
@@ -169,7 +216,7 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
       <div>
         <div className="mb-2 flex items-center justify-between gap-2">
           <label htmlFor="projectSummary" className="block text-sm font-semibold text-white">
-            Project Summary <span className="text-[#dc2626]">*</span>
+            Project Summary <span className="text-gold-400">*</span>
           </label>
           <WordCounter text={draft.projectSummary} maxWords={MAX_SUMMARY_WORDS} />
         </div>
@@ -180,10 +227,10 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
           onChange={(e) => onUpdateField('projectSummary', e.target.value)}
           placeholder="Describe your AI agent solution concisely in 30 words or fewer."
           required
-          className={`w-full border bg-black p-4 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none ${
+          className={`w-full border bg-[#060a0e] p-4 text-[15px] text-white outline-none transition placeholder:text-neutral-500 ${
             errors.projectSummary
-              ? 'border-red-500 focus:border-red-400'
-              : 'border-white/15 focus:border-[#dc2626]'
+              ? 'border-red-500 focus:border-red-400 focus:ring-2 focus:ring-red-500/20'
+              : 'border-white/15 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20'
           }`}
         />
         {errors.projectSummary && (
@@ -196,7 +243,7 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-7">
         <div>
           <label htmlFor="githubRepoUrl" className="mb-1.5 block text-sm font-semibold text-white">
-            GitHub Repository {!optionalFields.githubRepoUrl && <span className="text-[#dc2626]">*</span>}
+            GitHub Repository {!optionalFields.githubRepoUrl && <span className="text-gold-400">*</span>}
           </label>
           <input
             id="githubRepoUrl"
@@ -208,7 +255,7 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
             className={inputClass(errors.githubRepoUrl)}
           />
           <p className="mt-1 flex items-center gap-1.5 text-xs text-neutral-400">
-            <Info className="h-3.5 w-3.5 shrink-0 text-red-400" aria-hidden="true" />
+            <Info className="h-3.5 w-3.5 shrink-0 text-gold-400" aria-hidden="true" />
             <span>Ensure the repository is accessible to the Agentathon reviewing team.</span>
           </p>
           {errors.githubRepoUrl && (
@@ -221,7 +268,7 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
         <div>
           <label htmlFor="demoVideoUrl" className="mb-1.5 block text-sm font-semibold text-white">
             Demo Video (Google Drive Link){' '}
-            {!optionalFields.demoVideoUrl && <span className="text-[#dc2626]">*</span>}
+            {!optionalFields.demoVideoUrl && <span className="text-gold-400">*</span>}
           </label>
           <input
             id="demoVideoUrl"
@@ -233,7 +280,7 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
             className={inputClass(errors.demoVideoUrl)}
           />
           <p className="mt-1 flex items-center gap-1.5 text-xs text-neutral-400">
-            <Info className="h-3.5 w-3.5 shrink-0 text-red-400" aria-hidden="true" />
+            <Info className="h-3.5 w-3.5 shrink-0 text-gold-400" aria-hidden="true" />
             <span>
               Enable Google Drive viewing permissions (&ldquo;Anyone with the link can view&rdquo;) so reviewers can play your demo.
             </span>
@@ -247,7 +294,7 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
 
         <div className="lg:col-span-2">
           <label htmlFor="liveDemoUrl" className="mb-1.5 block text-sm font-semibold text-white">
-            Live Demo Link {!optionalFields.liveDemoUrl && <span className="text-[#dc2626]">*</span>}
+            Live Demo Link {!optionalFields.liveDemoUrl && <span className="text-gold-400">*</span>}
           </label>
           <input
             id="liveDemoUrl"
@@ -271,7 +318,7 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
           type="button"
           onClick={onPrevious}
           disabled={isSubmitting}
-          className="inline-flex items-center gap-2 border border-white/20 bg-black px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-white disabled:opacity-50 sm:text-sm"
+          className="inline-flex items-center gap-2 border border-white/20 bg-[#060a0e] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-gold-400 disabled:opacity-50 sm:text-sm"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Previous</span>
@@ -280,7 +327,7 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center gap-2 border border-[#dc2626] bg-[#dc2626] px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white transition-colors hover:bg-[#b91c1c] disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+          className="inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-400 px-7 py-3.5 text-xs font-black uppercase tracking-wider text-[#060a0e] shadow-[0_10px_30px_rgba(220,174,38,0.22)] transition hover:from-gold-400 hover:to-gold-300 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
         >
           {isSubmitting ? (
             <>
@@ -303,15 +350,16 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
           aria-labelledby="confirm-submit-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
         >
-          <div className="w-full max-w-md border border-white/20 bg-[#0d0d10] p-6 shadow-2xl">
-            <div className="flex items-center gap-3 text-red-400">
+          <div className="w-full max-w-md border border-gold-500/40 bg-[#0b1118] p-6 shadow-2xl">
+            <div className="flex items-center gap-3 text-gold-400">
               <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
               <h3 id="confirm-submit-title" className="font-heading text-lg font-bold text-white">
                 Confirm Final Submission
               </h3>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-neutral-300">
-              Please verify that your team details, payment screenshot, project PPT, and links are accurate.
+              Please verify that your team details, all {memberSlots.length} member payment{' '}
+              {memberSlots.length === 1 ? 'screenshot' : 'screenshots'}, project PPT, and links are accurate.
               Once submitted, your Team ID will be generated and sent to{' '}
               <strong className="text-white">{draft.teamLeadEmail}</strong>.
             </p>
@@ -319,14 +367,14 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmOpen(false)}
-                className="border border-white/20 bg-black px-4 py-2 text-xs font-bold uppercase tracking-wider text-neutral-300 hover:text-white"
+                className="border border-white/20 bg-[#060a0e] px-4 py-2 text-xs font-bold uppercase tracking-wider text-neutral-300 hover:border-gold-400 hover:text-white"
               >
                 Review Again
               </button>
               <button
                 type="button"
                 onClick={handleConfirm}
-                className="border border-[#dc2626] bg-[#dc2626] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b91c1c]"
+                className="bg-gradient-to-r from-gold-500 to-gold-400 px-4 py-2 text-xs font-black uppercase tracking-wider text-[#060a0e] hover:from-gold-400 hover:to-gold-300"
               >
                 Confirm &amp; Submit
               </button>

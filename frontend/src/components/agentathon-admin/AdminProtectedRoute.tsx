@@ -8,7 +8,7 @@ export const AdminProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ c
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#000000]">
+      <div className="flex min-h-screen items-center justify-center bg-[#060a0e]">
         <PencilLoader size={120} text="Verifying admin session..." />
       </div>
     );

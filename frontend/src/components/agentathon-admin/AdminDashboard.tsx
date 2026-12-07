@@ -321,10 +321,10 @@ export const AdminDashboard: React.FC = () => {
       {section === 'emails' && <EmailLogs onRetrySuccess={loadStats} />}
 
       {section === 'audit' && (
-        <div className="overflow-x-auto border border-white/15 bg-[#0a0a0b]">
+        <div className="overflow-x-auto border border-white/15 bg-[#0b1118]">
           <table className="w-full min-w-[820px] border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-white/15 bg-black text-[11px] font-bold uppercase tracking-wider text-neutral-400">
+              <tr className="border-b border-white/15 bg-[#060a0e] text-[11px] font-bold uppercase tracking-wider text-neutral-400">
                 <th className="px-4 py-3">Timestamp</th>
                 <th className="px-4 py-3">Admin</th>
                 <th className="px-4 py-3">Action</th>
@@ -352,7 +352,7 @@ export const AdminDashboard: React.FC = () => {
                       {new Date(entry.createdAt).toLocaleString()}
                     </td>
                     <td className="px-4 py-3 font-medium text-white">{entry.adminName}</td>
-                    <td className="px-4 py-3 font-bold text-red-400">{entry.action}</td>
+                    <td className="px-4 py-3 font-bold text-gold-400">{entry.action}</td>
                     <td className="px-4 py-3 text-neutral-200">
                       {entry.teamId ? `${entry.teamId} (${entry.teamName})` : '—'}
                     </td>

@@ -88,6 +88,9 @@ export function validateStep1(
   if (draft.collegeName.trim().length < 2) {
     errors.collegeName = 'College name is required.';
   }
+  if ((draft.teamHeadDepartment || '').trim().length < 2) {
+    errors.teamHeadDepartment = 'Team head department is required.';
+  }
 
   const filledMembers = draft.teamMembers.map((m) => m.trim()).filter(Boolean);
   if (draft.teamMembers.some((m) => m.trim().length === 0)) {
@@ -133,15 +136,20 @@ export function validatePptFile(file: File | null): string | null {
 
 export function validateStep2(params: {
   draft: SubmissionDraft;
-  paymentScreenshot: File | null;
+  paymentScreenshots: Array<File | null>;
   projectPpt: File | null;
   optionalFields?: OptionalFieldsConfig;
 }): Record<string, string> {
-  const { draft, paymentScreenshot, projectPpt, optionalFields = {} } = params;
+  const { draft, paymentScreenshots, projectPpt, optionalFields = {} } = params;
   const errors: Record<string, string> = {};
 
-  const shotError = validateScreenshotFile(paymentScreenshot);
-  if (shotError) errors.paymentScreenshot = shotError;
+  const expectedCount = 1 + draft.teamMembers.length;
+  for (let i = 0; i < expectedCount; i += 1) {
+    const shotError = validateScreenshotFile(paymentScreenshots[i] ?? null);
+    if (shotError) {
+      errors[`paymentScreenshots.${i}`] = shotError;
+    }
+  }
 
   const pptError = validatePptFile(projectPpt);
   if (pptError) errors.projectPpt = pptError;

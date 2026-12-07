@@ -146,7 +146,7 @@ export const TeamDetails: React.FC = () => {
       actions={
         <Link
           to="/admin/dashboard"
-          className="inline-flex items-center gap-2 border border-white/20 bg-black px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-white hover:border-[#dc2626]"
+          className="inline-flex items-center gap-2 border border-white/20 bg-[#060a0e] px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-white hover:border-gold-400"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Dashboard</span>
@@ -154,7 +154,7 @@ export const TeamDetails: React.FC = () => {
       }
     >
       {loading && (
-        <div className="flex min-h-[40vh] items-center justify-center border border-white/10 bg-[#0a0a0b]">
+        <div className="flex min-h-[40vh] items-center justify-center border border-white/10 bg-[#0b1118]">
           <PencilLoader size={120} text="Loading team details..." />
         </div>
       )}
@@ -172,13 +172,13 @@ export const TeamDetails: React.FC = () => {
           )}
 
           {/* Status & Decision Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border border-white/15 bg-[#0a0a0b] p-5">
+          <div className="flex flex-wrap items-center justify-between gap-4 border border-white/15 bg-[#0b1118] p-5">
             <div className="flex flex-wrap items-center gap-6">
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
                   Team ID
                 </div>
-                <div className="font-heading text-xl font-bold text-red-400">{team.teamId}</div>
+                <div className="font-heading text-xl font-bold text-gold-400">{team.teamId}</div>
               </div>
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
@@ -241,7 +241,7 @@ export const TeamDetails: React.FC = () => {
 
           {/* Team & Project Information Grid */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="border border-white/15 bg-[#0a0a0b] p-5">
+            <div className="border border-white/15 bg-[#0b1118] p-5">
               <h2 className="border-b border-white/10 pb-3 font-heading text-base font-bold text-white">
                 Team Information
               </h2>
@@ -257,6 +257,10 @@ export const TeamDetails: React.FC = () => {
                 <div>
                   <dt className="text-xs text-neutral-400">Team Lead Name</dt>
                   <dd className="font-semibold text-white">{team.teamLeadName}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-neutral-400">Team Head Department</dt>
+                  <dd className="font-semibold text-white">{team.teamHeadDepartment || '—'}</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-neutral-400">Team Lead Email</dt>
@@ -288,7 +292,7 @@ export const TeamDetails: React.FC = () => {
                 </div>
                 <ul className="mt-2 space-y-1.5 text-sm text-neutral-200">
                   <li className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-red-400">Lead:</span>
+                    <span className="text-xs font-bold text-gold-400">Lead:</span>
                     <span>{team.teamLeadName}</span>
                   </li>
                   {team.members.map((member) => (
@@ -302,14 +306,14 @@ export const TeamDetails: React.FC = () => {
             </div>
 
             {team.project && (
-              <div className="border border-white/15 bg-[#0a0a0b] p-5">
+              <div className="border border-white/15 bg-[#0b1118] p-5">
                 <h2 className="border-b border-white/10 pb-3 font-heading text-base font-bold text-white">
                   Project Information
                 </h2>
                 <dl className="mt-4 space-y-4 text-sm">
                   <div>
                     <dt className="text-xs text-neutral-400">Problem Statement</dt>
-                    <dd className="mt-0.5 font-semibold text-red-300">
+                    <dd className="mt-0.5 font-semibold text-gold-300">
                       {team.project.problemStatementTitle}
                     </dd>
                   </div>
@@ -332,7 +336,7 @@ export const TeamDetails: React.FC = () => {
                             href={team.project.githubRepoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 break-all text-xs font-medium text-red-400 hover:underline"
+                            className="inline-flex items-center gap-1.5 break-all text-xs font-medium text-gold-400 hover:underline"
                           >
                             <span>{team.project.githubRepoUrl}</span>
                             <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -350,7 +354,7 @@ export const TeamDetails: React.FC = () => {
                             href={team.project.demoVideoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 break-all text-xs font-medium text-red-400 hover:underline"
+                            className="inline-flex items-center gap-1.5 break-all text-xs font-medium text-gold-400 hover:underline"
                           >
                             <span>{team.project.demoVideoUrl}</span>
                             <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -368,7 +372,7 @@ export const TeamDetails: React.FC = () => {
                             href={team.project.liveDemoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 break-all text-xs font-medium text-red-400 hover:underline"
+                            className="inline-flex items-center gap-1.5 break-all text-xs font-medium text-gold-400 hover:underline"
                           >
                             <span>{team.project.liveDemoUrl}</span>
                             <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -397,6 +401,7 @@ export const TeamDetails: React.FC = () => {
           {team.project && (
             <DocumentPreview
               files={files}
+              projectScreenshots={team.project.paymentScreenshots}
               screenshotSize={team.project.paymentScreenshotSize}
               pptSize={team.project.pptPdfSize}
               loading={filesLoading}
@@ -406,7 +411,7 @@ export const TeamDetails: React.FC = () => {
           )}
 
           {/* Internal Admin Notes */}
-          <div className="border border-white/15 bg-[#0a0a0b] p-5">
+          <div className="border border-white/15 bg-[#0b1118] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
               <div>
                 <h3 className="font-heading text-base font-bold text-white">Internal Admin Notes</h3>
@@ -424,14 +429,14 @@ export const TeamDetails: React.FC = () => {
               value={adminNotes}
               onChange={(e) => setAdminNotes(e.target.value)}
               placeholder="Record internal verification checks or reviewer observations..."
-              className="mt-4 w-full border border-white/15 bg-black p-3 text-sm text-white placeholder:text-neutral-500 focus:border-[#dc2626] focus:outline-none"
+              className="mt-4 w-full border border-white/15 bg-[#060a0e] p-3 text-sm text-white outline-none transition placeholder:text-neutral-500 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20"
             />
             <div className="mt-3 flex justify-end">
               <button
                 type="button"
                 disabled={savingNotes}
                 onClick={() => void handleSaveNotes()}
-                className="inline-flex items-center gap-2 border border-white/20 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:border-[#dc2626] disabled:opacity-50"
+                className="inline-flex items-center gap-2 border border-gold-500/40 bg-gold-500/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-gold-300 hover:border-gold-400 hover:bg-gold-500/20 disabled:opacity-50"
               >
                 <Save className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{savingNotes ? 'Saving...' : 'Save Internal Notes'}</span>

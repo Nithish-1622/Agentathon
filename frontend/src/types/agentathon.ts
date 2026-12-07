@@ -42,6 +42,7 @@ export interface SubmissionDraft {
   teamLeadPhone: string;
   alternateMobileNumber: string;
   collegeName: string;
+  teamHeadDepartment: string;
   teamMembers: string[];
   problemStatementId: string;
   projectName: string;
@@ -90,6 +91,7 @@ export interface TeamSummary {
   teamLeadPhone: string;
   alternateMobileNumber: string;
   collegeName: string;
+  teamHeadDepartment: string;
   teamSize: number;
   status: SubmissionStatus;
   paymentStatus: PaymentStatus;
@@ -97,6 +99,22 @@ export interface TeamSummary {
   problemStatementId: string;
   problemStatementTitle: string;
   submittedAt: string;
+}
+
+export interface MemberPaymentScreenshot {
+  memberName: string;
+  isLead: boolean;
+  memberOrder: number;
+  path: string;
+  size: number;
+}
+
+export interface SignedMemberPaymentScreenshot {
+  memberName: string;
+  isLead: boolean;
+  memberOrder: number;
+  size: number;
+  url: string | null;
 }
 
 export interface TeamDetail {
@@ -109,6 +127,7 @@ export interface TeamDetail {
   teamLeadPhone: string;
   alternateMobileNumber: string;
   collegeName: string;
+  teamHeadDepartment: string;
   teamSize: number;
   status: SubmissionStatus;
   paymentStatus: PaymentStatus;
@@ -131,6 +150,7 @@ export interface TeamDetail {
     liveDemoUrl: string;
     paymentScreenshotPath: string;
     paymentScreenshotSize: number;
+    paymentScreenshots: MemberPaymentScreenshot[];
     pptPdfPath: string;
     pptPdfSize: number;
     submittedAt: string;
@@ -139,6 +159,7 @@ export interface TeamDetail {
 
 export interface SignedTeamFiles {
   paymentScreenshotUrl: string | null;
+  paymentScreenshots: SignedMemberPaymentScreenshot[];
   pptPdfUrl: string | null;
   expiresInSeconds: number;
 }

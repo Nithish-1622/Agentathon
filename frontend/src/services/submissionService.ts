@@ -22,10 +22,10 @@ export const submissionService = {
 
   async registerTeam(params: {
     draft: SubmissionDraft;
-    paymentScreenshot: File;
+    paymentScreenshots: File[];
     projectPpt: File;
   }): Promise<SubmissionResult> {
-    const { draft, paymentScreenshot, projectPpt } = params;
+    const { draft, paymentScreenshots, projectPpt } = params;
     const formData = new FormData();
 
     formData.append('teamName', draft.teamName.trim());
@@ -34,6 +34,7 @@ export const submissionService = {
     formData.append('teamLeadPhone', draft.teamLeadPhone.trim());
     formData.append('alternateMobileNumber', draft.alternateMobileNumber.trim());
     formData.append('collegeName', draft.collegeName.trim());
+    formData.append('teamHeadDepartment', draft.teamHeadDepartment.trim());
     formData.append(
       'teamMembers',
       JSON.stringify(draft.teamMembers.map((m) => m.trim()).filter(Boolean))
@@ -45,7 +46,9 @@ export const submissionService = {
     formData.append('demoVideoUrl', draft.demoVideoUrl.trim());
     formData.append('liveDemoUrl', draft.liveDemoUrl.trim());
     formData.append('idempotencyKey', draft.idempotencyKey);
-    formData.append('paymentScreenshot', paymentScreenshot);
+    paymentScreenshots.forEach((file) => {
+      formData.append('paymentScreenshots', file);
+    });
     formData.append('projectPpt', projectPpt);
 
     const res = await agentathonApi.post<ApiResponse<SubmissionResult>>('/register', formData, {

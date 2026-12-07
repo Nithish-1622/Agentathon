@@ -40,21 +40,21 @@ export const AdminLogin: React.FC = () => {
   };
 
   return (
-    <div className="admin-professional-font relative flex min-h-screen items-center justify-center bg-[#000000] px-5 py-12 text-white selection:bg-[#dc2626]">
+    <div className="admin-professional-font relative flex min-h-screen items-center justify-center bg-[#060a0e] px-5 py-12 text-white selection:bg-[#dcae26] selection:text-[#060a0e]">
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_75%_60%_at_20%_20%,rgba(220,38,38,0.14),transparent_65%),radial-gradient(ellipse_70%_55%_at_80%_80%,rgba(185,28,28,0.12),transparent_65%)]"
+        className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_75%_60%_at_20%_20%,rgba(220,174,38,0.14),transparent_65%),radial-gradient(ellipse_70%_55%_at_80%_80%,rgba(185,146,28,0.12),transparent_65%)]"
       />
 
-      <div className="relative z-10 w-full max-w-md border border-white/15 bg-[#0a0a0b] p-7 shadow-2xl sm:p-8">
+      <div className="relative z-10 w-full max-w-md border border-white/15 border-t-gold-500/70 bg-[#0b1118]/95 p-7 shadow-2xl sm:p-8">
         <div className="flex flex-col items-start gap-3 border-b border-white/10 pb-5">
           <img
-            src="/images/agentathon-logo.png"
+            src="/images/agentathon-gold-logo.png"
             alt="AI Agentathon"
             className="h-8 w-auto max-w-full object-contain"
           />
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-red-400">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-400">
               Restricted Access
             </p>
             <h1 className="font-heading text-xl font-bold text-white">Agentathon Admin Portal</h1>
@@ -73,7 +73,7 @@ export const AdminLogin: React.FC = () => {
 
           <div>
             <label htmlFor="admin-email" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-300">
-              Admin Email <span className="text-[#dc2626]">*</span>
+              Admin Email <span className="text-gold-400">*</span>
             </label>
             <input
               id="admin-email"
@@ -83,13 +83,13 @@ export const AdminLogin: React.FC = () => {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@sece.ac.in"
               required
-              className="h-11 w-full border border-white/15 bg-black px-3.5 text-sm text-white placeholder:text-neutral-500 focus:border-[#dc2626] focus:outline-none"
+              className="h-11 w-full border border-white/15 bg-[#060a0e] px-3.5 text-sm text-white outline-none transition placeholder:text-neutral-500 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20"
             />
           </div>
 
           <div>
             <label htmlFor="admin-password" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-300">
-              Password <span className="text-[#dc2626]">*</span>
+              Password <span className="text-gold-400">*</span>
             </label>
             <div className="relative">
               <input
@@ -100,7 +100,7 @@ export const AdminLogin: React.FC = () => {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter administrator password"
                 required
-                className="h-11 w-full border border-white/15 bg-black pl-3.5 pr-11 text-sm text-white placeholder:text-neutral-500 focus:border-[#dc2626] focus:outline-none"
+                className="h-11 w-full border border-white/15 bg-[#060a0e] pl-3.5 pr-11 text-sm text-white outline-none transition placeholder:text-neutral-500 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20"
               />
               <button
                 type="button"
@@ -116,7 +116,7 @@ export const AdminLogin: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="flex h-11 w-full items-center justify-center gap-2 border border-[#dc2626] bg-[#dc2626] text-xs font-extrabold uppercase tracking-wider text-white transition-colors hover:bg-[#b91c1c] disabled:opacity-60"
+            className="flex h-11 w-full items-center justify-center gap-2 bg-gradient-to-r from-gold-500 to-gold-400 text-xs font-black uppercase tracking-wider text-[#060a0e] shadow-[0_10px_30px_rgba(220,174,38,0.22)] transition hover:from-gold-400 hover:to-gold-300 disabled:opacity-60"
           >
             {submitting ? (
               <>
@@ -133,7 +133,7 @@ export const AdminLogin: React.FC = () => {
         </form>
 
         <div className="mt-6 flex items-center gap-2 border-t border-white/10 pt-4 text-[11px] text-neutral-400">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
+          <ShieldCheck className="h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
           <span>Protected by Supabase Auth, active admin verification &amp; HTTP-only session cookies.</span>
         </div>
       </div>

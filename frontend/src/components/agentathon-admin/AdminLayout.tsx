@@ -22,7 +22,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   const { admin, logout } = useAdminAuth();
 
   return (
-    <div className="admin-professional-font flex min-h-screen flex-col bg-[#000000] text-white selection:bg-[#dc2626] lg:flex-row">
+    <div className="admin-professional-font flex min-h-screen flex-col bg-[#060a0e] text-white selection:bg-[#dcae26] selection:text-[#060a0e] lg:flex-row">
       <AdminSidebar
         activeSection={activeSection}
         adminName={admin?.fullName || 'Admin'}
@@ -34,7 +34,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="border-b border-white/15 bg-[#070709] px-5 py-5 sm:px-8">
+        <header className="border-b border-white/15 bg-[#080d14] px-5 py-5 sm:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h1 className="font-heading text-2xl font-bold text-white">{title}</h1>

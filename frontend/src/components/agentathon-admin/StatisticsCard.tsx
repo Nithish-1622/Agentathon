@@ -21,7 +21,7 @@ export const StatisticsCard: React.FC<StatisticsCardProps> = ({
   icon,
 }) => {
   return (
-    <div className={`border bg-[#0a0a0b] p-4 transition-colors hover:border-[#dc2626]/60 ${TONE_MAP[tone]}`}>
+    <div className={`border bg-[#0b1118] p-4 transition-colors hover:border-gold-500/70 ${TONE_MAP[tone]}`}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-400">
           {label}

@@ -67,6 +67,7 @@ export function createTeamRepository({ getClient = getSupabaseAdmin } = {}) {
         p_team_lead_phone: params.teamLeadPhone,
         p_alternate_mobile_number: params.alternateMobileNumber,
         p_college_name: params.collegeName,
+        p_team_head_department: params.teamHeadDepartment,
         p_member_names: params.memberNames,
         p_problem_statement_id: params.problemStatementId,
         p_project_name: params.projectName,
@@ -76,6 +77,7 @@ export function createTeamRepository({ getClient = getSupabaseAdmin } = {}) {
         p_live_demo_url: params.liveDemoUrl,
         p_payment_screenshot_path: params.paymentScreenshotPath,
         p_payment_screenshot_size: params.paymentScreenshotSize,
+        p_payment_screenshots: params.paymentScreenshots || [],
         p_ppt_pdf_path: params.pptPdfPath,
         p_ppt_pdf_size: params.pptPdfSize,
         p_idempotency_key: params.idempotencyKey,
@@ -129,7 +131,7 @@ export function createTeamRepository({ getClient = getSupabaseAdmin } = {}) {
       const selectStr = problemStatementId
         ? `
           id, team_id, team_name, team_lead_name, team_lead_email, team_lead_phone,
-          alternate_mobile_number, college_name, team_size, status, payment_status, created_at,
+          alternate_mobile_number, college_name, team_head_department, team_size, status, payment_status, created_at,
           project_submissions!inner (
             project_name,
             problem_statement_id,
@@ -141,7 +143,7 @@ export function createTeamRepository({ getClient = getSupabaseAdmin } = {}) {
         `
         : `
           id, team_id, team_name, team_lead_name, team_lead_email, team_lead_phone,
-          alternate_mobile_number, college_name, team_size, status, payment_status, created_at,
+          alternate_mobile_number, college_name, team_head_department, team_size, status, payment_status, created_at,
           project_submissions (
             project_name,
             problem_statement_id,
@@ -171,7 +173,7 @@ export function createTeamRepository({ getClient = getSupabaseAdmin } = {}) {
         const safeSearch = search.replace(/[%_,()]/g, '').trim();
         if (safeSearch) {
           query = query.or(
-            `team_id.ilike.%${safeSearch}%,team_name.ilike.%${safeSearch}%,team_lead_email.ilike.%${safeSearch}%,college_name.ilike.%${safeSearch}%`
+            `team_id.ilike.%${safeSearch}%,team_name.ilike.%${safeSearch}%,team_lead_email.ilike.%${safeSearch}%,college_name.ilike.%${safeSearch}%,team_head_department.ilike.%${safeSearch}%`
           );
         }
       }
@@ -196,6 +198,7 @@ export function createTeamRepository({ getClient = getSupabaseAdmin } = {}) {
           teamLeadPhone: row.team_lead_phone,
           alternateMobileNumber: row.alternate_mobile_number,
           collegeName: row.college_name,
+          teamHeadDepartment: row.team_head_department || '',
           teamSize: row.team_size,
           status: row.status,
           paymentStatus: row.payment_status,
@@ -223,7 +226,7 @@ export function createTeamRepository({ getClient = getSupabaseAdmin } = {}) {
       const selectStr = filters.problemStatementId
         ? `
           id, team_id, team_name, team_lead_name, team_lead_email, team_lead_phone,
-          alternate_mobile_number, college_name, team_size, status, payment_status,
+          alternate_mobile_number, college_name, team_head_department, team_size, status, payment_status,
           rejection_reason, reviewed_at, created_at,
           team_members ( member_name, member_order ),
           project_submissions!inner (
@@ -234,7 +237,7 @@ export function createTeamRepository({ getClient = getSupabaseAdmin } = {}) {
         `
         : `
           id, team_id, team_name, team_lead_name, team_lead_email, team_lead_phone,
-          alternate_mobile_number, college_name, team_size, status, payment_status,
+          alternate_mobile_number, college_name, team_head_department, team_size, status, payment_status,
           rejection_reason, reviewed_at, created_at,
           team_members ( member_name, member_order ),
           project_submissions (
@@ -258,7 +261,7 @@ export function createTeamRepository({ getClient = getSupabaseAdmin } = {}) {
         const safeSearch = filters.search.replace(/[%_,()]/g, '').trim();
         if (safeSearch) {
           query = query.or(
-            `team_id.ilike.%${safeSearch}%,team_name.ilike.%${safeSearch}%,team_lead_email.ilike.%${safeSearch}%,college_name.ilike.%${safeSearch}%`
+            `team_id.ilike.%${safeSearch}%,team_name.ilike.%${safeSearch}%,team_lead_email.ilike.%${safeSearch}%,college_name.ilike.%${safeSearch}%,team_head_department.ilike.%${safeSearch}%`
           );
         }
       }
@@ -315,6 +318,7 @@ export function createTeamRepository({ getClient = getSupabaseAdmin } = {}) {
         teamLeadPhone: data.team_lead_phone,
         alternateMobileNumber: data.alternate_mobile_number,
         collegeName: data.college_name,
+        teamHeadDepartment: data.team_head_department || '',
         teamSize: data.team_size,
         status: data.status,
         paymentStatus: data.payment_status,
@@ -344,6 +348,21 @@ export function createTeamRepository({ getClient = getSupabaseAdmin } = {}) {
               liveDemoUrl: submission.live_demo_url,
               paymentScreenshotPath: submission.payment_screenshot_path,
               paymentScreenshotSize: submission.payment_screenshot_size,
+              paymentScreenshots:
+                Array.isArray(submission.payment_screenshots) &&
+                submission.payment_screenshots.length > 0
+                  ? submission.payment_screenshots
+                  : submission.payment_screenshot_path
+                    ? [
+                        {
+                          memberName: data.team_lead_name,
+                          isLead: true,
+                          memberOrder: 0,
+                          path: submission.payment_screenshot_path,
+                          size: submission.payment_screenshot_size,
+                        },
+                      ]
+                    : [],
               pptPdfPath: submission.ppt_pdf_path,
               pptPdfSize: submission.ppt_pdf_size,
               submittedAt: submission.submitted_at,

@@ -9,28 +9,45 @@ export const BUCKET_PRESENTATIONS = 'project-presentations';
 
 export function createStorageService({ getClient = getSupabaseAdmin, config = env } = {}) {
   return {
-    async uploadSubmissionFiles({ teamUuid, screenshot, pptPdf }) {
+    async uploadSubmissionFiles({ teamUuid, screenshot, screenshots, pptPdf }) {
       const supabase = getClient();
       const uploadedObjects = [];
-
-      const screenshotName = sanitizeStorageFilename(screenshot.originalname, screenshot.extension);
-      const screenshotPath = `${teamUuid}/${screenshotName}`;
+      const screenshotItems =
+        Array.isArray(screenshots) && screenshots.length > 0
+          ? screenshots
+          : screenshot
+            ? [screenshot]
+            : [];
+      const uploadedScreenshots = [];
 
       const pptName = sanitizeStorageFilename(pptPdf.originalname, '.pdf');
       const pptPath = `${teamUuid}/${pptName}`;
 
       try {
-        const { error: shotErr } = await supabase.storage
-          .from(BUCKET_SCREENSHOTS)
-          .upload(screenshotPath, screenshot.buffer, {
-            contentType: screenshot.contentType,
-            upsert: false,
-          });
+        for (let idx = 0; idx < screenshotItems.length; idx += 1) {
+          const item = screenshotItems[idx];
+          const screenshotName = sanitizeStorageFilename(item.originalname, item.extension);
+          const screenshotPath = `${teamUuid}/${screenshotName}`;
 
-        if (shotErr) {
-          throw new ApiError(500, 'Failed to upload payment screenshot to private storage');
+          const { error: shotErr } = await supabase.storage
+            .from(BUCKET_SCREENSHOTS)
+            .upload(screenshotPath, item.buffer, {
+              contentType: item.contentType,
+              upsert: false,
+            });
+
+          if (shotErr) {
+            throw new ApiError(500, 'Failed to upload payment screenshot to private storage');
+          }
+          uploadedObjects.push({ bucket: BUCKET_SCREENSHOTS, path: screenshotPath });
+          uploadedScreenshots.push({
+            memberName: item.memberName || '',
+            isLead: Boolean(item.isLead),
+            memberOrder: Number(item.memberOrder ?? idx),
+            path: screenshotPath,
+            size: item.size,
+          });
         }
-        uploadedObjects.push({ bucket: BUCKET_SCREENSHOTS, path: screenshotPath });
 
         const { error: pptErr } = await supabase.storage
           .from(BUCKET_PRESENTATIONS)
@@ -45,7 +62,8 @@ export function createStorageService({ getClient = getSupabaseAdmin, config = en
         uploadedObjects.push({ bucket: BUCKET_PRESENTATIONS, path: pptPath });
 
         return {
-          paymentScreenshotPath: screenshotPath,
+          paymentScreenshotPath: uploadedScreenshots[0]?.path || '',
+          paymentScreenshots: uploadedScreenshots,
           pptPdfPath: pptPath,
         };
       } catch (err) {
@@ -70,26 +88,66 @@ export function createStorageService({ getClient = getSupabaseAdmin, config = en
       }
     },
 
-    async createSignedTeamFileUrls({ paymentScreenshotPath, pptPdfPath, expiresInSeconds }) {
+    async createSignedTeamFileUrls({
+      paymentScreenshotPath,
+      paymentScreenshots,
+      pptPdfPath,
+      expiresInSeconds,
+    }) {
       const supabase = getClient();
       const ttl = expiresInSeconds || config.SIGNED_URL_EXPIRY_SECONDS || 300;
-      const safeShotPath = assertSafeStoragePath(paymentScreenshotPath);
       const safePdfPath = assertSafeStoragePath(pptPdfPath);
 
-      const [shotRes, pdfRes] = await Promise.all([
-        supabase.storage.from(BUCKET_SCREENSHOTS).createSignedUrl(safeShotPath, ttl),
+      const shotsToSign =
+        Array.isArray(paymentScreenshots) && paymentScreenshots.length > 0
+          ? paymentScreenshots
+          : paymentScreenshotPath
+            ? [
+                {
+                  memberName: 'Team Lead',
+                  isLead: true,
+                  memberOrder: 0,
+                  path: paymentScreenshotPath,
+                  size: 0,
+                },
+              ]
+            : [];
+
+      const safeShots = shotsToSign.map((shot) => ({
+        ...shot,
+        safePath: assertSafeStoragePath(shot.path),
+      }));
+
+      const [shotResults, pdfRes] = await Promise.all([
+        Promise.all(
+          safeShots.map((shot) =>
+            supabase.storage.from(BUCKET_SCREENSHOTS).createSignedUrl(shot.safePath, ttl)
+          )
+        ),
         supabase.storage.from(BUCKET_PRESENTATIONS).createSignedUrl(safePdfPath, ttl),
       ]);
 
-      if (shotRes.error || !shotRes.data?.signedUrl) {
-        throw new ApiError(500, 'Failed to generate signed URL for payment screenshot');
-      }
+      const signedScreenshots = safeShots.map((shot, idx) => {
+        const res = shotResults[idx];
+        if (res.error || !res.data?.signedUrl) {
+          throw new ApiError(500, 'Failed to generate signed URL for payment screenshot');
+        }
+        return {
+          memberName: shot.memberName || '',
+          isLead: Boolean(shot.isLead),
+          memberOrder: Number(shot.memberOrder ?? idx),
+          size: Number(shot.size || 0),
+          url: res.data.signedUrl,
+        };
+      });
+
       if (pdfRes.error || !pdfRes.data?.signedUrl) {
         throw new ApiError(500, 'Failed to generate signed URL for project presentation');
       }
 
       return {
-        paymentScreenshotUrl: shotRes.data.signedUrl,
+        paymentScreenshotUrl: signedScreenshots[0]?.url || null,
+        paymentScreenshots: signedScreenshots,
         pptPdfUrl: pdfRes.data.signedUrl,
         expiresInSeconds: ttl,
       };

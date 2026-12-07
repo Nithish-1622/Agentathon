@@ -41,13 +41,13 @@ export const TeamMemberFields: React.FC<TeamMemberFieldsProps> = ({
   };
 
   return (
-    <div className="space-y-5 border border-white/15 bg-black/50 p-6">
+    <div className="space-y-5 border border-white/15 bg-[#060a0e]/70 p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <label className="block text-sm font-bold text-white">
             Team Members Name{' '}
             {minAdditional > 0 ? (
-              <span className="text-[#dc2626]">*</span>
+              <span className="text-gold-400">*</span>
             ) : (
               <span className="text-xs font-normal text-neutral-400">(Optional for Solo Entry)</span>
             )}
@@ -73,16 +73,16 @@ export const TeamMemberFields: React.FC<TeamMemberFieldsProps> = ({
       </div>
 
       {members.length === 0 ? (
-        <div className="border border-dashed border-white/15 bg-[#0a0a0b] px-4 py-3 text-xs text-neutral-300">
+        <div className="border border-dashed border-gold-500/30 bg-[#0b1118] px-4 py-3 text-xs text-neutral-300">
           Solo participation selected (<strong className="text-white">1 member</strong> — Team Lead
-          only). Click <strong className="text-white">Add Member</strong> below to add up to{' '}
+          only). Click <strong className="text-gold-300">Add Member</strong> below to add up to{' '}
           {maxAdditional} {maxAdditional === 1 ? 'teammate' : 'teammates'}.
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {members.map((member, index) => (
             <div key={index} className="flex items-center gap-2">
-              <div className="flex h-12 w-11 shrink-0 items-center justify-center border border-white/15 bg-[#0a0a0b] text-xs font-bold text-neutral-400">
+              <div className="flex h-12 w-11 shrink-0 items-center justify-center border border-white/15 bg-[#0b1118] text-xs font-bold text-gold-400">
                 #{index + 2}
               </div>
               <input
@@ -93,14 +93,14 @@ export const TeamMemberFields: React.FC<TeamMemberFieldsProps> = ({
                 aria-label={`Team Member ${index + 2} Name`}
                 required
                 maxLength={120}
-                className="h-12 w-full border border-white/15 bg-[#0a0a0b] px-4 text-[15px] text-white placeholder:text-neutral-500 focus:border-[#dc2626] focus:outline-none"
+                className="h-12 w-full border border-white/15 bg-[#0b1118] px-4 text-[15px] text-white outline-none transition placeholder:text-neutral-500 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20"
               />
               <button
                 type="button"
                 onClick={() => handleRemoveMember(index)}
                 disabled={members.length <= minAdditional}
                 aria-label={`Remove Team Member ${index + 2}`}
-                className="inline-flex h-12 w-11 shrink-0 items-center justify-center border border-white/15 bg-[#0a0a0b] text-neutral-400 transition-colors hover:border-[#dc2626] hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex h-12 w-11 shrink-0 items-center justify-center border border-white/15 bg-[#0b1118] text-neutral-400 transition-colors hover:border-red-500 hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Trash2 className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -114,7 +114,7 @@ export const TeamMemberFields: React.FC<TeamMemberFieldsProps> = ({
           type="button"
           onClick={handleAddMember}
           disabled={members.length >= maxAdditional}
-          className="inline-flex items-center gap-2 border border-white/20 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-[#dc2626] hover:bg-[#dc2626]/20 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-2 border border-gold-500/40 bg-gold-500/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-gold-300 transition-colors hover:border-gold-400 hover:bg-gold-500/20 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Add Member</span>

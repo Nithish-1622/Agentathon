@@ -41,13 +41,7 @@ export function createSubmissionService({
         };
       }
 
-      // 4. Validate uploaded files (size, extension, MIME, and actual magic bytes)
-      const screenshotFile = files?.paymentScreenshot?.[0];
-      const pptFile = files?.projectPpt?.[0];
-      const validatedScreenshot = validatePaymentScreenshotFile(screenshotFile);
-      const validatedPpt = validateProjectPptFile(pptFile);
-
-      // 5. Check registration open & deadline
+      // 4. Check registration open & deadline
       if (!event.is_registration_open) {
         throw new ApiError(422, 'Registrations are currently closed for this event');
       }
@@ -55,7 +49,7 @@ export function createSubmissionService({
         throw new ApiError(422, 'The registration deadline has passed');
       }
 
-      // 6. Validate configurable team size (1 team lead + additional team members)
+      // 5. Validate configurable team size (1 team lead + additional team members)
       const totalTeamSize = 1 + data.teamMembers.length;
       if (totalTeamSize < event.min_team_size || totalTeamSize > event.max_team_size) {
         throw new ApiError(
@@ -69,6 +63,41 @@ export function createSubmissionService({
           ]
         );
       }
+
+      // 6. Validate uploaded files (one payment screenshot per member + project PPT PDF)
+      const rawScreenshotFiles =
+        files?.paymentScreenshots?.length > 0
+          ? files.paymentScreenshots
+          : files?.paymentScreenshot?.length > 0
+            ? files.paymentScreenshot
+            : [];
+
+      if (rawScreenshotFiles.length !== totalTeamSize) {
+        throw new ApiError(422, 'Validation failed', [
+          {
+            field: 'paymentScreenshots',
+            message: `Please upload a payment screenshot for every team member (${totalTeamSize} required, ${rawScreenshotFiles.length} provided)`,
+          },
+        ]);
+      }
+
+      const memberMetadata = [
+        { memberName: data.teamLeadName, isLead: true, memberOrder: 0 },
+        ...data.teamMembers.map((name, idx) => ({
+          memberName: name,
+          isLead: false,
+          memberOrder: idx + 1,
+        })),
+      ];
+
+      const validatedScreenshots = rawScreenshotFiles.map((file, idx) => ({
+        file,
+        ...validatePaymentScreenshotFile(file, `paymentScreenshots.${idx}`),
+        ...memberMetadata[idx],
+      }));
+
+      const pptFile = files?.projectPpt?.[0];
+      const validatedPpt = validateProjectPptFile(pptFile);
 
       // 7. Check duplicate registration by normalized team leader email
       const existingTeam = await teamRepo.findByLeadEmail(event.id, data.teamLeadEmail);
@@ -96,11 +125,16 @@ export function createSubmissionService({
       const internalTeamUuid = crypto.randomUUID();
       const uploadedPaths = await storage.uploadSubmissionFiles({
         teamUuid: internalTeamUuid,
-        screenshot: {
-          originalname: screenshotFile.originalname,
-          buffer: screenshotFile.buffer,
-          ...validatedScreenshot,
-        },
+        screenshots: validatedScreenshots.map((item) => ({
+          originalname: item.file.originalname,
+          buffer: item.file.buffer,
+          contentType: item.contentType,
+          extension: item.extension,
+          size: item.size,
+          memberName: item.memberName,
+          isLead: item.isLead,
+          memberOrder: item.memberOrder,
+        })),
         pptPdf: {
           originalname: pptFile.originalname,
           buffer: pptFile.buffer,
@@ -119,6 +153,7 @@ export function createSubmissionService({
           teamLeadPhone: data.teamLeadPhone,
           alternateMobileNumber: data.alternateMobileNumber,
           collegeName: data.collegeName,
+          teamHeadDepartment: data.teamHeadDepartment,
           memberNames: data.teamMembers,
           problemStatementId: data.problemStatementId,
           projectName: data.projectName,
@@ -127,7 +162,8 @@ export function createSubmissionService({
           demoVideoUrl: data.demoVideoUrl,
           liveDemoUrl: data.liveDemoUrl,
           paymentScreenshotPath: uploadedPaths.paymentScreenshotPath,
-          paymentScreenshotSize: validatedScreenshot.size,
+          paymentScreenshotSize: validatedScreenshots[0].size,
+          paymentScreenshots: uploadedPaths.paymentScreenshots,
           pptPdfPath: uploadedPaths.pptPdfPath,
           pptPdfSize: validatedPpt.size,
           idempotencyKey: data.idempotencyKey,
@@ -139,8 +175,15 @@ export function createSubmissionService({
         return result;
       } catch (dbErr) {
         // Roll back uploaded storage objects if the DB transaction fails
+        const uploadedShotCleanups = (
+          Array.isArray(uploadedPaths.paymentScreenshots) && uploadedPaths.paymentScreenshots.length > 0
+            ? uploadedPaths.paymentScreenshots.map((s) => ({ bucket: BUCKET_SCREENSHOTS, path: s.path }))
+            : uploadedPaths.paymentScreenshotPath
+              ? [{ bucket: BUCKET_SCREENSHOTS, path: uploadedPaths.paymentScreenshotPath }]
+              : []
+        );
         await storage.cleanupUploadedObjects([
-          { bucket: BUCKET_SCREENSHOTS, path: uploadedPaths.paymentScreenshotPath },
+          ...uploadedShotCleanups,
           { bucket: BUCKET_PRESENTATIONS, path: uploadedPaths.pptPdfPath },
         ]);
         throw dbErr;

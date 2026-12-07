@@ -54,7 +54,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
   return (
     <div className="space-y-2">
       <label htmlFor={inputId} className="block text-sm font-semibold text-white">
-        {label} {required && <span className="text-[#dc2626]">*</span>}
+        {label} {required && <span className="text-gold-400">*</span>}
       </label>
       <p className="text-xs text-neutral-400">{helperText}</p>
 
@@ -73,10 +73,10 @@ export const FileUpload: React.FC<FileUploadProps> = ({
           className={`flex cursor-pointer flex-col items-center justify-center border border-dashed px-5 py-9 text-center transition-colors ${
             error
               ? 'border-red-500 bg-red-950/15 hover:bg-red-950/25'
-              : 'border-white/25 bg-black hover:border-[#dc2626] hover:bg-[#140708]'
+              : 'border-white/25 bg-[#060a0e] hover:border-gold-400 hover:bg-gold-950/15'
           }`}
         >
-          <Upload className="mb-2 h-6 w-6 text-red-400" aria-hidden="true" />
+          <Upload className="mb-2 h-6 w-6 text-gold-400" aria-hidden="true" />
           <span className="text-sm font-semibold text-white">
             Click to choose {mode === 'image' ? 'image' : 'PDF'} file
           </span>
@@ -85,10 +85,10 @@ export const FileUpload: React.FC<FileUploadProps> = ({
           </span>
         </label>
       ) : (
-        <div className="border border-white/20 bg-black p-4">
+        <div className="border border-white/20 bg-[#060a0e] p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 bg-[#121216] text-red-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 bg-[#0b1118] text-gold-400">
                 {mode === 'image' ? (
                   <ImageIcon className="h-5 w-5" aria-hidden="true" />
                 ) : (
@@ -104,7 +104,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
             <div className="flex items-center gap-2">
               <label
                 htmlFor={inputId}
-                className="inline-flex cursor-pointer items-center gap-1.5 border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-[#dc2626]"
+                className="inline-flex cursor-pointer items-center gap-1.5 border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-gold-400"
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Replace</span>

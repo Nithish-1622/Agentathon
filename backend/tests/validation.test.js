@@ -52,6 +52,7 @@ describe('Unit validations: word count, URLs, phones, CSV, HTML escaping, and fi
       teamLeadPhone: '9876543210',
       alternateMobileNumber: '9123456780',
       collegeName: 'SECE',
+      teamHeadDepartment: 'CSE',
       teamMembers: ['Bob', 'Charlie'],
       problemStatementId: '21111111-1111-4111-8111-111111111101',
       projectName: 'Agentic Flow',

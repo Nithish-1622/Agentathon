@@ -14,6 +14,7 @@ CREATE OR REPLACE FUNCTION public.register_team_submission(
   p_team_lead_phone TEXT,
   p_alternate_mobile_number TEXT,
   p_college_name TEXT,
+  p_team_head_department TEXT,
   p_member_names TEXT[],
   p_problem_statement_id UUID,
   p_project_name TEXT,
@@ -23,6 +24,7 @@ CREATE OR REPLACE FUNCTION public.register_team_submission(
   p_live_demo_url TEXT,
   p_payment_screenshot_path TEXT,
   p_payment_screenshot_size INTEGER,
+  p_payment_screenshots JSONB,
   p_ppt_pdf_path TEXT,
   p_ppt_pdf_size INTEGER,
   p_idempotency_key TEXT
@@ -139,6 +141,7 @@ BEGIN
     team_lead_phone,
     alternate_mobile_number,
     college_name,
+    team_head_department,
     team_size,
     status,
     payment_status,
@@ -153,6 +156,7 @@ BEGIN
     TRIM(p_team_lead_phone),
     TRIM(p_alternate_mobile_number),
     TRIM(p_college_name),
+    COALESCE(TRIM(p_team_head_department), ''),
     v_team_size,
     'PENDING',
     'PENDING_VERIFICATION',
@@ -181,6 +185,7 @@ BEGIN
     live_demo_url,
     payment_screenshot_path,
     payment_screenshot_size,
+    payment_screenshots,
     ppt_pdf_path,
     ppt_pdf_size
   ) VALUES (
@@ -193,6 +198,7 @@ BEGIN
     COALESCE(TRIM(p_live_demo_url), ''),
     p_payment_screenshot_path,
     p_payment_screenshot_size,
+    COALESCE(p_payment_screenshots, '[]'::jsonb),
     p_ppt_pdf_path,
     p_ppt_pdf_size
   );
@@ -568,14 +574,14 @@ AS $$
 $$;
 
 -- Restrict privileged RPC execution to service_role only
-REVOKE ALL ON FUNCTION public.register_team_submission(UUID, UUID, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT[], UUID, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, INTEGER, TEXT, INTEGER, TEXT) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.register_team_submission(UUID, UUID, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT[], UUID, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, INTEGER, JSONB, TEXT, INTEGER, TEXT) FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.admin_update_payment_status(UUID, UUID, TEXT, TEXT, JSONB) FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.admin_approve_team(UUID, UUID, TEXT, JSONB) FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.admin_reject_team(UUID, UUID, TEXT, TEXT, JSONB) FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.claim_pending_emails(INTEGER, INTEGER) FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.get_admin_dashboard_stats(UUID) FROM PUBLIC, anon, authenticated;
 
-GRANT EXECUTE ON FUNCTION public.register_team_submission(UUID, UUID, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT[], UUID, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, INTEGER, TEXT, INTEGER, TEXT) TO service_role;
+GRANT EXECUTE ON FUNCTION public.register_team_submission(UUID, UUID, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT[], UUID, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, INTEGER, JSONB, TEXT, INTEGER, TEXT) TO service_role;
 GRANT EXECUTE ON FUNCTION public.admin_update_payment_status(UUID, UUID, TEXT, TEXT, JSONB) TO service_role;
 GRANT EXECUTE ON FUNCTION public.admin_approve_team(UUID, UUID, TEXT, JSONB) TO service_role;
 GRANT EXECUTE ON FUNCTION public.admin_reject_team(UUID, UUID, TEXT, TEXT, JSONB) TO service_role;

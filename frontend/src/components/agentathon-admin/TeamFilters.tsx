@@ -30,7 +30,7 @@ export const TeamFilters: React.FC<TeamFiltersProps> = ({
   onExportCsv,
 }) => {
   return (
-    <div className="space-y-3 border border-white/15 bg-[#0a0a0b] p-4">
+    <div className="space-y-3 border border-white/15 bg-[#0b1118] p-4">
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-5">
         <div className="relative xl:col-span-2">
           <Search
@@ -43,7 +43,7 @@ export const TeamFilters: React.FC<TeamFiltersProps> = ({
             onChange={(e) => onChange({ search: e.target.value })}
             placeholder="Search Team ID, team name, lead email, or college..."
             aria-label="Search teams"
-            className="h-10 w-full border border-white/15 bg-black pl-9 pr-3 text-sm text-white placeholder:text-neutral-500 focus:border-[#dc2626] focus:outline-none"
+            className="h-10 w-full border border-white/15 bg-[#060a0e] pl-9 pr-3 text-sm text-white outline-none transition placeholder:text-neutral-500 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20"
           />
         </div>
 
@@ -51,7 +51,7 @@ export const TeamFilters: React.FC<TeamFiltersProps> = ({
           value={values.problemStatementId}
           onChange={(e) => onChange({ problemStatementId: e.target.value })}
           aria-label="Filter by problem statement"
-          className="h-10 border border-white/15 bg-black px-3 text-xs font-medium text-white focus:border-[#dc2626] focus:outline-none"
+          className="h-10 border border-white/15 bg-[#060a0e] px-3 text-xs font-medium text-white focus:border-gold-400 focus:outline-none"
         >
           <option value="">All Problem Statements</option>
           {problemStatements.map((ps) => (
@@ -65,7 +65,7 @@ export const TeamFilters: React.FC<TeamFiltersProps> = ({
           value={values.status}
           onChange={(e) => onChange({ status: e.target.value })}
           aria-label="Filter by submission status"
-          className="h-10 border border-white/15 bg-black px-3 text-xs font-medium text-white focus:border-[#dc2626] focus:outline-none"
+          className="h-10 border border-white/15 bg-[#060a0e] px-3 text-xs font-medium text-white focus:border-gold-400 focus:outline-none"
         >
           <option value="">All Submission Statuses</option>
           <option value="PENDING">Pending Review</option>
@@ -77,7 +77,7 @@ export const TeamFilters: React.FC<TeamFiltersProps> = ({
           value={values.paymentStatus}
           onChange={(e) => onChange({ paymentStatus: e.target.value })}
           aria-label="Filter by payment status"
-          className="h-10 border border-white/15 bg-black px-3 text-xs font-medium text-white focus:border-[#dc2626] focus:outline-none"
+          className="h-10 border border-white/15 bg-[#060a0e] px-3 text-xs font-medium text-white focus:border-gold-400 focus:outline-none"
         >
           <option value="">All Payment Statuses</option>
           <option value="PENDING_VERIFICATION">Pending Verification</option>
@@ -90,7 +90,7 @@ export const TeamFilters: React.FC<TeamFiltersProps> = ({
         <button
           type="button"
           onClick={() => onChange({ sortOrder: values.sortOrder === 'desc' ? 'asc' : 'desc' })}
-          className="inline-flex items-center gap-2 border border-white/15 bg-black px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-neutral-300 hover:border-[#dc2626] hover:text-white"
+          className="inline-flex items-center gap-2 border border-white/15 bg-[#060a0e] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-neutral-300 hover:border-gold-400 hover:text-white"
         >
           <ArrowUpDown className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Submitted Date: {values.sortOrder === 'desc' ? 'Newest First' : 'Oldest First'}</span>
@@ -101,7 +101,7 @@ export const TeamFilters: React.FC<TeamFiltersProps> = ({
             type="button"
             onClick={onRefresh}
             disabled={isRefreshing}
-            className="inline-flex items-center gap-2 border border-white/20 bg-black px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white hover:border-[#dc2626] disabled:opacity-50"
+            className="inline-flex items-center gap-2 border border-white/20 bg-[#060a0e] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white hover:border-gold-400 disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -111,7 +111,7 @@ export const TeamFilters: React.FC<TeamFiltersProps> = ({
             type="button"
             onClick={onExportCsv}
             disabled={isExporting}
-            className="inline-flex items-center gap-2 border border-[#dc2626] bg-[#dc2626] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b91c1c] disabled:opacity-50"
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-400 px-3.5 py-1.5 text-xs font-black uppercase tracking-wider text-[#060a0e] transition hover:from-gold-400 hover:to-gold-300 disabled:opacity-50"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{isExporting ? 'Exporting...' : 'Export CSV'}</span>

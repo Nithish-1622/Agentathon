@@ -9,13 +9,14 @@ const upload = multer({
   limits: {
     // Allow slightly over 2 MB through Multer so our explicit file validators can distinguish 413 cleanly
     fileSize: MAX_PPT_PDF_BYTES + 1024 * 1024,
-    files: 2,
+    files: 11,
     fields: 30,
     fieldSize: 64 * 1024,
   },
 });
 
 const uploadFields = upload.fields([
+  { name: 'paymentScreenshots', maxCount: 10 },
   { name: 'paymentScreenshot', maxCount: 1 },
   { name: 'projectPpt', maxCount: 1 },
 ]);

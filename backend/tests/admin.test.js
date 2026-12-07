@@ -25,6 +25,7 @@ function buildTestAdminApp() {
       team_lead_phone: '9876543210',
       alternate_mobile_number: '9123456780',
       college_name: 'SECE',
+      team_head_department: 'Artificial Intelligence and Data Science',
       team_size: 3,
       status: 'PENDING',
       payment_status: 'PENDING_VERIFICATION',
@@ -40,6 +41,22 @@ function buildTestAdminApp() {
         live_demo_url: 'https://a.example.com',
         payment_screenshot_path: `${TEAM_UUID}/shot.png`,
         payment_screenshot_size: 1000,
+        payment_screenshots: [
+          {
+            memberName: 'Aarav',
+            isLead: true,
+            memberOrder: 0,
+            path: `${TEAM_UUID}/shot-0.png`,
+            size: 1000,
+          },
+          {
+            memberName: 'Priya',
+            isLead: false,
+            memberOrder: 1,
+            path: `${TEAM_UUID}/shot-1.png`,
+            size: 1200,
+          },
+        ],
         ppt_pdf_path: `${TEAM_UUID}/deck.pdf`,
         ppt_pdf_size: 2000,
         problem_statements: { title: 'AIASW1' },
@@ -163,6 +180,7 @@ function buildTestAdminApp() {
         adminNotes: state.team.admin_notes,
         project: {
           paymentScreenshotPath: state.team.project_submissions.payment_screenshot_path,
+          paymentScreenshots: state.team.project_submissions.payment_screenshots,
           pptPdfPath: state.team.project_submissions.ppt_pdf_path,
         },
       };
@@ -251,9 +269,17 @@ function buildTestAdminApp() {
   };
 
   const storage = {
-    async createSignedTeamFileUrls() {
+    async createSignedTeamFileUrls({ paymentScreenshots }) {
+      const signedScreenshots = (paymentScreenshots || []).map((shot, idx) => ({
+        memberName: shot.memberName,
+        isLead: shot.isLead,
+        memberOrder: shot.memberOrder,
+        size: shot.size,
+        url: `https://signed.example.com/shot-${idx}?token=short`,
+      }));
       return {
-        paymentScreenshotUrl: 'https://signed.example.com/shot?token=short',
+        paymentScreenshotUrl: signedScreenshots[0]?.url || 'https://signed.example.com/shot?token=short',
+        paymentScreenshots: signedScreenshots,
         pptPdfUrl: 'https://signed.example.com/deck?token=short',
         expiresInSeconds: 300,
       };
@@ -375,11 +401,16 @@ describe('Admin auth, RBAC, CSRF, workflow, files, and CSV export', () => {
     const filesRes = await agent.get(`/api/agentathon/admin/teams/${TEAM_UUID}/files`);
     expect(filesRes.status).toBe(200);
     expect(filesRes.body.data.paymentScreenshotUrl).toContain('https://signed.example.com/');
+    expect(filesRes.body.data.paymentScreenshots).toHaveLength(2);
+    expect(filesRes.body.data.paymentScreenshots[0].url).toContain('https://signed.example.com/shot-0');
+    expect(filesRes.body.data.paymentScreenshots[1].memberName).toBe('Priya');
 
     // CSV Export escapes spreadsheet formulas
     const csvRes = await agent.get('/api/agentathon/admin/teams/export');
     expect(csvRes.status).toBe(200);
     expect(csvRes.text).toContain("'=SUM(1+1) Team");
+    expect(csvRes.text).toContain('Team Head Department');
+    expect(csvRes.text).toContain('Artificial Intelligence and Data Science');
 
     // Retry failed email
     const retryRes = await agent

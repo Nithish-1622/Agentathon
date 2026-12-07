@@ -51,12 +51,12 @@ export const EmailLogs: React.FC<{ onRetrySuccess?: () => void }> = ({ onRetrySu
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 border border-white/15 bg-[#0a0a0b] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border border-white/15 bg-[#0b1118] p-4">
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
           aria-label="Filter email logs by status"
-          className="h-10 border border-white/15 bg-black px-3 text-xs font-medium text-white focus:border-[#dc2626] focus:outline-none"
+          className="h-10 border border-white/15 bg-[#060a0e] px-3 text-xs font-medium text-white focus:border-gold-400 focus:outline-none"
         >
           <option value="">All Email Statuses</option>
           <option value="QUEUED">Queued</option>
@@ -68,7 +68,7 @@ export const EmailLogs: React.FC<{ onRetrySuccess?: () => void }> = ({ onRetrySu
         <button
           type="button"
           onClick={() => void fetchLogs(pagination.page)}
-          className="inline-flex items-center gap-2 border border-white/20 bg-black px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-white hover:border-[#dc2626]"
+          className="inline-flex items-center gap-2 border border-white/20 bg-[#060a0e] px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-white hover:border-gold-400"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>Refresh</span>
@@ -79,10 +79,10 @@ export const EmailLogs: React.FC<{ onRetrySuccess?: () => void }> = ({ onRetrySu
         <div className="border border-red-500/60 bg-red-950/30 p-4 text-xs text-red-200">{error}</div>
       )}
 
-      <div className="overflow-x-auto border border-white/15 bg-[#0a0a0b]">
+      <div className="overflow-x-auto border border-white/15 bg-[#0b1118]">
         <table className="w-full min-w-[900px] border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-white/15 bg-black text-[11px] font-bold uppercase tracking-wider text-neutral-400">
+            <tr className="border-b border-white/15 bg-[#060a0e] text-[11px] font-bold uppercase tracking-wider text-neutral-400">
               <th className="px-4 py-3">Team</th>
               <th className="px-4 py-3">Recipient</th>
               <th className="px-4 py-3">Type</th>
@@ -103,7 +103,7 @@ export const EmailLogs: React.FC<{ onRetrySuccess?: () => void }> = ({ onRetrySu
             ) : (
               logs.map((log) => (
                 <tr key={log.id} className="hover:bg-white/[0.03]">
-                  <td className="px-4 py-3 font-bold text-red-400">{log.teamId || '—'}</td>
+                  <td className="px-4 py-3 font-bold text-gold-400">{log.teamId || '—'}</td>
                   <td className="px-4 py-3 text-neutral-200">{log.recipientEmail}</td>
                   <td className="px-4 py-3 font-medium text-neutral-300">{log.emailType}</td>
                   <td className="max-w-[220px] truncate px-4 py-3 text-white" title={log.subject}>
@@ -122,7 +122,7 @@ export const EmailLogs: React.FC<{ onRetrySuccess?: () => void }> = ({ onRetrySu
                         type="button"
                         disabled={retryingId === log.id}
                         onClick={() => void handleRetry(log.id)}
-                        className="inline-flex items-center gap-1.5 border border-[#dc2626] bg-[#dc2626]/20 px-3 py-1 text-[11px] font-bold uppercase text-white hover:bg-[#dc2626] disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 border border-gold-500/60 bg-gold-500/15 px-3 py-1 text-[11px] font-bold uppercase text-gold-300 hover:bg-gold-500 hover:text-[#060a0e] disabled:opacity-50"
                       >
                         <RotateCcw className="h-3 w-3" />
                         <span>{retryingId === log.id ? 'Retrying...' : 'Retry'}</span>

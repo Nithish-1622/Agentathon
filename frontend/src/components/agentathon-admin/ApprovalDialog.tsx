@@ -28,7 +28,7 @@ export const ApprovalDialog: React.FC<ApprovalDialogProps> = ({
       aria-modal="true"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
     >
-      <div className="w-full max-w-md border border-white/20 bg-[#0d0d10] p-6 shadow-2xl">
+      <div className="w-full max-w-md border border-white/20 bg-[#0b1118] p-6 shadow-2xl">
         <div className="flex items-center gap-2.5 text-emerald-400">
           <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
           <h3 className="font-heading text-lg font-bold text-white">{title}</h3>
@@ -39,7 +39,7 @@ export const ApprovalDialog: React.FC<ApprovalDialogProps> = ({
             type="button"
             disabled={busy}
             onClick={onCancel}
-            className="border border-white/20 bg-black px-4 py-2 text-xs font-bold uppercase tracking-wider text-neutral-300 hover:text-white"
+            className="border border-white/20 bg-[#060a0e] px-4 py-2 text-xs font-bold uppercase tracking-wider text-neutral-300 hover:border-gold-400 hover:text-white"
           >
             Cancel
           </button>

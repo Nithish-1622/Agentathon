@@ -23,7 +23,7 @@ export const TeamsTable: React.FC<TeamsTableProps> = ({
 }) => {
   if (loading) {
     return (
-      <div className="space-y-2 border border-white/15 bg-[#0a0a0b] p-5">
+      <div className="space-y-2 border border-white/15 bg-[#0b1118] p-5">
         {Array.from({ length: 6 }).map((_, idx) => (
           <div key={idx} className="h-11 w-full animate-pulse bg-white/5" />
         ))}
@@ -38,7 +38,7 @@ export const TeamsTable: React.FC<TeamsTableProps> = ({
         <button
           type="button"
           onClick={onRetry}
-          className="mt-3 border border-white/20 bg-black px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white hover:border-[#dc2626]"
+          className="mt-3 border border-white/20 bg-[#060a0e] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white hover:border-gold-400"
         >
           Retry
         </button>
@@ -48,7 +48,7 @@ export const TeamsTable: React.FC<TeamsTableProps> = ({
 
   if (teams.length === 0) {
     return (
-      <div className="border border-white/15 bg-[#0a0a0b] p-10 text-center">
+      <div className="border border-white/15 bg-[#0b1118] p-10 text-center">
         <p className="font-heading text-base font-bold text-white">No matching teams found</p>
         <p className="mt-1 text-xs text-neutral-400">
           Try clearing your search query or adjusting the status and problem statement filters.
@@ -58,17 +58,18 @@ export const TeamsTable: React.FC<TeamsTableProps> = ({
   }
 
   return (
-    <div className="border border-white/15 bg-[#0a0a0b]">
+    <div className="border border-white/15 bg-[#0b1118]">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[1150px] border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-white/15 bg-black text-[11px] font-bold uppercase tracking-wider text-neutral-400">
+            <tr className="border-b border-white/15 bg-[#060a0e] text-[11px] font-bold uppercase tracking-wider text-neutral-400">
               <th className="px-4 py-3">Team ID</th>
               <th className="px-4 py-3">Team Name</th>
               <th className="px-4 py-3">Team Lead Name</th>
               <th className="px-4 py-3">Team Lead Email</th>
               <th className="px-4 py-3">Phone Number</th>
               <th className="px-4 py-3">College Name</th>
+              <th className="px-4 py-3">Department</th>
               <th className="px-4 py-3">Team Size</th>
               <th className="px-4 py-3">Problem Statement</th>
               <th className="px-4 py-3">Project Name</th>
@@ -81,13 +82,19 @@ export const TeamsTable: React.FC<TeamsTableProps> = ({
           <tbody className="divide-y divide-white/10">
             {teams.map((team) => (
               <tr key={team.id} className="transition-colors hover:bg-white/[0.03]">
-                <td className="px-4 py-3 font-bold text-red-400">{team.teamId}</td>
+                <td className="px-4 py-3 font-bold text-gold-400">{team.teamId}</td>
                 <td className="px-4 py-3 font-semibold text-white">{team.teamName}</td>
                 <td className="px-4 py-3 text-neutral-200">{team.teamLeadName}</td>
                 <td className="px-4 py-3 text-neutral-300">{team.teamLeadEmail}</td>
                 <td className="px-4 py-3 whitespace-nowrap text-neutral-300">{team.teamLeadPhone}</td>
                 <td className="max-w-[180px] truncate px-4 py-3 text-neutral-300" title={team.collegeName}>
                   {team.collegeName}
+                </td>
+                <td
+                  className="max-w-[160px] truncate px-4 py-3 text-neutral-300"
+                  title={team.teamHeadDepartment}
+                >
+                  {team.teamHeadDepartment || '—'}
                 </td>
                 <td className="px-4 py-3 tabular-nums text-neutral-200">{team.teamSize}</td>
                 <td
@@ -111,7 +118,7 @@ export const TeamsTable: React.FC<TeamsTableProps> = ({
                 <td className="px-4 py-3 text-right">
                   <Link
                     to={`/admin/teams/${team.id}`}
-                    className="inline-flex items-center gap-1.5 border border-white/20 bg-black px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-[#dc2626] hover:bg-[#dc2626]"
+                    className="inline-flex items-center gap-1.5 border border-white/20 bg-[#060a0e] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-gold-400 hover:bg-gold-500 hover:text-[#060a0e]"
                   >
                     <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Review</span>
@@ -134,7 +141,7 @@ export const TeamsTable: React.FC<TeamsTableProps> = ({
             type="button"
             disabled={pagination.page <= 1}
             onClick={() => onPageChange(pagination.page - 1)}
-            className="inline-flex items-center gap-1 border border-white/15 bg-black px-3 py-1.5 text-xs font-bold uppercase text-white hover:border-[#dc2626] disabled:opacity-40"
+            className="inline-flex items-center gap-1 border border-white/15 bg-[#060a0e] px-3 py-1.5 text-xs font-bold uppercase text-white hover:border-gold-400 disabled:opacity-40"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             <span>Prev</span>
@@ -143,7 +150,7 @@ export const TeamsTable: React.FC<TeamsTableProps> = ({
             type="button"
             disabled={pagination.page >= pagination.totalPages}
             onClick={() => onPageChange(pagination.page + 1)}
-            className="inline-flex items-center gap-1 border border-white/15 bg-black px-3 py-1.5 text-xs font-bold uppercase text-white hover:border-[#dc2626] disabled:opacity-40"
+            className="inline-flex items-center gap-1 border border-white/15 bg-[#060a0e] px-3 py-1.5 text-xs font-bold uppercase text-white hover:border-gold-400 disabled:opacity-40"
           >
             <span>Next</span>
             <ChevronRight className="h-3.5 w-3.5" />

@@ -51,6 +51,7 @@ export function createAdminController({
             { label: 'Primary Phone', get: (r) => r.team_lead_phone },
             { label: 'Alternate Phone', get: (r) => r.alternate_mobile_number },
             { label: 'College Name', get: (r) => r.college_name },
+            { label: 'Team Head Department', get: (r) => r.team_head_department || '' },
             { label: 'Team Size', get: (r) => r.team_size },
             {
               label: 'Team Members',
@@ -155,12 +156,14 @@ export function createAdminController({
         if (!team.project) {
           return sendSuccess(res, 200, 'No project files found', {
             paymentScreenshotUrl: null,
+            paymentScreenshots: [],
             pptPdfUrl: null,
             expiresInSeconds: 0,
           });
         }
         const signed = await storage.createSignedTeamFileUrls({
           paymentScreenshotPath: team.project.paymentScreenshotPath,
+          paymentScreenshots: team.project.paymentScreenshots,
           pptPdfPath: team.project.pptPdfPath,
         });
         return sendSuccess(res, 200, 'Signed file URLs generated successfully', signed);

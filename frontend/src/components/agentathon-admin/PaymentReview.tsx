@@ -21,12 +21,12 @@ export const PaymentReview: React.FC<PaymentReviewProps> = ({
   const isTerminalTeam = teamStatus !== 'PENDING';
 
   return (
-    <div className="border border-white/15 bg-[#0a0a0b] p-5">
+    <div className="border border-white/15 bg-[#0b1118] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
         <div>
           <h3 className="font-heading text-base font-bold text-white">Payment Verification</h3>
           <p className="mt-0.5 text-xs text-neutral-400">
-            Review the uploaded payment screenshot before verifying. Approval requires verified payment.
+            Review all uploaded member payment screenshots before verifying. Approval requires verified payment.
           </p>
         </div>
         <StatusBadge status={paymentStatus} />

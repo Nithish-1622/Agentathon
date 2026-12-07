@@ -23,10 +23,10 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({ currentStep }) => 
               aria-current={isActive ? 'step' : undefined}
               className={`flex items-center gap-4 border px-6 py-5 transition-colors ${
                 isActive
-                  ? 'border-[#dc2626] bg-[#140708]'
+                  ? 'border-gold-500 bg-gold-950/20'
                   : isCompleted
                   ? 'border-emerald-500/40 bg-emerald-950/20'
-                  : 'border-white/15 bg-[#0a0a0b]'
+                  : 'border-white/15 bg-[#0b1118]'
               }`}
             >
               <div
@@ -34,14 +34,14 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({ currentStep }) => 
                   isCompleted
                     ? 'border-emerald-500 bg-emerald-600 text-white'
                     : isActive
-                    ? 'border-[#dc2626] bg-[#dc2626] text-white'
-                    : 'border-white/20 bg-black text-neutral-400'
+                    ? 'border-gold-400 bg-gradient-to-r from-gold-500 to-gold-400 text-[#060a0e]'
+                    : 'border-white/20 bg-[#060a0e] text-neutral-400'
                 }`}
               >
                 {isCompleted ? <Check className="h-4 w-4" aria-hidden="true" /> : step.number}
               </div>
               <div className="min-w-0">
-                <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-red-400">
+                <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-400">
                   Step {step.number} of 2
                 </div>
                 <div className="truncate font-heading text-sm font-bold text-white sm:text-base">

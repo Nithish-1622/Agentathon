@@ -51,14 +51,22 @@ async function main() {
 
   const { data: submissions, error: subErr } = await supabase
     .from('project_submissions')
-    .select('payment_screenshot_path, ppt_pdf_path');
+    .select('payment_screenshot_path, payment_screenshots, ppt_pdf_path');
 
   if (subErr) {
     console.error('Failed to query project_submissions:', subErr.message);
     process.exit(1);
   }
 
-  const referencedShots = new Set((submissions || []).map((s) => s.payment_screenshot_path));
+  const referencedShots = new Set();
+  for (const s of submissions || []) {
+    if (s.payment_screenshot_path) referencedShots.add(s.payment_screenshot_path);
+    if (Array.isArray(s.payment_screenshots)) {
+      for (const entry of s.payment_screenshots) {
+        if (entry?.path) referencedShots.add(entry.path);
+      }
+    }
+  }
   const referencedPpts = new Set((submissions || []).map((s) => s.ppt_pdf_path));
   const cutoffMs = Date.now() - GRACE_HOURS * 60 * 60 * 1000;
 

@@ -71,16 +71,16 @@ export function assertSafeStoragePath(storagePath) {
   return storagePath;
 }
 
-export function validatePaymentScreenshotFile(file) {
+export function validatePaymentScreenshotFile(file, fieldName = 'paymentScreenshot') {
   if (!file || !Buffer.isBuffer(file.buffer) || file.size === 0) {
     throw new ApiError(422, 'Validation failed', [
-      { field: 'paymentScreenshot', message: 'Payment screenshot is required' },
+      { field: fieldName, message: 'Payment screenshot is required' },
     ]);
   }
 
   if (file.size > MAX_SCREENSHOT_BYTES) {
     throw new ApiError(413, 'Payment screenshot must not exceed 1 MB (1,048,576 bytes)', [
-      { field: 'paymentScreenshot', message: 'Payment screenshot must not exceed 1 MB' },
+      { field: fieldName, message: 'Payment screenshot must not exceed 1 MB' },
     ]);
   }
 
@@ -89,7 +89,7 @@ export function validatePaymentScreenshotFile(file) {
 
   if (!ALLOWED_SCREENSHOT_EXTENSIONS.has(ext) || !ALLOWED_SCREENSHOT_MIMES.has(mime)) {
     throw new ApiError(415, 'Unsupported payment screenshot format. Only JPG, JPEG, and PNG are allowed.', [
-      { field: 'paymentScreenshot', message: 'Only JPG, JPEG, and PNG files are allowed' },
+      { field: fieldName, message: 'Only JPG, JPEG, and PNG files are allowed' },
     ]);
   }
 
@@ -98,13 +98,13 @@ export function validatePaymentScreenshotFile(file) {
 
   if ((ext === '.png' && !isPng) || ((ext === '.jpg' || ext === '.jpeg') && !isJpg)) {
     throw new ApiError(415, 'File extension and actual image content do not match', [
-      { field: 'paymentScreenshot', message: 'File content does not match the declared image extension' },
+      { field: fieldName, message: 'File content does not match the declared image extension' },
     ]);
   }
 
   if (!isJpg && !isPng) {
     throw new ApiError(415, 'Invalid payment screenshot file signature', [
-      { field: 'paymentScreenshot', message: 'Uploaded file is not a valid JPG or PNG image' },
+      { field: fieldName, message: 'Uploaded file is not a valid JPG or PNG image' },
     ]);
   }
 

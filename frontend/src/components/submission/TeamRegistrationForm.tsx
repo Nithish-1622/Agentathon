@@ -22,14 +22,16 @@ export const TeamRegistrationForm: React.FC<TeamRegistrationFormProps> = ({
   onNext,
 }) => {
   const inputClass = (hasError?: string) =>
-    `h-12 w-full border bg-black px-4 text-[15px] text-white placeholder:text-neutral-500 focus:outline-none ${
-      hasError ? 'border-red-500 focus:border-red-400' : 'border-white/15 focus:border-[#dc2626]'
+    `h-12 w-full border bg-[#060a0e] px-4 text-[15px] text-white outline-none transition placeholder:text-neutral-500 ${
+      hasError
+        ? 'border-red-500 focus:border-red-400 focus:ring-2 focus:ring-red-500/20'
+        : 'border-white/15 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20'
     }`;
 
   return (
     <div className="space-y-8">
       <div className="border-b border-white/10 pb-5">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-red-400">Step 1</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-400">Step 1</p>
         <h2 className="mt-1 font-heading text-2xl font-bold text-white sm:text-[1.75rem]">
           Team Registration &amp; Payment
         </h2>
@@ -41,7 +43,7 @@ export const TeamRegistrationForm: React.FC<TeamRegistrationFormProps> = ({
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-7">
         <div>
           <label htmlFor="teamName" className="mb-1.5 block text-sm font-semibold text-white">
-            Team Name <span className="text-[#dc2626]">*</span>
+            Team Name <span className="text-gold-400">*</span>
           </label>
           <input
             id="teamName"
@@ -61,7 +63,7 @@ export const TeamRegistrationForm: React.FC<TeamRegistrationFormProps> = ({
 
         <div>
           <label htmlFor="collegeName" className="mb-1.5 block text-sm font-semibold text-white">
-            College Name of the Team <span className="text-[#dc2626]">*</span>
+            College Name of the Team <span className="text-gold-400">*</span>
           </label>
           <input
             id="collegeName"
@@ -81,7 +83,7 @@ export const TeamRegistrationForm: React.FC<TeamRegistrationFormProps> = ({
 
         <div>
           <label htmlFor="teamLeadName" className="mb-1.5 block text-sm font-semibold text-white">
-            Team Lead Name <span className="text-[#dc2626]">*</span>
+            Team Lead Name <span className="text-gold-400">*</span>
           </label>
           <input
             id="teamLeadName"
@@ -100,8 +102,31 @@ export const TeamRegistrationForm: React.FC<TeamRegistrationFormProps> = ({
         </div>
 
         <div>
+          <label
+            htmlFor="teamHeadDepartment"
+            className="mb-1.5 block text-sm font-semibold text-white"
+          >
+            Team Head Department <span className="text-gold-400">*</span>
+          </label>
+          <input
+            id="teamHeadDepartment"
+            type="text"
+            value={draft.teamHeadDepartment}
+            onChange={(e) => onUpdateField('teamHeadDepartment', e.target.value)}
+            placeholder="e.g. Computer Science and Engineering"
+            required
+            className={inputClass(errors.teamHeadDepartment)}
+          />
+          {errors.teamHeadDepartment && (
+            <p role="alert" className="mt-1 text-xs text-red-400">
+              {errors.teamHeadDepartment}
+            </p>
+          )}
+        </div>
+
+        <div className="sm:col-span-2">
           <label htmlFor="teamLeadEmail" className="mb-1.5 block text-sm font-semibold text-white">
-            Team Lead Email <span className="text-[#dc2626]">*</span>
+            Team Lead Email <span className="text-gold-400">*</span>
           </label>
           <input
             id="teamLeadEmail"
@@ -121,7 +146,7 @@ export const TeamRegistrationForm: React.FC<TeamRegistrationFormProps> = ({
 
         <div>
           <label htmlFor="teamLeadPhone" className="mb-1.5 block text-sm font-semibold text-white">
-            Team Lead Phone Number <span className="text-[#dc2626]">*</span>
+            Team Lead Phone Number <span className="text-gold-400">*</span>
           </label>
           <input
             id="teamLeadPhone"
@@ -144,7 +169,7 @@ export const TeamRegistrationForm: React.FC<TeamRegistrationFormProps> = ({
             htmlFor="alternateMobileNumber"
             className="mb-1.5 block text-sm font-semibold text-white"
           >
-            Alternate Mobile Number <span className="text-[#dc2626]">*</span>
+            Alternate Mobile Number <span className="text-gold-400">*</span>
           </label>
           <input
             id="alternateMobileNumber"
@@ -163,8 +188,8 @@ export const TeamRegistrationForm: React.FC<TeamRegistrationFormProps> = ({
         </div>
       </div>
 
-      <div className="flex items-start gap-3 border border-white/15 bg-white/[0.03] px-4 py-3 text-xs leading-relaxed text-neutral-300">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
+      <div className="flex items-start gap-3 border border-gold-700/40 bg-gold-950/10 px-4 py-3 text-xs leading-relaxed text-neutral-300">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
         <p>
           All official Agentathon communications will be sent to the email address and contact numbers
           provided above. Please ensure that the details are accurate and accessible.
@@ -191,7 +216,7 @@ export const TeamRegistrationForm: React.FC<TeamRegistrationFormProps> = ({
         <button
           type="button"
           onClick={onNext}
-          className="inline-flex items-center gap-2 border border-white/20 bg-white px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider text-black transition-colors hover:border-[#dc2626] hover:bg-[#dc2626] hover:text-white sm:text-sm"
+          className="inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-400 px-7 py-3.5 text-xs font-black uppercase tracking-wider text-[#060a0e] shadow-[0_10px_30px_rgba(220,174,38,0.22)] transition hover:from-gold-400 hover:to-gold-300 sm:text-sm"
         >
           <span>Next: Project Submission</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

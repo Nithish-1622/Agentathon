@@ -42,7 +42,7 @@ export const RejectionDialog: React.FC<RejectionDialogProps> = ({
     >
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md border border-red-500/50 bg-[#0d0d10] p-6 shadow-2xl"
+        className="w-full max-w-md border border-red-500/50 bg-[#0b1118] p-6 shadow-2xl"
       >
         <div className="flex items-center gap-2.5 text-red-400">
           <XCircle className="h-5 w-5" aria-hidden="true" />

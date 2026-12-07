@@ -100,11 +100,31 @@ function buildTestSubmissionApp(overrides = {}) {
   };
 
   const storage = {
-    async uploadSubmissionFiles({ teamUuid }) {
-      const shotPath = `${teamUuid}/shot.png`;
-      const pdfPath = `${teamUuid}/deck.pdf`;
-      state.uploadedObjects.push(shotPath, pdfPath);
-      return { paymentScreenshotPath: shotPath, pptPdfPath: pdfPath };
+    async uploadSubmissionFiles({ teamUuid, screenshot, screenshots, pptPdf }) {
+      const items =
+        Array.isArray(screenshots) && screenshots.length > 0
+          ? screenshots
+          : screenshot
+            ? [screenshot]
+            : [];
+      const uploadedShots = items.map((item, idx) => {
+        const p = `${teamUuid}/shot-${idx}.png`;
+        state.uploadedObjects.push(p);
+        return {
+          memberName: item.memberName || `Member ${idx + 1}`,
+          isLead: Boolean(item.isLead),
+          memberOrder: Number(item.memberOrder ?? idx),
+          path: p,
+          size: item.size || 128,
+        };
+      });
+      const pdfPath = `${teamUuid}/deck-${pptPdf?.size || 256}.pdf`;
+      state.uploadedObjects.push(pdfPath);
+      return {
+        paymentScreenshotPath: uploadedShots[0]?.path || '',
+        paymentScreenshots: uploadedShots,
+        pptPdfPath: pdfPath,
+      };
     },
     async cleanupUploadedObjects(objects) {
       for (const o of objects) {
@@ -140,6 +160,7 @@ function attachValidSubmissionFields(req, overrides = {}) {
     teamLeadPhone: '9876543210',
     alternateMobileNumber: '9123456780',
     collegeName: 'Sri Eshwar College of Engineering',
+    teamHeadDepartment: 'Computer Science and Engineering',
     teamMembers: JSON.stringify(['Priya S', 'Karthik R']),
     problemStatementId: '21111111-1111-4111-8111-111111111101',
     projectName: 'AutoAgent',
@@ -152,6 +173,16 @@ function attachValidSubmissionFields(req, overrides = {}) {
   };
   for (const [k, v] of Object.entries(fields)) {
     req.field(k, v);
+  }
+  return req;
+}
+
+function attachMemberScreenshots(req, count = 3) {
+  for (let i = 0; i < count; i += 1) {
+    req.attach('paymentScreenshots', pngBuffer(), {
+      filename: `pay-${i + 1}.png`,
+      contentType: 'image/png',
+    });
   }
   return req;
 }
@@ -171,10 +202,11 @@ describe('Submission API integration', () => {
   it('registers a team, generates AG101, enforces idempotency and duplicate email rejection', async () => {
     const { app } = buildTestSubmissionApp();
 
-    // First valid submission
-    const res1 = await attachValidSubmissionFields(request(app).post('/api/agentathon/register'))
-      .attach('paymentScreenshot', pngBuffer(), { filename: 'pay.png', contentType: 'image/png' })
-      .attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+    // First valid submission (3 members -> 3 payment screenshots)
+    const res1 = await attachMemberScreenshots(
+      attachValidSubmissionFields(request(app).post('/api/agentathon/register')),
+      3
+    ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
 
     expect(res1.status).toBe(201);
     expect(res1.body.data.teamId).toBe('AG101');
@@ -182,20 +214,22 @@ describe('Submission API integration', () => {
     expect(res1.body.data.paymentStatus).toBe('PENDING_VERIFICATION');
 
     // Idempotent retry with same idempotencyKey
-    const replayRes = await attachValidSubmissionFields(request(app).post('/api/agentathon/register'))
-      .attach('paymentScreenshot', pngBuffer(), { filename: 'pay.png', contentType: 'image/png' })
-      .attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+    const replayRes = await attachMemberScreenshots(
+      attachValidSubmissionFields(request(app).post('/api/agentathon/register')),
+      3
+    ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
 
     expect(replayRes.status).toBe(200);
     expect(replayRes.body.data.teamId).toBe('AG101');
 
     // Duplicate email with a different idempotencyKey -> 409
-    const dupEmailRes = await attachValidSubmissionFields(
-      request(app).post('/api/agentathon/register'),
-      { idempotencyKey: 'idem-key-00002', teamLeadEmail: '  AARAV@example.com ' }
-    )
-      .attach('paymentScreenshot', pngBuffer(), { filename: 'pay.png', contentType: 'image/png' })
-      .attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+    const dupEmailRes = await attachMemberScreenshots(
+      attachValidSubmissionFields(request(app).post('/api/agentathon/register'), {
+        idempotencyKey: 'idem-key-00002',
+        teamLeadEmail: '  AARAV@example.com ',
+      }),
+      3
+    ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
 
     expect(dupEmailRes.status).toBe(409);
   });
@@ -204,13 +238,14 @@ describe('Submission API integration', () => {
     const { app } = buildTestSubmissionApp();
 
     const requests = Array.from({ length: 5 }, (_, i) =>
-      attachValidSubmissionFields(request(app).post('/api/agentathon/register'), {
-        teamName: `Team ${i}`,
-        teamLeadEmail: `lead${i}@example.com`,
-        idempotencyKey: `concurrent-key-${i}-0001`,
-      })
-        .attach('paymentScreenshot', pngBuffer(), { filename: 'pay.png', contentType: 'image/png' })
-        .attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' })
+      attachMemberScreenshots(
+        attachValidSubmissionFields(request(app).post('/api/agentathon/register'), {
+          teamName: `Team ${i}`,
+          teamLeadEmail: `lead${i}@example.com`,
+          idempotencyKey: `concurrent-key-${i}-0001`,
+        }),
+        3
+      ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' })
     );
 
     const responses = await Promise.all(requests);
@@ -223,37 +258,55 @@ describe('Submission API integration', () => {
     const { app } = buildTestSubmissionApp();
 
     // Team size 2 (only 1 additional member when min is 3)
-    const sizeRes = await attachValidSubmissionFields(
-      request(app).post('/api/agentathon/register'),
-      { teamMembers: JSON.stringify(['OnlyOneMember']), idempotencyKey: 'size-err-0001' }
-    )
-      .attach('paymentScreenshot', pngBuffer(), { filename: 'pay.png', contentType: 'image/png' })
-      .attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+    const sizeRes = await attachMemberScreenshots(
+      attachValidSubmissionFields(request(app).post('/api/agentathon/register'), {
+        teamMembers: JSON.stringify(['OnlyOneMember']),
+        idempotencyKey: 'size-err-0001',
+      }),
+      2
+    ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
     expect(sizeRes.status).toBe(422);
 
+    // Fewer screenshots than teamSize (1 screenshot for 3 members) -> 422
+    const fewShotsRes = await attachMemberScreenshots(
+      attachValidSubmissionFields(request(app).post('/api/agentathon/register'), {
+        idempotencyKey: 'few-shots-err-0001',
+      }),
+      1
+    ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+    expect(fewShotsRes.status).toBe(422);
+
     // Invalid problem statement UUID
-    const psRes = await attachValidSubmissionFields(
-      request(app).post('/api/agentathon/register'),
-      {
+    const psRes = await attachMemberScreenshots(
+      attachValidSubmissionFields(request(app).post('/api/agentathon/register'), {
         problemStatementId: '99999999-9999-4999-8999-999999999999',
         idempotencyKey: 'ps-err-0001',
-      }
-    )
-      .attach('paymentScreenshot', pngBuffer(), { filename: 'pay.png', contentType: 'image/png' })
-      .attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+      }),
+      3
+    ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
     expect(psRes.status).toBe(422);
 
     // Past deadline
     const { app: closedApp } = buildTestSubmissionApp({
       event: { registration_deadline: '2020-01-01T00:00:00Z' },
     });
-    const closedRes = await attachValidSubmissionFields(
-      request(closedApp).post('/api/agentathon/register'),
-      { idempotencyKey: 'closed-err-0001' }
-    )
-      .attach('paymentScreenshot', pngBuffer(), { filename: 'pay.png', contentType: 'image/png' })
-      .attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+    const closedRes = await attachMemberScreenshots(
+      attachValidSubmissionFields(request(closedApp).post('/api/agentathon/register'), {
+        idempotencyKey: 'closed-err-0001',
+      }),
+      3
+    ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
     expect(closedRes.status).toBe(422);
+
+    // Missing/short teamHeadDepartment
+    const deptRes = await attachMemberScreenshots(
+      attachValidSubmissionFields(request(app).post('/api/agentathon/register'), {
+        teamHeadDepartment: ' ',
+        idempotencyKey: 'dept-err-0001',
+      }),
+      3
+    ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+    expect(deptRes.status).toBe(422);
   });
 
   it('allows solo participant (1 member) when min_team_size is 1 and rejects > max_team_size', async () => {
@@ -261,40 +314,37 @@ describe('Submission API integration', () => {
       event: { min_team_size: 1, max_team_size: 4 },
     });
 
-    const soloRes = await attachValidSubmissionFields(
-      request(app).post('/api/agentathon/register'),
-      {
+    const soloRes = await attachMemberScreenshots(
+      attachValidSubmissionFields(request(app).post('/api/agentathon/register'), {
         teamMembers: JSON.stringify([]),
         teamLeadEmail: 'solo@example.com',
         idempotencyKey: 'solo-valid-0001',
-      }
-    )
-      .attach('paymentScreenshot', pngBuffer(), { filename: 'pay.png', contentType: 'image/png' })
-      .attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+      }),
+      1
+    ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
     expect(soloRes.status).toBe(201);
     expect(soloRes.body.data.teamId).toBe('AG101');
 
-    const tooManyRes = await attachValidSubmissionFields(
-      request(app).post('/api/agentathon/register'),
-      {
+    const tooManyRes = await attachMemberScreenshots(
+      attachValidSubmissionFields(request(app).post('/api/agentathon/register'), {
         teamMembers: JSON.stringify(['M2', 'M3', 'M4', 'M5']),
         teamLeadEmail: 'five@example.com',
         idempotencyKey: 'five-err-0001',
-      }
-    )
-      .attach('paymentScreenshot', pngBuffer(), { filename: 'pay.png', contentType: 'image/png' })
-      .attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+      }),
+      5
+    ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
     expect(tooManyRes.status).toBe(422);
   });
 
   it('cleans up uploaded private storage objects when the database transaction fails', async () => {
     const { app, state } = buildTestSubmissionApp({ failTransaction: true });
-    const res = await attachValidSubmissionFields(request(app).post('/api/agentathon/register'))
-      .attach('paymentScreenshot', pngBuffer(), { filename: 'pay.png', contentType: 'image/png' })
-      .attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+    const res = await attachMemberScreenshots(
+      attachValidSubmissionFields(request(app).post('/api/agentathon/register')),
+      3
+    ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
 
     expect(res.status).toBe(500);
-    expect(state.uploadedObjects).toHaveLength(2);
+    expect(state.uploadedObjects).toHaveLength(4);
     expect(state.deletedObjects).toEqual(state.uploadedObjects);
   });
 });

@@ -21,7 +21,7 @@ export const SubmissionSuccess: React.FC<SubmissionSuccessProps> = ({ result }) 
   };
 
   return (
-    <div className="border border-emerald-500/40 bg-[#0a0a0b] p-6 sm:p-8">
+    <div className="border border-emerald-500/40 bg-[#0b1118]/95 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.4)] sm:p-8">
       <div className="flex flex-col items-start gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-emerald-500/50 bg-emerald-950/40 text-emerald-400">
@@ -37,19 +37,19 @@ export const SubmissionSuccess: React.FC<SubmissionSuccessProps> = ({ result }) 
           </div>
         </div>
 
-        <div className="flex items-center gap-2 border border-[#dc2626]/60 bg-black px-4 py-2">
+        <div className="flex items-center gap-2 border border-gold-500/60 bg-[#060a0e] px-4 py-2">
           <div>
             <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-400">
               Generated Team ID
             </div>
-            <div className="font-heading text-2xl font-bold tracking-wider text-red-400">
+            <div className="font-heading text-2xl font-bold tracking-wider text-gold-400">
               {result.teamId}
             </div>
           </div>
           <button
             type="button"
             onClick={handleCopy}
-            className="ml-2 inline-flex items-center gap-1.5 border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-[#dc2626]"
+            className="ml-2 inline-flex items-center gap-1.5 border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-gold-400"
           >
             {copied ? (
               <>
@@ -73,7 +73,7 @@ export const SubmissionSuccess: React.FC<SubmissionSuccessProps> = ({ result }) 
         registered email address.
       </p>
 
-      <dl className="mt-6 grid grid-cols-1 gap-4 border border-white/15 bg-black p-5 sm:grid-cols-2">
+      <dl className="mt-6 grid grid-cols-1 gap-4 border border-white/15 bg-[#060a0e] p-5 sm:grid-cols-2">
         <div>
           <dt className="text-xs uppercase tracking-wider text-neutral-400">Team Name</dt>
           <dd className="mt-1 text-sm font-semibold text-white">{result.teamName}</dd>
@@ -105,7 +105,7 @@ export const SubmissionSuccess: React.FC<SubmissionSuccessProps> = ({ result }) 
       <div className="mt-6 flex justify-end">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 border border-white/20 bg-white px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-black transition-colors hover:border-[#dc2626] hover:bg-[#dc2626] hover:text-white"
+          className="inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-400 px-5 py-2.5 text-xs font-black uppercase tracking-wider text-[#060a0e] shadow-[0_10px_30px_rgba(220,174,38,0.22)] transition hover:from-gold-400 hover:to-gold-300"
         >
           <Home className="h-4 w-4" aria-hidden="true" />
           <span>Return to Homepage</span>

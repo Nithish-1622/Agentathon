@@ -121,6 +121,15 @@ export function createRegistrationSchema(optionalFields = {}) {
       .string({ required_error: 'College name is required' })
       .transform(stripControlChars)
       .pipe(z.string().min(2, 'College name must be at least 2 characters').max(200, 'College name is too long')),
+    teamHeadDepartment: z
+      .string({ required_error: 'Team head department is required' })
+      .transform(stripControlChars)
+      .pipe(
+        z
+          .string()
+          .min(2, 'Team head department must be at least 2 characters')
+          .max(150, 'Team head department is too long')
+      ),
     teamMembers: z
       .any()
       .transform(parseTeamMembersInput)
