@@ -1,0 +1,59 @@
+.prize-confetti {
+  position: absolute;
+  top: -3%;
+  width: 6px;
+  height: 14px;
+  border-radius: 1px;
+  background: #dcae26;
+  opacity: 0;
+  box-shadow: 0 0 12px rgba(239, 196, 68, 0.7);
+  animation-name: prize-confetti-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.prize-confetti:nth-child(3n) {
+  width: 5px;
+  height: 10px;
+  background: #b9921c;
+}
+
+.prize-confetti--white {
+  background: #fff;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.85);
+}
+
+.prize-confetti--wide {
+  width: 10px;
+  height: 6px;
+}
+
+@keyframes prize-confetti-fall {
+  0% {
+    top: -3%;
+    opacity: 0;
+    transform: translateX(0) rotate(0);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  82% {
+    opacity: 0.95;
+  }
+
+  100% {
+    top: 103%;
+    opacity: 0;
+    transform: translateX(var(--confetti-drift)) rotate(var(--confetti-rotation));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prize-confetti {
+    animation: none;
+    opacity: 0.75;
+    transform: none;
+  }
+}
