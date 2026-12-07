@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { AdminAuthProvider } from './components/agentathon-admin/AdminAuthContext';
+import { AdminProtectedRoute } from './components/agentathon-admin/AdminProtectedRoute';
 import { Navbar } from './components/common/Navbar';
 import { AnnouncementTicker } from './components/common/AnnouncementTicker';
 import { Footer } from './components/common/Footer';
@@ -16,7 +19,11 @@ import { PencilLoader } from './components/ui/loader-1';
 // Lazy loaded dynamic modules to keep the initial landing page bundle ultra-light and lightning fast
 const StudentDashboard = React.lazy(() => import('./components/student/StudentDashboard').then(m => ({ default: m.StudentDashboard })));
 const EvaluatorDashboard = React.lazy(() => import('./components/evaluator/EvaluatorDashboard').then(m => ({ default: m.EvaluatorDashboard })));
-const AdminDashboard = React.lazy(() => import('./components/admin/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
+const SubmissionPage = React.lazy(() => import('./components/submission/SubmissionPage'));
+const AdminLogin = React.lazy(() => import('./components/agentathon-admin/AdminLogin'));
+const AdminEntryRedirect = React.lazy(() => import('./components/agentathon-admin/AdminEntryRedirect'));
+const AdminDashboardPage = React.lazy(() => import('./components/agentathon-admin/AdminDashboard'));
+const TeamDetailsPage = React.lazy(() => import('./components/agentathon-admin/TeamDetails'));
 
 const PARTICIPANT_TESTIMONIALS = [
   {
@@ -63,9 +70,9 @@ const MainAppContent: React.FC = () => {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      const validTabs = ['home', 'about', 'sectors', 'problems-section', 'process', 'timeline', 'sponsors', 'faq', 'contact', 'pass', 'event-details', 'prizes', 'rules', 'student-portal', 'evaluator-portal', 'admin-portal', 'admin'];
+      const validTabs = ['home', 'about', 'sectors', 'problems-section', 'process', 'timeline', 'sponsors', 'faq', 'contact', 'pass', 'event-details', 'prizes', 'rules', 'student-portal', 'evaluator-portal'];
       if (validTabs.includes(hash)) {
-        const normalizedTab = hash === 'timeline' ? 'process' : hash === 'admin' ? 'admin-portal' : hash;
+        const normalizedTab = hash === 'timeline' ? 'process' : hash;
         setActiveTab(normalizedTab);
         if (normalizedTab === 'about') {
           setTimeout(() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }), 120);
@@ -259,9 +266,6 @@ const MainAppContent: React.FC = () => {
       case 'evaluator-portal':
         return <EvaluatorDashboard />;
 
-      case 'admin-portal':
-        return <AdminDashboard />;
-
       default:
         return null;
     }
@@ -310,9 +314,43 @@ const MainAppContent: React.FC = () => {
 
 export function App() {
   return (
-    <AuthProvider>
-      <MainAppContent />
-    </AuthProvider>
+    <BrowserRouter>
+      <AuthProvider>
+        <AdminAuthProvider>
+          <React.Suspense
+            fallback={
+              <div className="min-h-screen w-full bg-[#0a0a0b] flex flex-col items-center justify-center p-6 select-none">
+                <PencilLoader size={140} text="Loading AI Agentathon..." />
+              </div>
+            }
+          >
+            <Routes>
+              <Route path="/" element={<MainAppContent />} />
+              <Route path="/submission" element={<SubmissionPage />} />
+              <Route path="/api/agentathon/admin" element={<AdminEntryRedirect />} />
+              <Route path="/admin/login" element={<AdminLogin />} />
+              <Route
+                path="/admin/dashboard"
+                element={
+                  <AdminProtectedRoute>
+                    <AdminDashboardPage />
+                  </AdminProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin/teams/:id"
+                element={
+                  <AdminProtectedRoute>
+                    <TeamDetailsPage />
+                  </AdminProtectedRoute>
+                }
+              />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </React.Suspense>
+        </AdminAuthProvider>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
 

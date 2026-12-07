@@ -1,0 +1,140 @@
+{
+  "info": {
+    "name": "Agentathon Full-Stack API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/agentathon" },
+    { "key": "csrfToken", "value": "" },
+    { "key": "teamUuid", "value": "" },
+    { "key": "emailLogId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Public",
+      "item": [
+        { "name": "Get Event Config", "request": { "method": "GET", "url": "{{baseUrl}}/config" } },
+        { "name": "Get Problem Statements", "request": { "method": "GET", "url": "{{baseUrl}}/problem-statements" } },
+        {
+          "name": "Register Team & Project",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/register",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "teamName", "value": "Agent Builders", "type": "text" },
+                { "key": "teamLeadName", "value": "Aarav Kumar", "type": "text" },
+                { "key": "teamLeadEmail", "value": "aarav@example.com", "type": "text" },
+                { "key": "teamLeadPhone", "value": "9876543210", "type": "text" },
+                { "key": "alternateMobileNumber", "value": "9123456780", "type": "text" },
+                { "key": "collegeName", "value": "Sri Eshwar College of Engineering", "type": "text" },
+                { "key": "teamHeadDepartment", "value": "Computer Science and Engineering", "type": "text" },
+                { "key": "teamMembers", "value": "[\"Priya S\", \"Karthik R\"]", "type": "text" },
+                { "key": "problemStatementId", "value": "21111111-1111-4111-8111-111111111101", "type": "text" },
+                { "key": "projectName", "value": "AutoAllocator AI", "type": "text" },
+                { "key": "projectSummary", "value": "Autonomous multi-agent engine matching students to optimal internships with transparent skill gap analysis.", "type": "text" },
+                { "key": "githubRepoUrl", "value": "https://github.com/agentathon/demo-repo", "type": "text" },
+                { "key": "demoVideoUrl", "value": "https://drive.google.com/file/d/example/view", "type": "text" },
+                { "key": "liveDemoUrl", "value": "https://demo.example.com", "type": "text" },
+                { "key": "idempotencyKey", "value": "postman-sample-key-001", "type": "text" },
+                { "key": "paymentScreenshots", "type": "file", "src": [], "description": "Upload one payment screenshot per team member (Lead + members)" },
+                { "key": "projectPpt", "type": "file", "src": [] }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Auth",
+      "item": [
+        { "name": "Hidden Admin Entry", "request": { "method": "GET", "url": "{{baseUrl}}/admin" } },
+        {
+          "name": "Admin Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/admin/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"YourAdminPassword\"\n}" }
+          }
+        },
+        { "name": "Admin Refresh", "request": { "method": "POST", "url": "{{baseUrl}}/admin/refresh" } },
+        { "name": "Admin Me", "request": { "method": "GET", "url": "{{baseUrl}}/admin/me" } },
+        {
+          "name": "Admin Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/admin/logout",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Management",
+      "item": [
+        { "name": "Dashboard Stats", "request": { "method": "GET", "url": "{{baseUrl}}/admin/dashboard" } },
+        { "name": "List Teams", "request": { "method": "GET", "url": "{{baseUrl}}/admin/teams?page=1&limit=15" } },
+        { "name": "Export Teams CSV", "request": { "method": "GET", "url": "{{baseUrl}}/admin/teams/export" } },
+        { "name": "Get Team Details", "request": { "method": "GET", "url": "{{baseUrl}}/admin/teams/{{teamUuid}}" } },
+        { "name": "Get Signed Team Files", "request": { "method": "GET", "url": "{{baseUrl}}/admin/teams/{{teamUuid}}/files" } },
+        {
+          "name": "Verify Payment",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/teams/{{teamUuid}}/payment/verify",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" }
+          }
+        },
+        {
+          "name": "Invalidate Payment",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/teams/{{teamUuid}}/payment/invalidate",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" }
+          }
+        },
+        {
+          "name": "Approve Team",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/teams/{{teamUuid}}/approve",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" }
+          }
+        },
+        {
+          "name": "Reject Team",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/teams/{{teamUuid}}/reject",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"rejectionReason\": \"Submitted payment proof could not be verified.\"\n}" }
+          }
+        },
+        {
+          "name": "Update Internal Notes",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/teams/{{teamUuid}}/notes",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"adminNotes\": \"Checked screenshot timestamp and transaction ID.\"\n}" }
+          }
+        },
+        { "name": "List Email Logs", "request": { "method": "GET", "url": "{{baseUrl}}/admin/emails" } },
+        {
+          "name": "Retry Email",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/admin/emails/{{emailLogId}}/retry",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }]
+          }
+        },
+        { "name": "List Audit Logs", "request": { "method": "GET", "url": "{{baseUrl}}/admin/audit-logs" } }
+      ]
+    }
+  ]
+}

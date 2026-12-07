@@ -756,3 +756,18 @@ h1, h1 * {
     scroll-behavior: auto !important;
   }
 }
+
+/* Scoped professional font family for Admin pages only (no size changes) */
+.admin-professional-font,
+.admin-professional-font *:not(.material-symbols-outlined),
+.admin-professional-font h1,
+.admin-professional-font h2,
+.admin-professional-font h3,
+.admin-professional-font h4,
+.admin-professional-font h5,
+.admin-professional-font h6,
+.admin-professional-font .font-heading,
+.admin-professional-font .font-serif {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
