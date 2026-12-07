@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Flame } from '@/components/ui/google-material-icons';
+import { Flame } from 'lucide-react';
 import { apiClient } from '../../api/client';
 import type { Announcement } from '../../types';
 

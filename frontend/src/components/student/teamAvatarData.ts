@@ -1,11 +1,11 @@
-const boy1 = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&h=240&fit=crop&crop=faces';
-const boy2 = 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&h=240&fit=crop&crop=faces';
-const boy3 = 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=240&h=240&fit=crop&crop=faces';
-const boy4 = 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=240&h=240&fit=crop&crop=faces';
-const girl1 = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=240&h=240&fit=crop&crop=faces';
-const girl2 = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&h=240&fit=crop&crop=faces';
-const girl3 = 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=240&h=240&fit=crop&crop=faces';
-const girl4 = 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=240&h=240&fit=crop&crop=faces';
+import boy1 from '@/assets/team-avatars/Boy1.jpg';
+import boy2 from '@/assets/team-avatars/Boy2.jpg';
+import boy3 from '@/assets/team-avatars/Boy3.jpg';
+import boy4 from '@/assets/team-avatars/Boy4.jpg';
+import girl1 from '@/assets/team-avatars/Girl1.jpg';
+import girl2 from '@/assets/team-avatars/Girl2.jpg';
+import girl3 from '@/assets/team-avatars/Girl3.jpg';
+import girl4 from '@/assets/team-avatars/Girl4.jpg';
 
 export type TeamAvatarId = 'initial' | 'Boy1' | 'Boy2' | 'Boy3' | 'Boy4' | 'Girl1' | 'Girl2' | 'Girl3' | 'Girl4';
 

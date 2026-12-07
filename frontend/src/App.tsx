@@ -217,7 +217,7 @@ const MainAppContent: React.FC = () => {
 
   if (isAuthLoading) {
     return (
-      <div className="min-h-screen w-full bg-[#0a0a0b] flex flex-col items-center justify-center p-6 select-none">
+      <div className="min-h-screen w-full bg-[#04090f] flex flex-col items-center justify-center p-6 select-none">
         <PencilLoader size={180} text="Entering AI Agentathon..." />
       </div>
     );
@@ -240,7 +240,6 @@ const MainAppContent: React.FC = () => {
       case 'pass':
         return (
           <>
-            <HeroSection />
             <AgentathonDetailsSection />
             <ContactSection />
             <ParticipantPassSection />
@@ -264,26 +263,26 @@ const MainAppContent: React.FC = () => {
         return <AdminDashboard />;
 
       default:
-        return (
-          <HeroSection />
-        );
+        return null;
     }
   };
 
+  const siteNavigation = (
+    <>
+      <AnnouncementTicker />
+      <Navbar activeTab={activeTab} setActiveTab={handleTabChange} />
+    </>
+  );
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#000000] text-white font-sans selection:bg-[#dcae26] selection:text-white relative">
-      {/* Static black-and-gold atmospheric background */}
+    <div className="min-h-screen flex flex-col bg-[#04090f] text-white font-sans selection:bg-[#dcae26] selection:text-white relative">
+      {/* Static Black + gold Gold Atmospheric Background */}
       <div
         aria-hidden="true"
-        className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_80%_60%_at_15%_15%,rgba(220,174,38,0.12),transparent_65%),radial-gradient(ellipse_75%_60%_at_85%_85%,rgba(185,146,28,0.1),transparent_65%)]"
+        className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_80%_60%_at_15%_15%,rgba(220, 174, 38, 0.12),transparent_65%),radial-gradient(ellipse_75%_60%_at_85%_85%,rgba(185, 146, 28, 0.1),transparent_65%)]"
       />
 
-      <AnnouncementTicker />
-
-      <Navbar
-        activeTab={activeTab}
-        setActiveTab={handleTabChange}
-      />
+      {activeTab.endsWith('-portal') ? siteNavigation : <HeroSection navigation={siteNavigation} />}
 
       <main className="flex-grow relative z-10">
         <React.Suspense

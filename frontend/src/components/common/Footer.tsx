@@ -8,8 +8,9 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
   return (
-    <footer className="bg-black text-neutral-300 pt-16 pb-8 border-t border-gold-900/40 relative z-10">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <>
+      <footer className="bg-black text-neutral-300 pt-16 pb-8 border-t border-gold-900/40 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* 4-Column Clean Layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-12">
@@ -162,7 +163,102 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
           </p>
         </div>
 
-      </div>
-    </footer>
+        </div>
+      </footer>
+
+      <footer
+        aria-label="AI Agentathon event information"
+        className="relative isolate overflow-hidden border-t border-gold-500/20 bg-[#080807] text-neutral-300"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(220,174,38,0.12),transparent_62%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/3 top-0 h-px w-1/3 bg-gradient-to-r from-transparent via-gold-300 to-transparent shadow-[0_0_16px_rgba(234,179,8,0.65)]"
+        />
+
+        <div className="relative mx-auto max-w-7xl px-6 py-12 sm:px-8 lg:px-12 lg:py-16">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1.15fr_1.15fr] lg:gap-12">
+            <div className="space-y-4">
+              <img
+                src="/images/agentathon-gold-logo.png"
+                alt="AI Agentathon"
+                className="h-10 w-auto object-contain"
+              />
+              <p className="max-w-sm text-sm leading-6 text-neutral-400">
+                An inter-college AI hackathon hosted by Sri Eshwar College of Engineering, bringing builders together to create agents for real-world challenges.
+              </p>
+              <p className="text-sm font-semibold text-white">
+                January 28, 2027 <span className="text-gold-400">·</span> Coimbatore, Tamil Nadu
+              </p>
+            </div>
+
+            <nav aria-label="Explore Agentathon">
+              <h4 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">Explore</h4>
+              <ul className="space-y-3 text-sm text-neutral-400">
+                {[
+                  ['Hackathon Overview', 'event-details'],
+                  ['Problem Statements', 'problems-section'],
+                  ['Participant Pass', 'pass'],
+                  ['FAQs', 'faq'],
+                  ['Meet the Crew', 'contact'],
+                ].map(([label, tab]) => (
+                  <li key={tab}>
+                    <button
+                      onClick={() => setActiveTab(tab)}
+                      className="cursor-pointer transition-colors hover:text-gold-300"
+                    >
+                      {label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div>
+              <h4 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">Registration &amp; Support</h4>
+              <p className="mb-3 text-xs font-bold uppercase tracking-wide text-gold-400">Student coordinators</p>
+              <ul className="space-y-3">
+                {STUDENT_COORDINATORS.map(({ name, phone }) => (
+                  <li key={phone} className="text-sm">
+                    <span className="block font-semibold text-white">{name}</span>
+                    <a
+                      href={`tel:${phone.replace(/\s/g, '')}`}
+                      className="mt-0.5 inline-block text-neutral-400 transition-colors hover:text-gold-300"
+                    >
+                      {phone}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">Venue &amp; Event</h4>
+              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-gold-400">Venue</p>
+              <a
+                href="https://sece.ac.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-white transition-colors hover:text-gold-300"
+              >
+                Sri Eshwar College of Engineering
+              </a>
+              <p className="mt-1 text-sm leading-6 text-neutral-400">
+                Coimbatore, Tamil Nadu, India
+              </p>
+              <p className="mt-5 text-xs font-bold uppercase tracking-wide text-gold-400">Event hours</p>
+              <p className="mt-2 text-sm text-neutral-400">9:30 AM–5:00 PM · January 28, 2027</p>
+            </div>
+          </div>
+
+          <div className="mt-10 border-t border-white/10 pt-5 text-center text-xs tracking-wide text-neutral-500">
+            AI AGENTATHON <span className="px-1 text-gold-500">·</span> BUILD WHAT&apos;S NEXT
+          </div>
+        </div>
+      </footer>
+    </>
   );
 };

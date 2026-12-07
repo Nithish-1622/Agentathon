@@ -6,8 +6,8 @@ import * as React from "react"
  * Engraved Ticket — a die-cut poster ticket with a heavy condensed headline
  * that breathes.
  *
- * Two prints of the same stub: `paper` is an engraving on white stock with gold
- * ink spattered across it, `gold` is a mirrored gold ornament plate on black
+ * Two prints of the same stub: `paper` is an engraving on white stock with red
+ * ink spattered across it, `crimson` is a mirrored red ornament plate on black
  * with the word knocked out in white.
  *
  * Nothing is loaded. The engraving is traced from a flow field, the ornament is
@@ -19,7 +19,7 @@ import * as React from "react"
  * exhale, tap to re-spray the ink. Left alone it breathes on a slow rhythm.
  */
 
-export type TicketVariant = "paper" | "gold"
+export type TicketVariant = "paper" | "crimson"
 
 /** Seconds of inhale, hold, exhale, rest. */
 export type Rhythm = [number, number, number, number]
@@ -46,17 +46,17 @@ export type EngravedTicketProps = {
   phases?: [string, string, string, string]
   /** Breathe on its own when nobody is holding it. */
   breathe?: boolean
-  /** Number of ink spatters. Defaults to 5 on paper, 0 on gold. */
+  /** Number of ink spatters. Defaults to 5 on paper, 0 on crimson. */
   splats?: number
   /** Seeds the engraving, the ornament and the first spray. */
   seed?: number
-  /** The gold. */
+  /** The red. */
   accent?: string
   /** Line colour of the engraving; the headline on paper. */
   ink?: string
   /** The stock. */
   ground?: string
-  /** Headline colour on gold. */
+  /** Headline colour on crimson. */
   type?: string
   /** Largest tilt in degrees. 0 holds it flat. */
   tilt?: number
@@ -278,8 +278,8 @@ export const layoutWord = (word: string): { glyphs: { ch: string; x: number; w: 
 }
 // #endregion
 
-const PAPER = { accent: "#e2b01b", ink: "#161512", ground: "#ece9e3", type: "#161512" }
-const gold = { accent: "#d9aa1c", ink: "#d9aa1c", ground: "#0e0b0b", type: "#f1eee8" }
+const PAPER = { accent: "#e2261b", ink: "#161412", ground: "#ece9e3", type: "#161412" }
+const CRIMSON = { accent: "#d9241c", ink: "#d9241c", ground: "#0e0b0b", type: "#f1eee8" }
 
 const DEFAULT_BODY =
   "To breathe is the first thing a body learns and the last thing it forgets. Air in, air out: " +
@@ -336,14 +336,14 @@ const LAYOUT: Record<TicketVariant, Layout> = {
     align: "right",
     body: [470, 316, 672],
   },
-  gold: {
-    tag: [150, 50],
-    bar: [450, 50, 300, 14],
+  crimson: {
+    tag: [300, 50],
+    bar: [548, 50, 150, 14],
     quote: [884, 50],
     notes: [884, 68],
     word: [230, 132, 740, 186],
     align: "center",
-    body: [290, 354, 620],
+    body: [290, 332, 620],
   },
 }
 
@@ -477,7 +477,7 @@ const grain = (): HTMLCanvasElement => {
   return c
 }
 
-/** A blob with a ragged, brushy edge — the gold figures under the engraving. */
+/** A blob with a ragged, brushy edge — the red figures under the engraving. */
 const blob = (ctx: Ctx, rnd: () => number, cx: number, cy: number, rx: number, ry: number, rot: number): Path2D => {
   const n = 64
   const ph = [rnd() * 6.28, rnd() * 6.28, rnd() * 6.28]
@@ -512,7 +512,7 @@ const drawPaper = (ctx: Ctx, seed: number, pal: typeof PAPER) => {
   ctx.fillStyle = pal.ground
   ctx.fillRect(-60, -60, VIEW_W + 120, VIEW_H + 120)
 
-  // gold figures, printed first so the line work runs over them.
+  // Red figures, printed first so the line work runs over them.
   ctx.fillStyle = pal.accent
   const figs: { path: Path2D; cx: number; cy: number; r: number }[] = []
   const nf = 3 + Math.floor(rnd() * 2)
@@ -593,7 +593,7 @@ const drawPaper = (ctx: Ctx, seed: number, pal: typeof PAPER) => {
     ctx.lineWidth = Math.max(0.25, b / 6)
     ctx.stroke(bins[b])
   }
-  // Model the figures: dense line work on their shadow side only, so the gold
+  // Model the figures: dense line work on their shadow side only, so the red
   // turns into form instead of a flat cut-out.
   for (const fig of figs) {
     ctx.save()
@@ -634,7 +634,7 @@ const drawPaper = (ctx: Ctx, seed: number, pal: typeof PAPER) => {
     ctx.stroke()
   }
   ctx.globalAlpha = 1
-  // Ink specks, and a few flecks of the gold where it bled off the figures.
+  // Ink specks, and a few flecks of the red where it bled off the figures.
   for (let i = 0; i < 220; i++) {
     const x = rnd() * 900
     const y = rnd() * VIEW_H
@@ -653,16 +653,16 @@ type Orn = (ctx: Ctx) => void
  * composed on the left half and printed again mirrored — which is how a
  * grotesque panel is actually cut, and why it reads as one at a glance.
  */
-const drawCrimson = (ctx: Ctx, seed: number, pal: typeof gold) => {
+const drawCrimson = (ctx: Ctx, seed: number, pal: typeof CRIMSON) => {
   const rnd = mulberry32(seed)
-  const gold = pal.accent
+  const red = pal.accent
   const dark = pal.ground
 
   ctx.fillStyle = dark
   ctx.fillRect(-60, -60, VIEW_W + 120, VIEW_H + 120)
 
   // Engraved ground: a fine diagonal rule under everything.
-  ctx.strokeStyle = gold
+  ctx.strokeStyle = red
   ctx.globalAlpha = 0.16
   ctx.lineWidth = 0.7
   ctx.beginPath()
@@ -698,10 +698,10 @@ const drawCrimson = (ctx: Ctx, seed: number, pal: typeof gold) => {
     p.moveTo(0, 0)
     p.bezierCurveTo(len * 0.25, -wid, len * 0.75, -wid * 0.9, len, 0)
     p.bezierCurveTo(len * 0.7, wid * 0.55, len * 0.3, wid * 0.8, 0, 0)
-    ctx.fillStyle = gold
+    ctx.fillStyle = red
     ctx.fill(p)
     hatch(p, 0.9, 2.6, wid * 0.2)
-    // The midrib, cut back out of the gold.
+    // The midrib, cut back out of the red.
     ctx.strokeStyle = dark
     ctx.lineWidth = 0.9
     ctx.beginPath()
@@ -721,7 +721,7 @@ const drawCrimson = (ctx: Ctx, seed: number, pal: typeof gold) => {
       const r = R * Math.exp(-2.1 * t)
       pts.push([cx + Math.cos(th) * r, cy + Math.sin(th) * r, th, r])
     }
-    c.strokeStyle = gold
+    c.strokeStyle = red
     c.lineCap = "round"
     for (let i = 0; i < n; i++) {
       c.lineWidth = 1.2 + 8 * Math.pow(1 - i / n, 1.4)
@@ -738,7 +738,7 @@ const drawCrimson = (ctx: Ctx, seed: number, pal: typeof gold) => {
     }
     // The eye of the volute.
     const e = pts[n]
-    c.fillStyle = gold
+    c.fillStyle = red
     c.beginPath()
     c.arc(e[0], e[1], 4, 0, Math.PI * 2)
     c.fill()
@@ -752,18 +752,18 @@ const drawCrimson = (ctx: Ctx, seed: number, pal: typeof gold) => {
     c.beginPath()
     c.arc(cx, cy, r * 0.3, 0, Math.PI * 2)
     c.fill()
-    c.strokeStyle = gold
+    c.strokeStyle = red
     c.lineWidth = 2
     c.stroke()
-    c.fillStyle = gold
+    c.fillStyle = red
     c.beginPath()
     c.arc(cx, cy, r * 0.13, 0, Math.PI * 2)
     c.fill()
   }
 
   const candelabrum = (x: number): Orn => (c) => {
-    c.strokeStyle = gold
-    c.fillStyle = gold
+    c.strokeStyle = red
+    c.fillStyle = red
     c.lineWidth = 3
     c.beginPath()
     c.moveTo(x, 18)
@@ -786,7 +786,7 @@ const drawCrimson = (ctx: Ctx, seed: number, pal: typeof gold) => {
   const vine = (x0: number, y0: number, x1: number, y1: number, bend: number): Orn => (c) => {
     const mx = (x0 + x1) / 2 + bend
     const my = (y0 + y1) / 2 - bend * 0.6
-    c.strokeStyle = gold
+    c.strokeStyle = red
     c.lineWidth = 2.4
     c.beginPath()
     c.moveTo(x0, y0)
@@ -854,14 +854,14 @@ const drawPlate = (canvas: HTMLCanvasElement, variant: TicketVariant, seed: numb
   canvas.width = Math.round(w * dpr)
   canvas.height = Math.round(h * dpr)
   ctx.setTransform((w * dpr) / VIEW_W, 0, 0, (h * dpr) / VIEW_H, 0, 0)
-  if (variant === "gold") drawCrimson(ctx, seed, pal)
+  if (variant === "crimson") drawCrimson(ctx, seed, pal)
   else drawPaper(ctx, seed, pal)
   // Grain over everything: the print is on stock, not on a screen.
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
   const pat = ctx.createPattern(grain(), "repeat")
   if (pat) {
-    ctx.globalCompositeOperation = variant === "gold" ? "screen" : "multiply"
-    ctx.globalAlpha = variant === "gold" ? 0.07 : 0.12
+    ctx.globalCompositeOperation = variant === "crimson" ? "screen" : "multiply"
+    ctx.globalAlpha = variant === "crimson" ? 0.07 : 0.12
     ctx.fillStyle = pat
     ctx.fillRect(0, 0, w, h)
     ctx.globalCompositeOperation = "source-over"
@@ -881,12 +881,14 @@ const CSS =
 export default function EngravedTicket({
   word = "Breathe",
   variant = "paper",
-  tagline = "No rights reserved",
+ tagline = "No rights reserved",
   quote = "“Just stay calm”",
   body = DEFAULT_BODY,
   notes = DEFAULT_NOTES,
+  code,
   dot = 1,
   rhythm = [4, 2, 6, 1],
+  phases = ["Inhale", "Hold", "Exhale", "Rest"],
   breathe = true,
   splats,
   seed = 7,
@@ -899,10 +901,10 @@ export default function EngravedTicket({
   onBreath,
   className = "",
 }: EngravedTicketProps) {
-  const base = variant === "gold" ? gold : PAPER
+  const base = variant === "crimson" ? CRIMSON : PAPER
   const pal = {
     accent: accent || base.accent,
-    ink: ink || (variant === "gold" ? accent || base.ink : base.ink),
+    ink: ink || (variant === "crimson" ? accent || base.ink : base.ink),
     ground: ground || base.ground,
     type: type || (variant === "paper" ? ink || base.type : base.type),
   }
@@ -914,24 +916,27 @@ export default function EngravedTicket({
   const artRef = React.useRef<HTMLCanvasElement>(null)
   const inkRef = React.useRef<SVGSVGElement>(null)
   const typeRef = React.useRef<HTMLDivElement>(null)
-  const brandRef = React.useRef<HTMLDivElement>(null)
   const glareRef = React.useRef<HTMLDivElement>(null)
   const letterRefs = React.useRef<(SVGGElement | null)[]>([])
   const shadowRefs = React.useRef<(SVGGElement | null)[]>([])
   const dotRef = React.useRef<SVGRectElement>(null)
   const dotShadowRef = React.useRef<SVGRectElement>(null)
+  const barRefs = React.useRef<(SVGRectElement | null)[]>([])
+  const phaseRef = React.useRef<HTMLSpanElement>(null)
+  const countRef = React.useRef<HTMLSpanElement>(null)
 
   const [spray, setSpray] = React.useState(0)
   const [holding, setHolding] = React.useState(false)
 
   const layout = React.useMemo(() => layoutWord(word), [word])
   const paths = React.useMemo(() => layout.glyphs.map((g) => glyphPath(g.ch)), [layout])
+  const bars = React.useMemo(() => barcode(code || word + "-" + seed, L.bar[2]), [code, word, seed, L.bar])
   const splatCount = splats ?? (variant === "paper" ? 5 : 0)
   const marks = React.useMemo(() => makeSplats(seed + spray, splatCount, variant), [seed, spray, splatCount, variant])
 
   // Everything the frame loop reads, kept current without restarting it.
-  const live = React.useRef({ rhythm, breathe, tilt, onBreath, n: layout.glyphs.length, dot })
-  live.current = { rhythm, breathe, tilt, onBreath, n: layout.glyphs.length, dot }
+  const live = React.useRef({ rhythm, phases, breathe, tilt, onBreath, n: layout.glyphs.length, dot, bars: bars.length, pal })
+  live.current = { rhythm, phases, breathe, tilt, onBreath, n: layout.glyphs.length, dot, bars: bars.length, pal }
 
   const input = React.useRef({
     holding: false,
@@ -986,6 +991,8 @@ export default function EngravedTicket({
     let value = 0
     let cycle = 0
     let count = 0
+    let lit = -1
+    let label = ""
     let vx = 0
     let vy = 0
     let written = -1
@@ -1008,6 +1015,7 @@ export default function EngravedTicket({
 
     const completed = () => {
       count++
+      if (countRef.current) countRef.current.textContent = "Nº " + String(count).padStart(3, "0")
       const cb = live.current.onBreath
       if (cb) cb(count)
     }
@@ -1018,13 +1026,19 @@ export default function EngravedTicket({
       last = now
       const cfg = live.current
       const inp = input.current
+      let phase = 3
+      let left = 0
 
       if (inp.holding && !manual) manual = true
       if (manual) {
         if (inp.holding) {
           value = Math.min(1, value + dt / Math.max(0.5, cfg.rhythm[0]))
+          phase = value >= 1 ? 1 : 0
+          left = (1 - value) * cfg.rhythm[0]
         } else {
           value = Math.max(0, value - dt / Math.max(0.5, cfg.rhythm[2]))
+          phase = 2
+          left = value * cfg.rhythm[2]
           if (value <= 0) {
             manual = false
             t0 = now
@@ -1039,6 +1053,8 @@ export default function EngravedTicket({
           completed()
         }
         value = b.value
+        phase = b.phase
+        left = b.left
       } else {
         value = 0
         t0 = now
@@ -1062,6 +1078,23 @@ export default function EngravedTicket({
         const dy = String(100 - 100 * dotScale - DOT_GAP - DOT)
         if (dotRef.current) dotRef.current.setAttribute("y", dy)
         if (dotShadowRef.current) dotShadowRef.current.setAttribute("y", dy)
+        // The barcode doubles as the breath meter.
+        const on = Math.round(shown * cfg.bars)
+        if (on !== lit) {
+          lit = on
+          for (let i = 0; i < barRefs.current.length; i++) {
+            const bar = barRefs.current[i]
+            if (bar) bar.setAttribute("fill", i < on ? cfg.pal.accent : "currentColor")
+          }
+        }
+      }
+      const text =
+        !manual && (!cfg.breathe || reduced)
+          ? "Hold to breathe"
+          : cfg.phases[phase] + " · " + Math.max(1, Math.ceil(left - 1e-3))
+      if (text !== label && phaseRef.current) {
+        label = text
+        phaseRef.current.textContent = text
       }
 
       // Tilt, parallax and glare ease toward the pointer.
@@ -1084,15 +1117,6 @@ export default function EngravedTicket({
         typeEl.style.setProperty("--et-mx", (vx * 4).toFixed(3))
         typeEl.style.setProperty("--et-my", (vy * 3).toFixed(3))
         typeEl.style.transform = "translate3d(" + (vx * 3 * unit).toFixed(2) + "px," + (vy * 2 * unit).toFixed(2) + "px,0)"
-      }
-      const brand = brandRef.current
-      if (brand) {
-        brand.style.transform =
-          "perspective(260px) rotateX(" +
-          ((shown - 0.5) * -12 - vy * 4).toFixed(2) +
-          "deg) rotateY(" +
-          (vx * 7).toFixed(2) +
-          "deg)"
       }
       const glare = glareRef.current
       if (glare) {
@@ -1180,7 +1204,7 @@ export default function EngravedTicket({
     lineHeight: 1.08,
     whiteSpace: "pre-line",
   }
-  const textColor = variant === "gold" ? pal.type : pal.ink
+  const textColor = variant === "crimson" ? pal.type : pal.ink
 
   const wordSvg = (fill: string, shadow: boolean) => (
     <svg
@@ -1193,12 +1217,12 @@ export default function EngravedTicket({
         height: "100%",
         overflow: "visible",
         maxWidth: "none",
-        // The gold plate sits a hair off the white, and slips further as the
+        // The red plate sits a hair off the white, and slips further as the
         // ticket tilts — misregistration, which is what makes it read as print.
         transform: shadow
           ? "translate(calc(0.3cqw - var(--et-mx, 0) * 0.25cqw), calc(0.22cqw - var(--et-my, 0) * 0.25cqw))"
           : undefined,
-        mixBlendMode: shadow ? (variant === "gold" ? "screen" : "multiply") : undefined,
+        mixBlendMode: shadow ? (variant === "crimson" ? "screen" : "multiply") : undefined,
         opacity: shadow ? 0.9 : 1,
       }}
     >
@@ -1338,22 +1362,37 @@ export default function EngravedTicket({
             </div>
 
             <div
-              ref={brandRef}
-              aria-label="AI Agentathon"
-              className="absolute whitespace-nowrap text-center text-white"
-              style={{
-                left: px(L.bar[0]),
-                top: py(L.bar[1]),
-                width: px(L.bar[2]),
-                fontFamily: "'BBH Bartle', " + FONT,
-                fontSize: cq(8.5),
-                lineHeight: 1.1,
-                letterSpacing: "0.1em",
-                transformOrigin: "center",
-                willChange: "transform",
-              }}
+              className="absolute"
+              style={{ left: px(L.bar[0]), top: py(L.bar[1]), width: px(L.bar[2]) }}
             >
-              AI AGENTATHON
+              <svg
+                aria-hidden="true"
+                viewBox={"0 0 " + L.bar[2] + " " + L.bar[3]}
+                preserveAspectRatio="none"
+                className="block"
+                style={{ width: "100%", height: "auto", aspectRatio: L.bar[2] + " / " + L.bar[3], maxWidth: "none" }}
+              >
+                {bars.map((b, i) => (
+                  <rect
+                    key={i}
+                    ref={(el) => { barRefs.current[i] = el }}
+                    x={b.x}
+                    y={0}
+                    width={b.w}
+                    height={L.bar[3]}
+                    fill="currentColor"
+                  />
+                ))}
+              </svg>
+              <div
+                className="flex justify-between"
+                style={{ ...small, fontSize: cq(5.6), marginTop: cq(3), letterSpacing: "0.12em" }}
+              >
+                <span ref={phaseRef} aria-live="off">
+                  {phases[0]}
+                </span>
+                <span ref={countRef}>{"Nº 000"}</span>
+              </div>
             </div>
 
             <div
@@ -1373,7 +1412,7 @@ export default function EngravedTicket({
                   fontSize: cq(5.2),
                   fontWeight: 600,
                   opacity: 0.85,
-                  maxWidth: px(variant === "gold" ? 150 : 108),
+                  maxWidth: px(variant === "crimson" ? 150 : 108),
                 }}
               >
                 {notes}
@@ -1384,8 +1423,8 @@ export default function EngravedTicket({
               className="absolute"
               style={{ left: px(boxX), top: py(wy), width: px(boxW), height: py(wh) }}
             >
-              {variant === "gold" ? wordSvg(pal.accent, true) : null}
-              {wordSvg(variant === "gold" ? pal.type : pal.ink, false)}
+              {variant === "crimson" ? wordSvg(pal.accent, true) : null}
+              {wordSvg(variant === "crimson" ? pal.type : pal.ink, false)}
               <span className="sr-only">{word}</span>
             </div>
 
@@ -1397,7 +1436,7 @@ export default function EngravedTicket({
                 left: px(L.body[0]),
                 top: py(L.body[1]),
                 width: px(L.body[2]),
-                fontSize: cq(8),
+                fontSize: cq(7),
                 fontWeight: 600,
                 lineHeight: 1.22,
                 textAlign: "justify",
@@ -1416,7 +1455,7 @@ export default function EngravedTicket({
             style={{
               opacity: 0,
               transition: "opacity 300ms",
-              mixBlendMode: variant === "gold" ? "soft-light" : "overlay",
+              mixBlendMode: variant === "crimson" ? "soft-light" : "overlay",
             }}
           />
         </div>
@@ -1429,7 +1468,7 @@ export default function EngravedTicket({
           className="pointer-events-none absolute inset-0"
           style={{ width: "100%", height: "100%", maxWidth: "none", overflow: "visible" }}
         >
-          {variant === "gold" ? (
+          {variant === "crimson" ? (
             <>
               <path d={ticketPath(VIEW_W, VIEW_H, TICKET_R, 9)} fill="none" stroke={pal.accent} strokeWidth={3.2} />
               <path d={ticketPath(VIEW_W, VIEW_H, TICKET_R, 17)} fill="none" stroke={pal.accent} strokeWidth={0.9} />
