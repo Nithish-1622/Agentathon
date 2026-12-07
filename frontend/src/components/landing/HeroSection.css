@@ -63,10 +63,23 @@
 @media (max-width: 680px) and (orientation: portrait) {
   .orb-hero { padding-inline: 5%; min-height: max(45rem,100svh); }
   .orb-hero__navigation { margin-inline: -5.56%; }
-  .orb-hero__copy { align-self: start; width: 78%; padding-top: 5svh; }
+  .orb-hero__copy { align-self: start; width: 88%; max-width: 28rem; padding-top: 5svh; }
   .orb-hero__background { width: 136%; height: 42%; top: auto; bottom: 8%; right: -15%; transform: none; object-fit: cover; }
   .orb-hero::before { background: linear-gradient(0deg,#060a0e 3%,transparent 22%,transparent 47%,#060a0e 59%); }
-  .orb-hero__countdown { --countdown-size: clamp(1.2rem, 5.8vw, 1.75rem); margin-top: 1rem; }
+  .orb-hero__countdown {
+    --countdown-size: clamp(1.2rem, 5.8vw, 1.75rem);
+    margin-top: 1rem;
+    width: 100%;
+  }
+  .orb-hero__countdown .relative.inline-grid {
+    width: 100%;
+    column-gap: clamp(0.15rem, 1vw, 0.3rem) !important;
+  }
+  .orb-hero__countdown [data-vc-label] {
+    padding-left: 0 !important;
+    font-size: clamp(7px, 2.2vw, 8px) !important;
+    letter-spacing: 0.05em !important;
+  }
   .orb-hero__facts { display: grid; grid-template-columns: 1fr auto; gap: .5rem; }
   .orb-hero__facts > span::before { display: none; }
 }

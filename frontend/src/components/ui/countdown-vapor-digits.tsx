@@ -569,6 +569,7 @@ export function VaporCountdown({
         labels.map((label) => (
           <span
             key={label}
+            data-vc-label
             className="text-center font-mono text-[9px] md:text-[10px] tracking-[0.25em] pl-[0.25em] text-current font-black"
           >
             {revealDigits ? <ParticleTitle text={label} /> : label}

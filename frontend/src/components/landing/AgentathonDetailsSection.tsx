@@ -198,7 +198,7 @@ export const AgentathonDetailsSection: React.FC = () => {
     <section id="problems-section" className="scroll-mt-24 border-t border-white/10 bg-[#060a0e] py-20">
       <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
         <h2
-          className="text-center text-3xl uppercase tracking-wide text-white sm:text-5xl"
+          className="text-center text-[clamp(1.25rem,6.5vw,3rem)] uppercase tracking-wide text-white sm:text-5xl"
           style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
         >
           PROBLEM STATEMENTS
@@ -213,7 +213,7 @@ export const AgentathonDetailsSection: React.FC = () => {
       </div>
 
       {/* Track Filter Pills */}
-      <div className="mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-center gap-2 px-5 sm:px-8">
+      <div className="problem-track-filters mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-center gap-2 px-5 sm:px-8">
         {(['All', 'Software', 'Hardware'] as const).map((track) => {
           const active = psTrackFilter === track;
           const count =
@@ -225,7 +225,7 @@ export const AgentathonDetailsSection: React.FC = () => {
               key={track}
               type="button"
               onClick={() => setPsTrackFilter(track)}
-              className={`border px-4 py-1.5 text-xs font-bold uppercase tracking-widest transition-colors ${
+              className={`problem-track-filter border px-4 py-1.5 text-xs font-bold uppercase tracking-widest transition-colors ${
                 active
                   ? 'border-gold-400 bg-gold-400 text-[#060a0e]'
                   : 'border-white/15 bg-white/5 text-neutral-300 hover:border-gold-500/60 hover:text-white'
@@ -509,7 +509,7 @@ export const AgentathonDetailsSection: React.FC = () => {
     <section id="sponsors" className="scroll-mt-24 border-t border-white/10 bg-[#060a0e] px-5 py-20 sm:px-8">
       <div className="mx-auto max-w-6xl text-center">
         <h2
-          className="text-4xl uppercase leading-none tracking-wide text-white sm:text-6xl"
+          className="text-[clamp(1.25rem,8vw,3.75rem)] uppercase leading-none tracking-wide text-white sm:text-6xl"
           style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
         >
           Our Sponsors

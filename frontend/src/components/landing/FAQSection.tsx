@@ -177,7 +177,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
           <button
             type="button"
             onClick={() => setActiveTab?.('contact')}
-            className="font-bold text-gold-400 transition-colors hover:text-gold-200"
+            className="inline-flex min-h-11 items-center font-bold text-gold-400 transition-colors hover:text-gold-200"
           >
             Contact the Agentathon team.
           </button>

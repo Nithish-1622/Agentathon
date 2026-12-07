@@ -154,7 +154,19 @@ export const TimelineCastle: React.FC = () => {
         .to({}, { duration: 0.04 }, 0.96);
     }, sectionEl);
 
+    let lastViewportWidth = window.innerWidth;
+    let refreshFrame = 0;
+    const refreshOnWidthChange = () => {
+      if (window.innerWidth === lastViewportWidth) return;
+      lastViewportWidth = window.innerWidth;
+      cancelAnimationFrame(refreshFrame);
+      refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+    window.addEventListener('resize', refreshOnWidthChange, { passive: true });
+
     return () => {
+      window.removeEventListener('resize', refreshOnWidthChange);
+      cancelAnimationFrame(refreshFrame);
       ctx.revert();
     };
   }, [staticTimeline]);
@@ -247,10 +259,10 @@ export const TimelineCastle: React.FC = () => {
 
         {/* Final doors reveal */}
         <div className="castle__end pointer-events-none absolute inset-0 z-[3] flex flex-col items-center justify-center px-6 text-center opacity-0">
-          <div className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.28em] text-gold-400 sm:text-sm">
-            The doors open for the
+          <div className="mb-3 inline-flex max-w-full items-center justify-center rounded-full border border-gold-300/50 bg-[#060a0e]/85 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-gold-300 shadow-[0_4px_18px_rgba(6,10,14,0.45)] sm:text-sm sm:tracking-[0.2em]">
+            The doors are open for
           </div>
-          <div className="font-['Outfit'] text-[clamp(56px,11vw,160px)] font-extrabold italic uppercase leading-[0.86] text-white [text-shadow:0_0_70px_rgba(220,174,38,0.65)]">
+          <div className="font-['Outfit'] text-[clamp(2rem,11vw,3.5rem)] font-extrabold italic uppercase leading-[0.86] text-white [text-shadow:0_2px_10px_rgba(6,10,14,0.9),0_0_30px_rgba(6,10,14,0.5),0_0_70px_rgba(220,174,38,0.65)] sm:text-[clamp(56px,11vw,160px)]">
             Grand Finale
           </div>
         </div>
