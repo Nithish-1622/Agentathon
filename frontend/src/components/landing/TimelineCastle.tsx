@@ -202,7 +202,7 @@ export const TimelineCastle: React.FC = () => {
           aria-label="A 3D corridor flythrough of the AI Agentathon timeline"
           className="absolute inset-0 block h-full w-full"
         />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_80%_at_50%_50%,transparent_38%,rgba(5,5,7,0.88))]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_80%_at_50%_50%,transparent_38%,rgba(4,9,15,0.88))]" />
 
         {/* Intro title */}
         <div className="castle__copy pointer-events-none absolute bottom-[14vh] left-6 z-[2] max-w-[680px] sm:left-12">

@@ -60,7 +60,7 @@ const endlessCss = `
   position: absolute;
   top: 50%;
   left: 50%;
-  background: #000;
+  background: #04090f;
   transform-style: preserve-3d;
   transform-origin: 50% 50%;
   backface-visibility: hidden;
@@ -80,7 +80,7 @@ const endlessCss = `
   position: absolute;
   inset: 0 22%;
   z-index: 20;
-  background: #000;
+  background: #04090f;
 }
 
 .symbiote-endless-title,

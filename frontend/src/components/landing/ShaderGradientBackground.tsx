@@ -22,7 +22,7 @@ export function ShaderGradientBackground({
         cDistance={3.6}
         cPolarAngle={90}
         cameraZoom={1}
-        color1="#09090b"
+        color1="#04090f"
         color2="#dcae26"
         color3="#7f661d"
         envPreset="lobby"

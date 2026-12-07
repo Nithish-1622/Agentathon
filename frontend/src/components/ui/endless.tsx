@@ -48,7 +48,7 @@ const css = `
   height: calc(100vh - 72px);
   height: calc(100svh - 72px);
   overflow: hidden;
-  background: #000;
+  background: #04090f;
   color: #fff;
   user-select: none;
   pointer-events: none;
@@ -70,7 +70,7 @@ const css = `
   position: absolute;
   top: 50%;
   left: 50%;
-  background: #000;
+  background: #04090f;
   transform-style: preserve-3d;
   transform-origin: 50% 50%;
   backface-visibility: hidden;
@@ -90,7 +90,7 @@ const css = `
   position: absolute;
   inset: 0 22%;
   z-index: 20;
-  background: #000;
+  background: #04090f;
 }
 
 .endless-title,
