@@ -85,7 +85,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
   return (
     <section
       id="faq"
-      className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/10 bg-[#060a0e] px-4 py-20 text-white sm:px-8 sm:py-24"
+      className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/10 bg-[#06080c] px-4 py-20 text-white sm:px-8 sm:py-24"
     >
       <div
         aria-hidden="true"
@@ -119,7 +119,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
                     key={item.id}
                     className={`overflow-hidden rounded-2xl border transition-colors duration-200 ${
                       isExpanded
-                        ? 'border-gold-600/70 bg-gradient-to-br from-gold-950/25 to-[#060a0e]'
+                        ? 'border-gold-600/70 bg-gradient-to-br from-gold-950/25 to-[#06080c]'
                         : 'border-white/10 bg-[#0b1118] hover:border-white/20'
                     }`}
                   >
@@ -141,7 +141,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
                           aria-hidden="true"
                           className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors ${
                             isExpanded
-                              ? 'border-gold-400 bg-gold-400 text-[#060a0e]'
+                              ? 'border-gold-400 bg-gold-400 text-[#06080c]'
                               : 'border-white/15 text-neutral-300'
                           }`}
                         >

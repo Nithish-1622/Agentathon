@@ -158,10 +158,10 @@ export function VaporCountdown({
     // ---- canvas / particle state (unused under reduced motion) -------------
     const ctx = canvas.getContext("2d");
 
-    // grain color tracks explicit prop or real foreground token — defaults to dark navy #060a0e
-    let grainColor = color || "#060a0e";
+    // grain color tracks explicit prop or real foreground token — defaults to dark navy #06080c
+    let grainColor = color || "#06080c";
     const updateGrainColor = () => {
-      grainColor = color || getComputedStyle(digitEls[0]).color || "#060a0e";
+      grainColor = color || getComputedStyle(digitEls[0]).color || "#06080c";
     };
     updateGrainColor();
 

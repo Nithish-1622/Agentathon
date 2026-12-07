@@ -60,7 +60,7 @@ const endlessCss = `
   position: absolute;
   top: 50%;
   left: 50%;
-  background: #000;
+  background: #06080c;
   transform-style: preserve-3d;
   transform-origin: 50% 50%;
   backface-visibility: hidden;
@@ -80,7 +80,7 @@ const endlessCss = `
   position: absolute;
   inset: 0 22%;
   z-index: 20;
-  background: #000;
+  background: #06080c;
 }
 
 .symbiote-endless-title,
@@ -571,10 +571,10 @@ export const SymbioteZoomTransition: React.FC = () => {
 
   if (reducedMotion) {
     return (
-      <div className="bg-black text-white">
+      <div className="bg-[#06080c] text-white">
         <section
           id="agentic-engineering"
-          className="flex min-h-svh flex-col items-center justify-center bg-black px-6 py-24 text-center"
+          className="flex min-h-svh flex-col items-center justify-center bg-[#06080c] px-6 py-24 text-center"
         >
           <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold-500">What is</p>
           <h2 className="mt-3 font-['Outfit'] text-4xl font-extrabold uppercase tracking-tight text-white sm:text-6xl">
@@ -590,7 +590,7 @@ export const SymbioteZoomTransition: React.FC = () => {
             task forward.
           </p>
         </section>
-        <section className="relative h-svh w-full overflow-hidden border-t border-white/10 bg-black">
+        <section className="relative h-svh w-full overflow-hidden border-t border-white/10 bg-[#06080c]">
           <BlinkingAgentathonBanner />
         </section>
       </div>
@@ -602,14 +602,14 @@ export const SymbioteZoomTransition: React.FC = () => {
       ref={outerRef}
       id="agentic-engineering"
       aria-label="What is agentic engineering"
-      className="relative w-full bg-black"
+      className="relative w-full bg-[#06080c]"
       style={{ height: `${SCROLL_LENGTH_VH}vh`, scrollMarginTop: '72px' }}
     >
       <style>{endlessCss}</style>
 
       <div
         ref={stageRef}
-        className="sticky top-0 h-screen w-full overflow-hidden bg-black"
+        className="sticky top-0 h-screen w-full overflow-hidden bg-[#06080c]"
       >
         {/* L1: Full-width Blinking AI AGENTATHON Banner */}
         <div
@@ -623,7 +623,7 @@ export const SymbioteZoomTransition: React.FC = () => {
         {/* L2: Original Endless Section (3D flying cards + What is Agentic Engineering -> Definition) */}
         <div
           ref={endlessLayerRef}
-          className="pointer-events-none absolute inset-0 z-10 select-none bg-black text-white"
+          className="pointer-events-none absolute inset-0 z-10 select-none bg-[#06080c] text-white"
         >
           <div className="symbiote-endless-scene" aria-hidden="true">
             <div className="symbiote-endless-world" ref={worldRef}>

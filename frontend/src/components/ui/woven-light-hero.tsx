@@ -42,7 +42,7 @@ export const WovenLightHero: React.FC<WovenLightHeroProps> = () => {
   return (
     <section
       id="home"
-      className="relative flex min-h-[calc(100svh-112px)] w-full flex-col items-center justify-center overflow-hidden bg-black"
+      className="relative flex min-h-[calc(100svh-112px)] w-full flex-col items-center justify-center overflow-hidden bg-[#06080c]"
     >
       <WovenCanvas />
 

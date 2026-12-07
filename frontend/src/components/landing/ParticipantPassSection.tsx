@@ -47,7 +47,7 @@ export const ParticipantPassSection = () => {
   return (
     <section
       id="pass"
-      className="relative isolate scroll-mt-24 overflow-hidden border-t border-gold-500/20 bg-[#060a0e] px-4 py-20 text-white sm:px-8 sm:py-24"
+      className="relative isolate scroll-mt-24 overflow-hidden border-t border-gold-500/20 bg-[#06080c] px-4 py-20 text-white sm:px-8 sm:py-24"
     >
       <div
         aria-hidden="true"
@@ -87,7 +87,7 @@ export const ParticipantPassSection = () => {
               value={participantName}
               onChange={(event) => setParticipantName(event.target.value)}
               placeholder="Enter your name"
-              className="mb-6 h-12 w-full rounded-lg border border-white/15 bg-[#060a0e] px-4 text-sm text-white outline-none transition placeholder:text-neutral-600 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20"
+              className="mb-6 h-12 w-full rounded-lg border border-white/15 bg-[#06080c] px-4 text-sm text-white outline-none transition placeholder:text-neutral-600 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20"
             />
 
             <label htmlFor="pass-team-name" className="mb-2 block font-mono text-[0.65rem] font-bold uppercase tracking-[0.2em] text-gold-400">
@@ -104,7 +104,7 @@ export const ParticipantPassSection = () => {
               placeholder="Enter your team name"
               aria-describedby="pass-team-name-help"
               aria-invalid={Boolean(normalizedTeamName) && !TEAM_NAME_PATTERN.test(normalizedTeamName)}
-              className="h-12 w-full rounded-lg border border-white/15 bg-[#060a0e] px-4 text-sm text-white outline-none transition placeholder:text-neutral-600 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20"
+              className="h-12 w-full rounded-lg border border-white/15 bg-[#06080c] px-4 text-sm text-white outline-none transition placeholder:text-neutral-600 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20"
             />
             <p id="pass-team-name-help" className="mt-2 text-xs leading-5 text-neutral-500">
               The ticket lettering supports A–Z, 0–9, spaces, apostrophes, periods, commas, !, ?, and -.
@@ -113,7 +113,7 @@ export const ParticipantPassSection = () => {
             <button
               type="submit"
               disabled={!hasValidDetails || isDownloading}
-              className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-gold-500 to-gold-400 px-5 text-sm font-black uppercase tracking-wider text-[#060a0e] shadow-[0_10px_30px_rgba(220,174,38,0.22)] transition hover:from-gold-400 hover:to-gold-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 disabled:cursor-not-allowed disabled:opacity-45"
+              className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-gold-500 to-gold-400 px-5 text-sm font-black uppercase tracking-wider text-[#06080c] shadow-[0_10px_30px_rgba(220,174,38,0.22)] transition hover:from-gold-400 hover:to-gold-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 disabled:cursor-not-allowed disabled:opacity-45"
             >
               {isDownloading ? 'Preparing pass…' : 'Download pass'}
               {!isDownloading && <Download aria-hidden="true" className="h-4 w-4" />}

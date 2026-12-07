@@ -5,7 +5,7 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/10 bg-black px-5 py-20 text-white sm:px-8 sm:py-24"
+      className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/10 bg-[#06080c] px-5 py-20 text-white sm:px-8 sm:py-24"
     >
       <div className="mx-auto max-w-6xl">
         {/* Heading in BBH Bartle */}

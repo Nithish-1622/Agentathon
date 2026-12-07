@@ -62,7 +62,7 @@
   place-items: center;
   border-radius: 0.5rem;
   background: linear-gradient(145deg, #fbbf24, #b8860b);
-  color: #060a0e;
+  color: #06080c;
   font-size: 0.95rem;
   font-weight: 900;
   letter-spacing: -0.06em;
@@ -155,7 +155,7 @@
   padding: 0 0.9rem;
   border-radius: 999px;
   background: #dcae26;
-  color: #060a0e;
+  color: #06080c;
   cursor: pointer;
   transition: background 160ms ease, transform 160ms ease;
 }
@@ -180,7 +180,7 @@
   padding: 0.65rem 1rem;
   border: 1px solid rgba(220, 174, 38, 0.45);
   border-radius: 999px;
-  background: #060a0e;
+  background: #06080c;
   color: #fff;
   cursor: pointer;
   font-size: 0.72rem;
@@ -194,7 +194,7 @@
 .sg-menu-toggle.is-open {
   border-color: #fbbf24;
   background: #dcae26;
-  color: #060a0e;
+  color: #06080c;
 }
 
 .sg-menu-toggle svg {
@@ -241,7 +241,7 @@
   inset: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  background: linear-gradient(115deg, #060a0e, #0b1722);
+  background: linear-gradient(115deg, #06080c, #0b1722);
   color: #fff;
   transform: translateX(110%);
   transition: transform 750ms cubic-bezier(0.65, 0.01, 0.05, 0.99);
@@ -272,15 +272,15 @@
 }
 
 .sg-backdrop-first {
-  background: #060a0e;
+  background: #06080c;
 }
 
 .sg-backdrop-second {
-  background: linear-gradient(115deg, #0b1520, #060a0e);
+  background: linear-gradient(115deg, #0b1520, #06080c);
 }
 
 .sg-backdrop-third {
-  background: linear-gradient(115deg, #060a0e, #0b1722);
+  background: linear-gradient(115deg, #06080c, #0b1722);
 }
 
 .sg-nav-overlay-wrapper[data-nav='open'] .sg-backdrop-layer {
@@ -663,7 +663,7 @@
   border-radius: 0.75rem;
   background: linear-gradient(135deg, #fbbf24, #b8860b);
   box-shadow: 0 8px 24px rgba(220, 174, 38, 0.22);
-  color: #060a0e;
+  color: #06080c;
   font-size: 0.68rem;
   font-weight: 900;
   letter-spacing: 0.12em;
