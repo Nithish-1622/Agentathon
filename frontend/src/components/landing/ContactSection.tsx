@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 
 const CREW_MEMBERS = [
@@ -177,13 +178,13 @@ export const ContactSection: React.FC = () => {
               </div>
             </dl>
 
-            <a
-              href="#problems-section"
+            <Link
+              to="/submission"
               className="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-[#dcae26] px-5 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_0_24px_rgba(220,174,38,0.4)] transition-colors hover:bg-gold-500"
             >
               <span>Register for Agentathon</span>
               <ArrowUpRight className="h-4 w-4" />
-            </a>
+            </Link>
 
             <p className="mt-4 text-center text-xs text-neutral-500">
               Round 1 is free for 3–4 member teams. Questions? Write to us any time.

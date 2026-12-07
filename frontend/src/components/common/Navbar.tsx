@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Bell, BellOff, Menu, Moon, Sun, X } from 'lucide-react';
 import './Navbar.css';
 
@@ -32,6 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleTheme,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
   const selectTab = (tabId: string) => {
     setActiveTab(tabId);
@@ -97,7 +99,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               {lightMode ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
               <span className="sg-nav-utility-label">{lightMode ? 'Dark mode' : 'Light mode'}</span>
             </button>
-            <button type="button" className="sg-register-action" onClick={() => selectTab('pass')}>
+            <button
+              type="button"
+              className="sg-register-action"
+              onClick={() => {
+                setMenuOpen(false);
+                navigate('/submission');
+              }}
+            >
               Register <ArrowUpRight aria-hidden="true" />
             </button>
             <button
