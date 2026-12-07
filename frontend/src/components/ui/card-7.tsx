@@ -70,7 +70,7 @@ const TravelCard = React.forwardRef<HTMLDivElement, TravelCardProps>(
         <div
           ref={ref}
           className={cn(
-            'group relative w-full overflow-hidden rounded-2xl border border-white/15 bg-[#06080c] shadow-2xl shadow-gold-950/40',
+            'group relative w-full overflow-hidden rounded-2xl border border-white/15 bg-[#060a0e] shadow-2xl shadow-gold-950/40',
             'transition-all duration-300 ease-in-out',
             className,
           )}

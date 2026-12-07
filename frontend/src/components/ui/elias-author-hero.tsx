@@ -489,7 +489,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
   const clipId = useId()
   const hole = useMotionValue(0)
   const holeEdge = useTransform(hole, value => value - 1)
-  const maskImage = useMotionTemplate`radial-gradient(circle ${hole}px at 50% 50%, transparent ${holeEdge}px, #06080c ${hole}px)`
+  const maskImage = useMotionTemplate`radial-gradient(circle ${hole}px at 50% 50%, transparent ${holeEdge}px, #060a0e ${hole}px)`
   const wipeId = useId()
 
   const open = useCallback(() => {
@@ -1482,7 +1482,7 @@ const FILL = { width: '100%' } as const
 const BLOCK_CSS = `
 [data-slot='elias'],
 .ea-hero {
-  --color-ea-page: #06080c;
+  --color-ea-page: #060a0e;
   --color-ea-accent: #dcae26;
   --color-ea-ink: #ffffff;
   --color-ea-muted: #a3a3a3;
@@ -1803,11 +1803,11 @@ const BLOCK_CSS = `
   .ea-layer-name { z-index: 0; }
   .ea-layer-portrait { z-index: 2; }
   .ea-layer-base {
-    --ea-spot: radial-gradient(circle var(--ea-spot-r, 0px) at var(--ea-spot-x, 0px) var(--ea-spot-y, 0px), transparent calc(var(--ea-spot-r, 0px) - 1px), #06080c calc(var(--ea-spot-r, 0px) + 1px));
+    --ea-spot: radial-gradient(circle var(--ea-spot-r, 0px) at var(--ea-spot-x, 0px) var(--ea-spot-y, 0px), transparent calc(var(--ea-spot-r, 0px) - 1px), #060a0e calc(var(--ea-spot-r, 0px) + 1px));
     mask-image: var(--ea-spot); -webkit-mask-image: var(--ea-spot);
   }
   .ea-layer-ink {
-    --ea-spot: radial-gradient(circle var(--ea-spot-r, 0px) at var(--ea-spot-x, 0px) var(--ea-spot-y, 0px), #06080c calc(var(--ea-spot-r, 0px) + 1px), transparent calc(var(--ea-spot-r, 0px) + 2px));
+    --ea-spot: radial-gradient(circle var(--ea-spot-r, 0px) at var(--ea-spot-x, 0px) var(--ea-spot-y, 0px), #060a0e calc(var(--ea-spot-r, 0px) + 1px), transparent calc(var(--ea-spot-r, 0px) + 2px));
     mask-image: var(--ea-spot); -webkit-mask-image: var(--ea-spot);
   }
   .ea-name { --ea-mask-top: 0.115em; --ea-mask-bottom: 0.115em; position: static; display: block; line-height: 1; }

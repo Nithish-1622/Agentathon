@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Bell, BellOff, Menu, Moon, Sun, X } from 'lucide-react';
 import './Navbar.css';
 
 interface NavbarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  showImportantBanner: boolean;
+  onToggleImportantBanner: () => void;
+  lightMode: boolean;
+  onToggleTheme: () => void;
 }
 
 const NAV_ITEMS = [
@@ -19,7 +23,14 @@ const NAV_ITEMS = [
   { label: 'FAQ', tabId: 'faq' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  activeTab,
+  setActiveTab,
+  showImportantBanner,
+  onToggleImportantBanner,
+  lightMode,
+  onToggleTheme,
+}) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const selectTab = (tabId: string) => {
@@ -62,6 +73,30 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
           {renderLinks('sg-main-nav-links')}
 
           <div className="sg-nav-actions">
+            <button
+              type="button"
+              className="sg-nav-utility-action"
+              aria-label={showImportantBanner ? 'Hide important banner' : 'Show important banner'}
+              aria-pressed={showImportantBanner}
+              title={showImportantBanner ? 'Hide important banner' : 'Show important banner'}
+              onClick={onToggleImportantBanner}
+            >
+              {showImportantBanner ? <BellOff aria-hidden="true" /> : <Bell aria-hidden="true" />}
+              <span className="sg-nav-utility-label">
+                {showImportantBanner ? 'Hide Important' : 'Show Important'}
+              </span>
+            </button>
+            <button
+              type="button"
+              className="sg-nav-utility-action sg-theme-toggle"
+              aria-label={lightMode ? 'Switch to dark mode' : 'Switch to light mode'}
+              aria-pressed={lightMode}
+              title={lightMode ? 'Switch to dark mode' : 'Switch to light mode'}
+              onClick={onToggleTheme}
+            >
+              {lightMode ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
+              <span className="sg-nav-utility-label">{lightMode ? 'Dark mode' : 'Light mode'}</span>
+            </button>
             <button type="button" className="sg-register-action" onClick={() => selectTab('pass')}>
               Register <ArrowUpRight aria-hidden="true" />
             </button>

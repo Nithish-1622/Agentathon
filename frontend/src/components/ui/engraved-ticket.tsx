@@ -279,7 +279,7 @@ export const layoutWord = (word: string): { glyphs: { ch: string; x: number; w: 
 // #endregion
 
 const PAPER = { accent: "#dcae26", ink: "#161412", ground: "#ece9e3", type: "#161412" }
-const GOLD = { accent: "#dcae26", ink: "#dcae26", ground: "#06080c", type: "#f1eee8" }
+const GOLD = { accent: "#dcae26", ink: "#dcae26", ground: "#060a0e", type: "#f1eee8" }
 
 const DEFAULT_BODY =
   "To breathe is the first thing a body learns and the last thing it forgets. Air in, air out: " +

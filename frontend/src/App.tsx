@@ -56,12 +56,14 @@ const PARTICIPANT_TESTIMONIALS = [
 const MainAppContent: React.FC = () => {
   const { isLoading: isAuthLoading } = useAuth();
   const [activeTab, setActiveTab] = useState<string>('home');
+  const [showImportantBanner, setShowImportantBanner] = useState(false);
+  const [lightMode, setLightMode] = useState(false);
 
   // Synchronize state with browser URL hash
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      const validTabs = ['home', 'about', 'sectors', 'problems-section', 'process', 'timeline', 'sponsors', 'faq', 'contact', 'pass', 'agentic-engineering', 'event-details', 'prizes', 'rules', 'student-portal', 'evaluator-portal', 'admin-portal', 'admin'];
+      const validTabs = ['home', 'about', 'sectors', 'problems-section', 'process', 'timeline', 'sponsors', 'faq', 'contact', 'pass', 'event-details', 'prizes', 'rules', 'student-portal', 'evaluator-portal', 'admin-portal', 'admin'];
       if (validTabs.includes(hash)) {
         const normalizedTab = hash === 'timeline' ? 'process' : hash === 'admin' ? 'admin-portal' : hash;
         setActiveTab(normalizedTab);
@@ -77,7 +79,7 @@ const MainAppContent: React.FC = () => {
           setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 120);
         } else if (normalizedTab === 'pass') {
           setTimeout(() => document.getElementById('pass')?.scrollIntoView({ behavior: 'smooth' }), 120);
-        } else if (['agentic-engineering', 'event-details', 'problems-section', 'sponsors', 'prizes', 'rules'].includes(normalizedTab)) {
+        } else if (['event-details', 'problems-section', 'sponsors', 'prizes', 'rules'].includes(normalizedTab)) {
           setTimeout(() => document.getElementById(normalizedTab)?.scrollIntoView({ behavior: 'smooth' }), 120);
         }
       }
@@ -93,7 +95,7 @@ const MainAppContent: React.FC = () => {
 
   // Sync activeTab with scroll position when on main page
   useEffect(() => {
-    if (!['home', 'about', 'sectors', 'problems-section', 'process', 'prizes', 'sponsors', 'faq', 'contact', 'pass', 'agentic-engineering', 'event-details', 'rules'].includes(activeTab)) return;
+    if (!['home', 'about', 'sectors', 'problems-section', 'process', 'prizes', 'sponsors', 'faq', 'contact', 'pass', 'event-details', 'rules'].includes(activeTab)) return;
 
     const handleScroll = () => {
       const scrollPos = window.scrollY + 250;
@@ -107,7 +109,6 @@ const MainAppContent: React.FC = () => {
         ['rules', 'rules'],
         ['problems-section', 'problems-section'],
         ['event-details', 'event-details'],
-        ['agentic-engineering', 'agentic-engineering'],
       ] as const;
       const currentSection = sections.find(([id]) => {
         const element = document.getElementById(id);
@@ -126,7 +127,7 @@ const MainAppContent: React.FC = () => {
   }, [activeTab]);
 
   const handleTabChange = (tab: string) => {
-    if (['agentic-engineering', 'event-details', 'problems-section', 'sponsors', 'prizes', 'rules', 'pass'].includes(tab)) {
+    if (['event-details', 'problems-section', 'sponsors', 'prizes', 'rules', 'pass'].includes(tab)) {
       setActiveTab(tab);
       window.location.hash = `#${tab}`;
       document.getElementById(tab)?.scrollIntoView({ behavior: 'smooth' });
@@ -217,7 +218,7 @@ const MainAppContent: React.FC = () => {
 
   if (isAuthLoading) {
     return (
-      <div className="min-h-screen w-full bg-[#06080c] flex flex-col items-center justify-center p-6 select-none">
+      <div className="min-h-screen w-full bg-[#060a0e] flex flex-col items-center justify-center p-6 select-none">
         <PencilLoader size={180} text="Entering AI Agentathon..." />
       </div>
     );
@@ -231,7 +232,6 @@ const MainAppContent: React.FC = () => {
       case 'process':
       case 'faq':
       case 'contact':
-      case 'agentic-engineering':
       case 'event-details':
       case 'problems-section':
       case 'sponsors':
@@ -269,20 +269,27 @@ const MainAppContent: React.FC = () => {
 
   const siteNavigation = (
     <>
-      <AnnouncementTicker />
-      <Navbar activeTab={activeTab} setActiveTab={handleTabChange} />
+      {showImportantBanner && <AnnouncementTicker />}
+      <Navbar
+        activeTab={activeTab}
+        setActiveTab={handleTabChange}
+        showImportantBanner={showImportantBanner}
+        onToggleImportantBanner={() => setShowImportantBanner((visible) => !visible)}
+        lightMode={lightMode}
+        onToggleTheme={() => setLightMode((enabled) => !enabled)}
+      />
     </>
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#06080c] text-white font-sans selection:bg-[#dcae26] selection:text-[#06080c] relative">
+    <div className={`min-h-screen flex flex-col bg-[#060a0e] text-white font-sans selection:bg-[#dcae26] selection:text-[#060a0e] relative${lightMode ? ' theme-light' : ''}`}>
       {/* Static Black + gold Gold Atmospheric Background */}
       <div
         aria-hidden="true"
         className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_80%_60%_at_15%_15%,rgba(220, 174, 38, 0.12),transparent_65%),radial-gradient(ellipse_75%_60%_at_85%_85%,rgba(185, 146, 28, 0.1),transparent_65%)]"
       />
 
-      {activeTab.endsWith('-portal') ? siteNavigation : <HeroSection navigation={siteNavigation} />}
+      {activeTab.endsWith('-portal') ? siteNavigation : <HeroSection navigation={siteNavigation} lightMode={lightMode} />}
 
       <main className="flex-grow relative z-10">
         <React.Suspense

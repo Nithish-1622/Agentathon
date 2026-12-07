@@ -196,7 +196,7 @@ export const IntroVideoModal: React.FC<IntroVideoModalProps> = ({ isOpen, onClos
             e.stopPropagation();
             handleDismiss();
           }}
-          className="flex items-center gap-2 px-3.5 py-2 sm:px-4 rounded-full bg-[#06080c]/65 hover:bg-[#06080c]/85 text-white/95 hover:text-white border border-white/25 backdrop-blur-md font-mono text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all hover:scale-105 active:scale-95 shadow-lg cursor-pointer"
+          className="flex items-center gap-2 px-3.5 py-2 sm:px-4 rounded-full bg-[#060a0e]/65 hover:bg-[#060a0e]/85 text-white/95 hover:text-white border border-white/25 backdrop-blur-md font-mono text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all hover:scale-105 active:scale-95 shadow-lg cursor-pointer"
         >
           <span>SKIP INTRO</span>
           <span className="hidden sm:inline-block text-white/50 text-[10px] px-1 py-0.5 rounded bg-white/10 font-mono">
@@ -211,7 +211,7 @@ export const IntroVideoModal: React.FC<IntroVideoModalProps> = ({ isOpen, onClos
         <button
           type="button"
           onClick={toggleMute}
-          className="flex items-center gap-2 px-3.5 py-2 sm:px-4 rounded-full bg-[#06080c]/65 hover:bg-[#06080c]/85 text-white/95 hover:text-white border border-white/25 backdrop-blur-md font-mono text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all hover:scale-105 active:scale-95 shadow-lg cursor-pointer ml-auto"
+          className="flex items-center gap-2 px-3.5 py-2 sm:px-4 rounded-full bg-[#060a0e]/65 hover:bg-[#060a0e]/85 text-white/95 hover:text-white border border-white/25 backdrop-blur-md font-mono text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all hover:scale-105 active:scale-95 shadow-lg cursor-pointer ml-auto"
         >
           {isMuted ? (
             <>

@@ -255,7 +255,7 @@ export const StudentDashboard: React.FC = () => {
             </div>
 
             <div className="mt-6 grid gap-5 md:grid-cols-2">
-              <div className="border border-white/15 bg-[#06080c]/50 p-5">
+              <div className="border border-white/15 bg-[#060a0e]/50 p-5">
                 <label className="block text-xs font-bold uppercase tracking-wider text-gold-400">
                   Upload Payment Proof Screenshot
                 </label>
@@ -287,7 +287,7 @@ export const StudentDashboard: React.FC = () => {
                 </button>
               </div>
 
-              <div className="flex flex-col justify-center border border-white/15 bg-[#06080c]/50 p-5">
+              <div className="flex flex-col justify-center border border-white/15 bg-[#060a0e]/50 p-5">
                 <p className="text-xs font-bold uppercase tracking-wider text-gold-400">
                   Official WhatsApp Group
                 </p>

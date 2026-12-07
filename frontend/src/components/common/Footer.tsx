@@ -33,7 +33,7 @@ const STALL_CONTACTS = [
 export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
   return (
     <>
-      <footer className="bg-[#06080c] text-neutral-300 pt-16 pb-8 border-t border-gold-900/40 relative z-10">
+      <footer className="bg-[#060a0e] text-neutral-300 pt-16 pb-8 border-t border-gold-900/40 relative z-10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* 4-Column Clean Layout */}
@@ -192,7 +192,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
 
       <footer
         aria-label="Thiran 2027 event information"
-        className="relative isolate overflow-hidden border-t border-gold-500/25 bg-[#06080c] text-neutral-300"
+        className="relative isolate overflow-hidden border-t border-gold-500/25 bg-[#060a0e] text-neutral-300"
       >
         <div
           aria-hidden="true"

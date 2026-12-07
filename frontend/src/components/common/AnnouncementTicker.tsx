@@ -20,7 +20,7 @@ export const AnnouncementTicker: React.FC = () => {
   const renderTickerItems = (prefix: string) => (
     <>
       <span className="inline-flex items-center gap-2.5 font-semibold">
-        <span className="bg-[#06080c] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
+        <span className="bg-[#060a0e] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
           REGISTRATION
         </span>
         <span className="text-white font-bold">
@@ -33,7 +33,7 @@ export const AnnouncementTicker: React.FC = () => {
         <span className="text-black font-black">•</span>
         <span className="text-white font-semibold">
           Round 2 (Finalist Teams) requires{' '}
-          <span className="mx-1 inline-flex items-center bg-[#06080c] px-2.5 py-0.5 text-xs font-black tracking-wide text-white ring-1 ring-white">
+          <span className="mx-1 inline-flex items-center bg-[#060a0e] px-2.5 py-0.5 text-xs font-black tracking-wide text-white ring-1 ring-white">
             ₹400
           </span>{' '}
           registration fee
@@ -41,7 +41,7 @@ export const AnnouncementTicker: React.FC = () => {
       </span>
 
       <span className="inline-flex items-center gap-2 font-semibold">
-        <span className="bg-[#06080c] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
+        <span className="bg-[#060a0e] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
           AI AGENTATHON 2027
         </span>
         <span className="text-white font-bold">6 Problem Statements Live (4 Software, 2 Hardware)</span>
@@ -51,7 +51,7 @@ export const AnnouncementTicker: React.FC = () => {
 
       {announcements.map((ann) => (
         <span key={`${prefix}-${ann.id}`} className="inline-flex items-center gap-2 font-semibold">
-          <span className="bg-[#06080c] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
+          <span className="bg-[#060a0e] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
             {ann.category}
           </span>
           <span className="text-white font-bold">{ann.title.replace(/vyugam\s*ai/gi, 'AI Agentathon').replace(/vyugam/gi, 'AI Agentathon')}</span>
@@ -63,7 +63,7 @@ export const AnnouncementTicker: React.FC = () => {
 
   return (
     <div className="relative z-20 flex items-center overflow-hidden border-b-2 border-black bg-[#dcae26] px-3 py-2.5 text-xs text-white shadow-md select-none sm:px-5 sm:py-3 md:text-sm">
-      <div className="flex shrink-0 items-center gap-1.5 border border-white/25 bg-[#06080c] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white sm:px-3.5 sm:text-xs">
+      <div className="flex shrink-0 items-center gap-1.5 border border-white/25 bg-[#060a0e] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white sm:px-3.5 sm:text-xs">
         <Flame className="h-3.5 w-3.5 animate-pulse text-[#dcae26]" />
         <span>IMPORTANT</span>
       </div>

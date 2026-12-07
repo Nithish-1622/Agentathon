@@ -176,9 +176,9 @@ export const EdgeMechanicalSparks: React.FC = () => {
       }`}
       style={{
         maskImage:
-          'linear-gradient(to right, #06080c 0%, #06080c 3.5%, transparent 10.5%, transparent 89.5%, #06080c 96.5%, #06080c 100%)',
+          'linear-gradient(to right, #060a0e 0%, #060a0e 3.5%, transparent 10.5%, transparent 89.5%, #060a0e 96.5%, #060a0e 100%)',
         WebkitMaskImage:
-          'linear-gradient(to right, #06080c 0%, #06080c 3.5%, transparent 10.5%, transparent 89.5%, #06080c 96.5%, #06080c 100%)',
+          'linear-gradient(to right, #060a0e 0%, #060a0e 3.5%, transparent 10.5%, transparent 89.5%, #060a0e 96.5%, #060a0e 100%)',
       }}
     >
       <canvas ref={canvasRef} className="block h-full w-full" />

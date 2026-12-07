@@ -165,7 +165,7 @@ export const TimelineCastle: React.FC = () => {
       id="timeline"
       data-tone="dark"
       data-static={staticTimeline}
-      className="relative z-[5] scroll-mt-24 overflow-hidden border-t border-white/10 bg-[#06080c] text-white"
+      className="relative z-[5] scroll-mt-24 overflow-hidden border-t border-white/10 bg-[#060a0e] text-white"
     >
       {staticTimeline && (
         <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8">
