@@ -1,7 +1,12 @@
 export type SubmissionStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 export type PaymentStatus = 'PENDING_VERIFICATION' | 'VERIFIED' | 'INVALID';
 export type EmailStatus = 'QUEUED' | 'PROCESSING' | 'SENT' | 'FAILED';
-export type EmailType = 'SUBMISSION_CONFIRMATION' | 'TEAM_APPROVED' | 'TEAM_REJECTED';
+export type EmailType =
+  | 'SUBMISSION_CONFIRMATION'
+  | 'TEAM_APPROVED'
+  | 'TEAM_REJECTED'
+  | 'EVALUATION_FEEDBACK'
+  | 'PUBLIC_ANNOUNCEMENT';
 
 export interface OptionalFieldsConfig {
   githubRepoUrl?: boolean;
@@ -216,4 +221,26 @@ export interface ApiResponse<T> {
   message: string;
   data: T;
   errors?: ApiFieldError[];
+}
+
+export interface EvaluationEmailResponse {
+  emailLogId: string | null;
+  teamId: string;
+  teamName: string;
+  recipientEmail: string;
+  subject: string;
+}
+
+export interface PublicAnnouncementRecipient {
+  id: string;
+  teamId: string;
+  teamName: string;
+  teamLeadName: string;
+  email: string;
+}
+
+export interface PublicAnnouncementResponse {
+  queuedCount: number;
+  subject: string;
+  recipients: PublicAnnouncementRecipient[];
 }

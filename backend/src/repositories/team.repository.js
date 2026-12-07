@@ -433,6 +433,41 @@ export function createTeamRepository({ getClient = getSupabaseAdmin } = {}) {
         updated: data,
       };
     },
+
+    async findTeamsByIds(teamUuids) {
+      if (!Array.isArray(teamUuids) || teamUuids.length === 0) return [];
+      const supabase = getClient();
+      const { data, error } = await supabase
+        .from('teams')
+        .select(
+          `
+          id, team_id, team_name, team_lead_name, team_lead_email, status,
+          project_submissions (
+            project_name
+          )
+        `
+        )
+        .in('id', teamUuids);
+
+      if (error) {
+        throw new ApiError(500, 'Failed to fetch selected teams');
+      }
+
+      return (data || []).map((row) => {
+        const submission = Array.isArray(row.project_submissions)
+          ? row.project_submissions[0]
+          : row.project_submissions;
+        return {
+          id: row.id,
+          teamId: row.team_id,
+          teamName: row.team_name,
+          teamLeadName: row.team_lead_name,
+          teamLeadEmail: row.team_lead_email,
+          status: row.status,
+          projectName: submission?.project_name || '',
+        };
+      });
+    },
   };
 }
 

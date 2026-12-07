@@ -12,6 +12,8 @@ import {
   listTeamsQuerySchema,
   optionalNotesBodySchema,
   rejectTeamSchema,
+  sendEvaluationEmailSchema,
+  sendPublicAnnouncementSchema,
   teamIdParamSchema,
   updateNotesSchema,
 } from '../validators/admin.validator.js';
@@ -62,6 +64,18 @@ export function createAdminRoutes({
     validate(teamIdParamSchema, 'params'),
     validate(updateNotesSchema),
     controller.updateNotes
+  );
+  router.post(
+    '/admin/teams/:id/evaluation-email',
+    validate(teamIdParamSchema, 'params'),
+    validate(sendEvaluationEmailSchema),
+    controller.sendEvaluationEmail
+  );
+
+  router.post(
+    '/admin/announcements/send',
+    validate(sendPublicAnnouncementSchema),
+    controller.sendPublicAnnouncement
   );
 
   router.get('/admin/emails', validate(listEmailsQuerySchema, 'query'), controller.listEmails);

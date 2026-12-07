@@ -140,7 +140,7 @@ export const TeamDetails: React.FC = () => {
   return (
     <AdminLayout
       activeSection="submissions"
-      onSelectSection={() => navigate('/admin/dashboard')}
+      onSelectSection={(next) => navigate('/admin/dashboard', { state: { section: next } })}
       title={team ? `${team.teamId} — ${team.teamName}` : 'Team Details'}
       subtitle={team ? `Submitted on ${new Date(team.createdAt).toLocaleString()}` : undefined}
       actions={

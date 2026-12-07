@@ -3,6 +3,7 @@ import { storageService } from '../services/storage.service.js';
 import { emailService } from '../services/email.service.js';
 import { emailWorker } from '../workers/email.worker.js';
 import { sendSuccess } from '../utils/apiResponse.js';
+import { ApiError } from '../utils/ApiError.js';
 import { toCsv } from '../utils/csv.js';
 
 function getRequestMetadata(req) {
@@ -273,6 +274,82 @@ export function createAdminController({
       try {
         const logs = await audits.listAuditLogs(req.query);
         return sendSuccess(res, 200, 'Audit logs fetched successfully', logs);
+      } catch (err) {
+        return next(err);
+      }
+    },
+
+    async sendEvaluationEmail(req, res, next) {
+      try {
+        const team = await teams.getTeamDetails(req.params.id);
+        if (team.status !== 'APPROVED') {
+          throw new ApiError(422, 'Evaluation emails can only be sent to approved teams');
+        }
+        const queuedRows = await emails.queueEvaluationEmail({
+          team,
+          subject: req.body.subject,
+          message: req.body.message,
+        });
+        const queued = Array.isArray(queuedRows) ? queuedRows[0] : queuedRows;
+        await audits.record({
+          adminId: req.admin.id,
+          teamId: team.id,
+          action: 'EVALUATION_EMAIL_SENT',
+          newValue: {
+            emailLogId: queued?.id || null,
+            recipientEmail: team.teamLeadEmail,
+            subject: req.body.subject,
+          },
+          metadata: getRequestMetadata(req),
+        });
+        worker.triggerImmediatePoll();
+        return sendSuccess(res, 200, 'Evaluation email queued for delivery', {
+          emailLogId: queued?.id || null,
+          teamId: team.teamId,
+          teamName: team.teamName,
+          recipientEmail: team.teamLeadEmail,
+          subject: req.body.subject,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+
+    async sendPublicAnnouncement(req, res, next) {
+      try {
+        const uniqueIds = [...new Set(req.body.teamIds)];
+        const selectedTeams = await teams.findTeamsByIds(uniqueIds);
+        if (!selectedTeams || selectedTeams.length === 0) {
+          throw new ApiError(404, 'No matching teams found for the selected IDs');
+        }
+        const queuedRows = await emails.queuePublicAnnouncementEmails({
+          teams: selectedTeams,
+          subject: req.body.subject,
+          message: req.body.message,
+        });
+        await audits.record({
+          adminId: req.admin.id,
+          teamId: null,
+          action: 'PUBLIC_ANNOUNCEMENT_SENT',
+          newValue: {
+            subject: req.body.subject,
+            recipientCount: selectedTeams.length,
+            teamIds: selectedTeams.map((t) => t.teamId),
+          },
+          metadata: getRequestMetadata(req),
+        });
+        worker.triggerImmediatePoll();
+        return sendSuccess(res, 200, 'Public announcement queued for selected teams', {
+          queuedCount: Array.isArray(queuedRows) ? queuedRows.length : selectedTeams.length,
+          subject: req.body.subject,
+          recipients: selectedTeams.map((t) => ({
+            id: t.id,
+            teamId: t.teamId,
+            teamName: t.teamName,
+            teamLeadName: t.teamLeadName,
+            email: t.teamLeadEmail,
+          })),
+        });
       } catch (err) {
         return next(err);
       }

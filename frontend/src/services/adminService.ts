@@ -4,7 +4,9 @@ import type {
   AuditLogItem,
   DashboardStats,
   EmailLogItem,
+  EvaluationEmailResponse,
   PaginatedResponse,
+  PublicAnnouncementResponse,
   SignedTeamFiles,
   TeamDetail,
   TeamSummary,
@@ -72,6 +74,29 @@ export const adminService = {
 
   async updateNotes(id: string, adminNotes: string): Promise<void> {
     await agentathonApi.patch(`/admin/teams/${id}/notes`, { adminNotes });
+  },
+
+  async sendEvaluationEmail(
+    teamUuid: string,
+    payload: { subject: string; message: string }
+  ): Promise<EvaluationEmailResponse> {
+    const res = await agentathonApi.post<ApiResponse<EvaluationEmailResponse>>(
+      `/admin/teams/${teamUuid}/evaluation-email`,
+      payload
+    );
+    return res.data.data;
+  },
+
+  async sendPublicAnnouncement(payload: {
+    subject: string;
+    message: string;
+    teamIds: string[];
+  }): Promise<PublicAnnouncementResponse> {
+    const res = await agentathonApi.post<ApiResponse<PublicAnnouncementResponse>>(
+      '/admin/announcements/send',
+      payload
+    );
+    return res.data.data;
   },
 
   async listEmailLogs(params: {

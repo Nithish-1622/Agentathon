@@ -10,6 +10,7 @@ import { createTeamService, createPaymentService, createAuditService } from '../
 import { createEmailService } from '../src/services/email.service.js';
 
 const TEAM_UUID = '31111111-1111-4111-8111-111111111101';
+const TEAM_TWO_UUID = '31111111-1111-4111-8111-111111111102';
 const ADMIN_UUID = '41111111-1111-4111-8111-111111111101';
 const NON_ADMIN_UUID = '51111111-1111-4111-8111-111111111101';
 const EMAIL_UUID = '61111111-1111-4111-8111-111111111101';
@@ -175,15 +176,41 @@ function buildTestAdminApp() {
         id: state.team.id,
         teamId: state.team.team_id,
         teamName: state.team.team_name,
+        teamLeadName: state.team.team_lead_name,
+        teamLeadEmail: state.team.team_lead_email,
         status: state.team.status,
         paymentStatus: state.team.payment_status,
         adminNotes: state.team.admin_notes,
         project: {
+          projectName: state.team.project_submissions.project_name,
           paymentScreenshotPath: state.team.project_submissions.payment_screenshot_path,
           paymentScreenshots: state.team.project_submissions.payment_screenshots,
           pptPdfPath: state.team.project_submissions.ppt_pdf_path,
         },
       };
+    },
+    async findTeamsByIds(ids) {
+      const catalog = [
+        {
+          id: state.team.id,
+          teamId: state.team.team_id,
+          teamName: state.team.team_name,
+          teamLeadName: state.team.team_lead_name,
+          teamLeadEmail: state.team.team_lead_email,
+          status: state.team.status,
+          projectName: state.team.project_submissions.project_name,
+        },
+        {
+          id: TEAM_TWO_UUID,
+          teamId: 'AG102',
+          teamName: 'Second Team',
+          teamLeadName: 'Meera',
+          teamLeadEmail: 'meera@example.com',
+          status: 'PENDING',
+          projectName: 'VisionAgent',
+        },
+      ];
+      return catalog.filter((t) => ids.includes(t.id));
     },
     async updatePaymentStatus({ newPaymentStatus, adminId }) {
       if (state.team.status !== 'PENDING') throw new Error('TERMINAL_STATUS_CONFLICT: Terminal');
@@ -265,6 +292,21 @@ function buildTestAdminApp() {
     },
     async listEmailLogs() {
       return { items: state.emails, pagination: { page: 1, limit: 20, total: state.emails.length, totalPages: 1 } };
+    },
+    async enqueueEmails(entries) {
+      const inserted = entries.map((entry, idx) => ({
+        id: `91111111-1111-4111-8111-11111111110${idx + 1}`,
+        team_id: entry.teamId,
+        recipient_email: entry.recipientEmail,
+        email_type: entry.emailType,
+        subject: entry.subject,
+        payload: entry.payload,
+        status: 'QUEUED',
+        attempt_count: 0,
+        idempotency_key: entry.idempotencyKey,
+      }));
+      state.emails.push(...inserted);
+      return inserted;
     },
   };
 
@@ -440,5 +482,73 @@ describe('Admin auth, RBAC, CSRF, workflow, files, and CSV export', () => {
     const rejEmail = state.emails.find((e) => e.email_type === 'TEAM_REJECTED');
     expect(rejEmail.payload.rejectionReason).toBe('Payment screenshot amount mismatch.');
     expect(JSON.stringify(rejEmail.payload)).not.toContain('SECRET INTERNAL NOTE');
+  });
+
+  it('allows sending evaluation email only to approved teams and sends public announcements to selected teams', async () => {
+    const { app, state } = buildTestAdminApp();
+
+    // Pending team -> 422
+    const pendingEvalRes = await request(app)
+      .post(`/api/agentathon/admin/teams/${TEAM_UUID}/evaluation-email`)
+      .set('Authorization', 'Bearer valid-admin-token')
+      .send({
+        subject: 'Evaluation Feedback',
+        message: 'Great progress on your initial draft.',
+      });
+    expect(pendingEvalRes.status).toBe(422);
+
+    // Approve team after verifying payment
+    state.team.payment_status = 'VERIFIED';
+    const approveRes = await request(app)
+      .patch(`/api/agentathon/admin/teams/${TEAM_UUID}/approve`)
+      .set('Authorization', 'Bearer valid-admin-token')
+      .send({});
+    expect(approveRes.status).toBe(200);
+
+    // Approved team -> 200 and queues EVALUATION_FEEDBACK email
+    const evalRes = await request(app)
+      .post(`/api/agentathon/admin/teams/${TEAM_UUID}/evaluation-email`)
+      .set('Authorization', 'Bearer valid-admin-token')
+      .send({
+        subject: 'Round 2 Jury Feedback | AG101',
+        message: 'Your agent architecture looks solid.\nPlease prepare a live demo.',
+      });
+    expect(evalRes.status).toBe(200);
+    expect(evalRes.body.data.recipientEmail).toBe('aarav@example.com');
+    const evalEmail = state.emails.find((e) => e.email_type === 'EVALUATION_FEEDBACK');
+    expect(evalEmail).toBeTruthy();
+    expect(evalEmail.payload.subject).toBe('Round 2 Jury Feedback | AG101');
+    expect(evalEmail.payload.message).toContain('live demo.');
+    expect(state.audits.some((a) => a.action === 'EVALUATION_EMAIL_SENT')).toBe(true);
+
+    // Empty teamIds for announcement -> 422
+    const emptyAnnRes = await request(app)
+      .post('/api/agentathon/admin/announcements/send')
+      .set('Authorization', 'Bearer valid-admin-token')
+      .send({
+        subject: 'Venue Update',
+        message: 'Report by 9:00 AM.',
+        teamIds: [],
+      });
+    expect(emptyAnnRes.status).toBe(422);
+
+    // Selected teams announcement -> 200 and queues PUBLIC_ANNOUNCEMENT for all ticked teams
+    const annRes = await request(app)
+      .post('/api/agentathon/admin/announcements/send')
+      .set('Authorization', 'Bearer valid-admin-token')
+      .send({
+        subject: 'Schedule Update',
+        message: 'Check-in opens at 8:30 AM at Collab Space.',
+        teamIds: [TEAM_UUID, TEAM_TWO_UUID],
+      });
+    expect(annRes.status).toBe(200);
+    expect(annRes.body.data.queuedCount).toBe(2);
+    const annEmails = state.emails.filter((e) => e.email_type === 'PUBLIC_ANNOUNCEMENT');
+    expect(annEmails).toHaveLength(2);
+    expect(annEmails.map((e) => e.recipient_email).sort()).toEqual([
+      'aarav@example.com',
+      'meera@example.com',
+    ]);
+    expect(state.audits.some((a) => a.action === 'PUBLIC_ANNOUNCEMENT_SENT')).toBe(true);
   });
 });

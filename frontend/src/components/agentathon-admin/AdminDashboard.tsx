@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   AlertCircle,
   CheckCircle2,
@@ -24,9 +25,13 @@ import { StatisticsCard } from './StatisticsCard';
 import { TeamFilters, type TeamFilterValues } from './TeamFilters';
 import { TeamsTable } from './TeamsTable';
 import { EmailLogs } from './EmailLogs';
+import { EvaluationSection } from './EvaluationSection';
+import { PublicAnnouncementSection } from './PublicAnnouncementSection';
 
 export const AdminDashboard: React.FC = () => {
-  const [section, setSection] = useState<AdminSection>('overview');
+  const location = useLocation();
+  const initialSection = (location.state as { section?: AdminSection } | null)?.section || 'overview';
+  const [section, setSection] = useState<AdminSection>(initialSection);
 
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [statsLoading, setStatsLoading] = useState(true);
@@ -196,6 +201,14 @@ export const AdminDashboard: React.FC = () => {
       title: 'Payment Verification Queue',
       subtitle: 'Inspect uploaded payment screenshots and mark payments as Verified or Invalid.',
     },
+    evaluation: {
+      title: 'Team Evaluation & Feedback',
+      subtitle: 'Select an approved team, compose evaluation remarks in the dialogue box, preview the mail template, and send directly to the team lead.',
+    },
+    announcements: {
+      title: 'Public Announcement',
+      subtitle: 'Broadcast a common announcement to all ticked team leads via email.',
+    },
     emails: {
       title: 'Email Notification Logs',
       subtitle: 'Monitor queued, sent, and failed SMTP notifications with manual retry support.',
@@ -317,6 +330,10 @@ export const AdminDashboard: React.FC = () => {
           />
         </div>
       )}
+
+      {section === 'evaluation' && <EvaluationSection onEmailSent={loadStats} />}
+
+      {section === 'announcements' && <PublicAnnouncementSection onAnnouncementSent={loadStats} />}
 
       {section === 'emails' && <EmailLogs onRetrySuccess={loadStats} />}
 

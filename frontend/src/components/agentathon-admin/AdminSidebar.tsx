@@ -1,15 +1,24 @@
 import React from 'react';
 import {
+  Award,
   ClipboardList,
   CreditCard,
   LayoutDashboard,
   LogOut,
   Mail,
+  Megaphone,
   ShieldAlert,
   Users,
 } from 'lucide-react';
 
-export type AdminSection = 'overview' | 'submissions' | 'payments' | 'emails' | 'audit';
+export type AdminSection =
+  | 'overview'
+  | 'submissions'
+  | 'payments'
+  | 'evaluation'
+  | 'announcements'
+  | 'emails'
+  | 'audit';
 
 interface AdminSidebarProps {
   activeSection: AdminSection;
@@ -23,6 +32,8 @@ const NAV_ITEMS: Array<{ id: AdminSection; label: string; icon: React.ReactNode 
   { id: 'overview', label: 'Overview', icon: <LayoutDashboard className="h-4 w-4" /> },
   { id: 'submissions', label: 'Team Submissions', icon: <Users className="h-4 w-4" /> },
   { id: 'payments', label: 'Payment Verification', icon: <CreditCard className="h-4 w-4" /> },
+  { id: 'evaluation', label: 'Evaluation', icon: <Award className="h-4 w-4" /> },
+  { id: 'announcements', label: 'Public Announcement', icon: <Megaphone className="h-4 w-4" /> },
   { id: 'emails', label: 'Email Logs', icon: <Mail className="h-4 w-4" /> },
   { id: 'audit', label: 'Audit Logs', icon: <ClipboardList className="h-4 w-4" /> },
 ];

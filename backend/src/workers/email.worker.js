@@ -13,7 +13,18 @@ export function createEmailWorker({
     if (isProcessing) return { skipped: true };
     isProcessing = true;
     try {
-      return await service.processPendingBatch(10);
+      const batchSize = 25;
+      let totalProcessed = 0;
+      const allResults = [];
+      for (let i = 0; i < 5; i += 1) {
+        const res = await service.processPendingBatch(batchSize);
+        totalProcessed += res.processed || 0;
+        if (Array.isArray(res.results)) {
+          allResults.push(...res.results);
+        }
+        if ((res.processed || 0) < batchSize) break;
+      }
+      return { processed: totalProcessed, results: allResults };
     } catch (err) {
       logger.error('Email worker batch error', { error: err });
       return { processed: 0, error: err?.message };

@@ -14,6 +14,7 @@ export const EmailLogs: React.FC<{ onRetrySuccess?: () => void }> = ({ onRetrySu
     totalPages: 1,
   });
   const [statusFilter, setStatusFilter] = useState('');
+  const [emailTypeFilter, setEmailTypeFilter] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [retryingId, setRetryingId] = useState<string | null>(null);
@@ -22,7 +23,12 @@ export const EmailLogs: React.FC<{ onRetrySuccess?: () => void }> = ({ onRetrySu
     setLoading(true);
     setError(null);
     try {
-      const res = await adminService.listEmailLogs({ page, limit: 20, status: statusFilter });
+      const res = await adminService.listEmailLogs({
+        page,
+        limit: 20,
+        status: statusFilter,
+        emailType: emailTypeFilter,
+      });
       setLogs(res.items);
       setPagination(res.pagination);
     } catch (err) {
@@ -30,7 +36,7 @@ export const EmailLogs: React.FC<{ onRetrySuccess?: () => void }> = ({ onRetrySu
     } finally {
       setLoading(false);
     }
-  }, [statusFilter]);
+  }, [statusFilter, emailTypeFilter]);
 
   useEffect(() => {
     void fetchLogs(1);
@@ -52,18 +58,34 @@ export const EmailLogs: React.FC<{ onRetrySuccess?: () => void }> = ({ onRetrySu
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 border border-white/15 bg-[#0b1118] p-4">
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          aria-label="Filter email logs by status"
-          className="h-10 border border-white/15 bg-[#060a0e] px-3 text-xs font-medium text-white focus:border-gold-400 focus:outline-none"
-        >
-          <option value="">All Email Statuses</option>
-          <option value="QUEUED">Queued</option>
-          <option value="PROCESSING">Processing</option>
-          <option value="SENT">Sent</option>
-          <option value="FAILED">Failed</option>
-        </select>
+        <div className="flex flex-wrap items-center gap-3">
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            aria-label="Filter email logs by status"
+            className="h-10 border border-white/15 bg-[#060a0e] px-3 text-xs font-medium text-white focus:border-gold-400 focus:outline-none"
+          >
+            <option value="">All Email Statuses</option>
+            <option value="QUEUED">Queued</option>
+            <option value="PROCESSING">Processing</option>
+            <option value="SENT">Sent</option>
+            <option value="FAILED">Failed</option>
+          </select>
+
+          <select
+            value={emailTypeFilter}
+            onChange={(e) => setEmailTypeFilter(e.target.value)}
+            aria-label="Filter email logs by type"
+            className="h-10 border border-white/15 bg-[#060a0e] px-3 text-xs font-medium text-white focus:border-gold-400 focus:outline-none"
+          >
+            <option value="">All Email Types</option>
+            <option value="SUBMISSION_CONFIRMATION">Submission Confirmation</option>
+            <option value="TEAM_APPROVED">Team Approved</option>
+            <option value="TEAM_REJECTED">Team Rejected</option>
+            <option value="EVALUATION_FEEDBACK">Evaluation Feedback</option>
+            <option value="PUBLIC_ANNOUNCEMENT">Public Announcement</option>
+          </select>
+        </div>
 
         <button
           type="button"

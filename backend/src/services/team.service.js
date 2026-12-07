@@ -61,6 +61,10 @@ export function createTeamService({
       return teamRepo.getTeamDetailsById(teamUuid);
     },
 
+    async findTeamsByIds(teamUuids) {
+      return teamRepo.findTeamsByIds(teamUuids);
+    },
+
     async approveTeam({ teamUuid, adminId, notes, metadata }) {
       const updated = await teamRepo.approveTeam({
         teamUuid,

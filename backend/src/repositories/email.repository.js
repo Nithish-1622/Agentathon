@@ -141,6 +141,30 @@ export function createEmailRepository({ getClient = getSupabaseAdmin } = {}) {
       if (error) throw new ApiError(500, 'Failed to requeue email');
       return data;
     },
+
+    async enqueueEmails(entries) {
+      if (!Array.isArray(entries) || entries.length === 0) return [];
+      const supabase = getClient();
+      const { data, error } = await supabase
+        .from('email_logs')
+        .insert(
+          entries.map((entry) => ({
+            team_id: entry.teamId,
+            recipient_email: entry.recipientEmail,
+            email_type: entry.emailType,
+            subject: entry.subject,
+            payload: entry.payload || {},
+            status: 'QUEUED',
+            idempotency_key: entry.idempotencyKey,
+          }))
+        )
+        .select('*');
+
+      if (error) {
+        throw new ApiError(500, 'Failed to queue email notifications');
+      }
+      return data || [];
+    },
   };
 }
 

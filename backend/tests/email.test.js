@@ -131,4 +131,45 @@ describe('Gmail API email templates, MIME encoding, OAuth2 send, and retry', () 
 
     expect(updates[1].shouldFailPermanently).toBe(true);
   });
+
+  it('renders EVALUATION_FEEDBACK and PUBLIC_ANNOUNCEMENT templates safely with line breaks', () => {
+    const evalRendered = renderEmailTemplate(
+      {
+        email_type: 'EVALUATION_FEEDBACK',
+        payload: {
+          teamId: 'AG101',
+          teamName: 'Neural Builders',
+          teamLeadName: 'Aarav',
+          projectName: 'AutoAgent',
+          subject: 'Round 2 Review Score <Confirmed>',
+          message: 'Line 1 feedback.\nLine 2 <b>bold</b> note.',
+        },
+      },
+      sampleConfig
+    );
+
+    expect(evalRendered.subject).toBe('Round 2 Review Score <Confirmed>');
+    expect(evalRendered.html).toContain('EVALUATION UPDATE');
+    expect(evalRendered.html).toContain('Line 1 feedback.<br />Line 2 &lt;b&gt;bold&lt;/b&gt; note.');
+    expect(evalRendered.text).toContain('Line 1 feedback.\nLine 2 <b>bold</b> note.');
+
+    const annRendered = renderEmailTemplate(
+      {
+        email_type: 'PUBLIC_ANNOUNCEMENT',
+        payload: {
+          teamId: 'AG102',
+          teamName: 'Vision AI',
+          teamLeadName: 'Meera',
+          subject: 'Reporting Time Updated',
+          message: 'Report at 9:00 AM.\nBring your ID cards.',
+        },
+      },
+      sampleConfig
+    );
+
+    expect(annRendered.subject).toBe('Reporting Time Updated');
+    expect(annRendered.html).toContain('OFFICIAL ANNOUNCEMENT');
+    expect(annRendered.html).toContain('Report at 9:00 AM.<br />Bring your ID cards.');
+    expect(annRendered.text).toContain('Report at 9:00 AM.\nBring your ID cards.');
+  });
 });
