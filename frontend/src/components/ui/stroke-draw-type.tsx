@@ -27,6 +27,7 @@ export interface StrokeDrawTypeProps {
   color?: string;
   accentColor?: string;
   progress?: number;
+  preserveAspectRatio?: string;
   duration?: number;
   stagger?: number;
   completedWordFills?: Readonly<Record<string, ReactNode>>;
@@ -70,8 +71,8 @@ interface Drop {
 
 export function StrokeDrawType({
   text, fontFamily, fontSize = 100, fontWeight = 400,
-  letterSpacing = -0.045, color: ink = "#ffffff", accentColor: accent = "#dc2626",
-  progress, duration = 1.1, stagger = 0.075, completedWordFills, className,
+  letterSpacing = -0.045, color: ink = "#ffffff", accentColor: accent = "#dcae26",
+  progress, preserveAspectRatio, duration = 1.1, stagger = 0.075, completedWordFills, className,
 }: StrokeDrawTypeProps) {
   const strokeWidth = 1.6;
   const fill = ink;
@@ -85,6 +86,7 @@ export function StrokeDrawType({
     glow: `sdt-glow-${uid}`,
   };
 
+  const animationStart = useRef<number | null>(null);
   const measureRef = useRef<SVGTextElement>(null);
   const strokeEls = useRef<(SVGTextElement | null)[]>([]);
   const tipEls = useRef<(SVGTextElement | null)[]>([]);
@@ -141,6 +143,7 @@ export function StrokeDrawType({
       });
     };
     measure();
+    void document.fonts?.load(`${fontWeight} ${FS}px ${fontFamily}`, text).then(measure).catch(() => {});
     document.fonts?.ready.then(measure);
     return () => {
       alive = false;
@@ -323,10 +326,14 @@ export function StrokeDrawType({
       setFinished(fraction === 1);
       return;
     }
-    setFinished(false);
-    render(0, 0, true);
-    const start = performance.now();
-    let last = start;
+    const now = performance.now();
+    const start = animationStart.current ?? now;
+    animationStart.current = start;
+    const elapsed = (now - start) / 1000;
+    render(Math.min(total, elapsed), 0, true);
+    setFinished(elapsed >= total);
+    if (elapsed >= total) return;
+    let last = now;
     let id = 0;
     const tick = (now: number) => {
       const t = (now - start) / 1000;
@@ -367,6 +374,7 @@ export function StrokeDrawType({
       <svg
         aria-hidden="true"
         focusable="false"
+        preserveAspectRatio={preserveAspectRatio}
         viewBox={vb ? vb.map((v) => v.toFixed(2)).join(" ") : "0 -100 600 130"}
         className="block h-auto w-full overflow-visible"
         style={{

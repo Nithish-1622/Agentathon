@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Flame } from '@/components/ui/google-material-icons';
+import { Flame } from 'lucide-react';
 import { apiClient } from '../../api/client';
 import type { Announcement } from '../../types';
 
@@ -62,9 +62,9 @@ export const AnnouncementTicker: React.FC = () => {
   );
 
   return (
-    <div className="relative z-20 flex items-center overflow-hidden border-b-2 border-black bg-[#dc2626] px-3 py-2.5 text-xs text-white shadow-md select-none sm:px-5 sm:py-3 md:text-sm">
+    <div className="relative z-20 flex items-center overflow-hidden border-b-2 border-black bg-[#dcae26] px-3 py-2.5 text-xs text-white shadow-md select-none sm:px-5 sm:py-3 md:text-sm">
       <div className="flex shrink-0 items-center gap-1.5 border border-white/25 bg-black px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white sm:px-3.5 sm:text-xs">
-        <Flame className="h-3.5 w-3.5 animate-pulse text-[#dc2626]" />
+        <Flame className="h-3.5 w-3.5 animate-pulse text-[#dcae26]" />
         <span>IMPORTANT</span>
       </div>
 
