@@ -159,8 +159,8 @@ export function IrisScroll({
                   aria-hidden="true"
                   className="inline-block size-[0.68em] rounded-full align-[-0.02em]"
                   style={{
-                    background: "radial-gradient(circle at 30% 30%, #ffffff 0%, #ef4444 34%, #dc2626 66%, #050507 100%)",
-                    boxShadow: "0 0 32px rgba(220, 38, 38, 0.55)",
+                    background: "radial-gradient(circle at 30% 30%, #ffffff 0%, #efc444 34%, #dcae26 66%, #050507 100%)",
+                    boxShadow: "0 0 32px rgba(220, 174, 38, 0.55)",
                   }}
                 />{" "}
               </>
@@ -181,8 +181,8 @@ export function IrisScroll({
               aria-hidden="true"
               className="inline-block size-[0.68em] rounded-full align-[-0.02em]"
               style={{
-                background: "radial-gradient(circle at 30% 30%, #ffffff 0%, #ef4444 34%, #dc2626 66%, #050507 100%)",
-                boxShadow: "0 0 32px rgba(220, 38, 38, 0.55)",
+                background: "radial-gradient(circle at 30% 30%, #ffffff 0%, #efc444 34%, #dcae26 66%, #050507 100%)",
+                boxShadow: "0 0 32px rgba(220, 174, 38, 0.55)",
               }}
             />
           </>

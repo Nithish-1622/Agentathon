@@ -41,8 +41,8 @@ export const TeamAvatarPicker: React.FC<TeamAvatarPickerProps> = ({
   };
 
   return (
-    <div className={`group relative mx-auto ${circleSize} rounded-full border-[10px] border-[#270d0f] bg-[#532629] p-2 shadow-lg shadow-black/40`}>
-      <div className="flex size-full items-center justify-center overflow-hidden rounded-full bg-red-700 text-white">
+    <div className={`group relative mx-auto ${circleSize} rounded-full border-[10px] border-[#27200d] bg-[#534826] p-2 shadow-lg shadow-black/40`}>
+      <div className="flex size-full items-center justify-center overflow-hidden rounded-full bg-gold-700 text-white">
         {currentOption?.src ? (
           <img
             src={currentOption.src}
@@ -64,7 +64,7 @@ export const TeamAvatarPicker: React.FC<TeamAvatarPickerProps> = ({
         onClick={() => moveSelection(-1)}
         disabled={options.length < 2}
         aria-label={`Previous avatar for ${name || 'team member'}`}
-        className={`absolute -left-3 top-1/2 z-10 flex -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-[#270d0f] text-white shadow-md transition hover:bg-[#b91c1c] disabled:cursor-not-allowed disabled:opacity-40 ${arrowSize}`}
+        className={`absolute -left-3 top-1/2 z-10 flex -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-[#27200d] text-white shadow-md transition hover:bg-[#b9921c] disabled:cursor-not-allowed disabled:opacity-40 ${arrowSize}`}
       >
         <ChevronLeft className={arrowIconSize} />
       </button>
@@ -73,7 +73,7 @@ export const TeamAvatarPicker: React.FC<TeamAvatarPickerProps> = ({
         onClick={() => moveSelection(1)}
         disabled={options.length < 2}
         aria-label={`Next avatar for ${name || 'team member'}`}
-        className={`absolute -right-3 top-1/2 z-10 flex -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-[#270d0f] text-white shadow-md transition hover:bg-[#b91c1c] disabled:cursor-not-allowed disabled:opacity-40 ${arrowSize}`}
+        className={`absolute -right-3 top-1/2 z-10 flex -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-[#27200d] text-white shadow-md transition hover:bg-[#b9921c] disabled:cursor-not-allowed disabled:opacity-40 ${arrowSize}`}
       >
         <ChevronRight className={arrowIconSize} />
       </button>

@@ -3,9 +3,9 @@
 import Timeline from "@/components/ui/timeline";
 
 const settings = {
-  textColor: "var(--color-foreground, #2a0f11)",
-  mutedTextColor: "var(--color-muted-foreground, #8b6466)",
-  activeColor: "#ce222c",
+  textColor: "var(--color-foreground, #2a230f)",
+  mutedTextColor: "var(--color-muted-foreground, #8b8164)",
+  activeColor: "#cea322",
   backgroundColor: "var(--color-background, #ffffff)",
   duration: 1.4,
 };

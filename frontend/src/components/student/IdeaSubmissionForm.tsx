@@ -24,7 +24,7 @@ const steps = [
 ];
 
 const fieldClassName =
-  'w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 transition focus:border-[#b91c1c] focus:outline-none focus:ring-2 focus:ring-[#b91c1c]/15';
+  'w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 transition focus:border-[#b9921c] focus:outline-none focus:ring-2 focus:ring-[#b9921c]/15';
 
 export const IdeaSubmissionForm: React.FC<IdeaSubmissionFormProps> = ({ existingSubmission, onSuccess }) => {
   const [currentStep, setCurrentStep] = useState(0);
@@ -112,7 +112,7 @@ export const IdeaSubmissionForm: React.FC<IdeaSubmissionFormProps> = ({ existing
   return (
     <form onSubmit={handleSubmit} className="space-y-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
       <div className="border-b border-slate-200 pb-4">
-        <h3 className="text-xl font-bold uppercase tracking-wide text-[#b91c1c]">IDEA SUBMISSION</h3>
+        <h3 className="text-xl font-bold uppercase tracking-wide text-[#b9921c]">IDEA SUBMISSION</h3>
       </div>
 
       {msg && (
@@ -121,7 +121,7 @@ export const IdeaSubmissionForm: React.FC<IdeaSubmissionFormProps> = ({ existing
           className={`flex items-center gap-3 rounded-xl border p-4 text-xs font-semibold ${
             msg.type === 'success'
               ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-              : 'border-rose-200 bg-rose-50 text-rose-700'
+              : 'border-gold-200 bg-gold-50 text-gold-700'
           }`}
         >
           {msg.type === 'success' && <CheckCircle className="h-4 w-4 shrink-0" />}
@@ -148,9 +148,9 @@ export const IdeaSubmissionForm: React.FC<IdeaSubmissionFormProps> = ({ existing
               <span
                 className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                   index < currentStep
-                    ? 'bg-[#b91c1c] text-white'
+                    ? 'bg-[#b9921c] text-white'
                     : index === currentStep
-                      ? 'bg-[#b91c1c] text-white ring-4 ring-red-100'
+                      ? 'bg-[#b9921c] text-white ring-4 ring-gold-100'
                       : 'bg-slate-200 text-slate-500'
                 }`}
               >
@@ -158,7 +158,7 @@ export const IdeaSubmissionForm: React.FC<IdeaSubmissionFormProps> = ({ existing
               </span>
               <span
                 className={`hidden text-center text-xs sm:block ${
-                  index === currentStep ? 'font-bold text-[#b91c1c]' : 'text-slate-500'
+                  index === currentStep ? 'font-bold text-[#b9921c]' : 'text-slate-500'
                 }`}
               >
                 {step.title}
@@ -166,9 +166,9 @@ export const IdeaSubmissionForm: React.FC<IdeaSubmissionFormProps> = ({ existing
             </button>
           ))}
         </div>
-        <div className="h-1.5 overflow-hidden rounded-full bg-red-100">
+        <div className="h-1.5 overflow-hidden rounded-full bg-gold-100">
           <motion.div
-            className="h-full rounded-full bg-[#b91c1c]"
+            className="h-full rounded-full bg-[#b9921c]"
             animate={{ width: `${(currentStep / (steps.length - 1)) * 100}%` }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
           />
@@ -258,7 +258,7 @@ export const IdeaSubmissionForm: React.FC<IdeaSubmissionFormProps> = ({ existing
             <div className="space-y-4">
               <div>
                 <label htmlFor="idea-ppt" className="mb-2 flex items-center gap-2 text-xs font-bold text-slate-700">
-                  <Link className="h-4 w-4 text-[#b91c1c]" />
+                  <Link className="h-4 w-4 text-[#b9921c]" />
                   <span>PPT / Presentation PDF Link <span className="font-normal text-slate-500">(optional)</span></span>
                 </label>
                 <input
@@ -272,7 +272,7 @@ export const IdeaSubmissionForm: React.FC<IdeaSubmissionFormProps> = ({ existing
               </div>
               <div>
                 <label htmlFor="idea-github" className="mb-2 flex items-center gap-2 text-xs font-bold text-slate-700">
-                  <Code2 className="h-4 w-4 text-[#b91c1c]" />
+                  <Code2 className="h-4 w-4 text-[#b9921c]" />
                   <span>GitHub Repository Link <span className="font-normal text-slate-500">(optional)</span></span>
                 </label>
                 <input
@@ -286,7 +286,7 @@ export const IdeaSubmissionForm: React.FC<IdeaSubmissionFormProps> = ({ existing
               </div>
               <div>
                 <label htmlFor="idea-video" className="mb-2 flex items-center gap-2 text-xs font-bold text-slate-700">
-                  <Video className="h-4 w-4 text-[#b91c1c]" />
+                  <Video className="h-4 w-4 text-[#b9921c]" />
                   <span>Demo Video Link <span className="font-normal text-slate-500">(optional)</span></span>
                 </label>
                 <input
@@ -298,7 +298,7 @@ export const IdeaSubmissionForm: React.FC<IdeaSubmissionFormProps> = ({ existing
                   className={fieldClassName}
                 />
               </div>
-              <p className="rounded-xl bg-red-50 px-4 py-3 text-xs leading-relaxed text-red-900">
+              <p className="rounded-xl bg-gold-50 px-4 py-3 text-xs leading-relaxed text-gold-900">
                 Make sure any shared PPT, repository, or video links are accessible to your evaluators.
               </p>
             </div>
@@ -324,7 +324,7 @@ export const IdeaSubmissionForm: React.FC<IdeaSubmissionFormProps> = ({ existing
           <button
             type="button"
             onClick={goToNextStep}
-            className="flex items-center gap-2 rounded-xl bg-[#b91c1c] px-6 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-[#991b1b]"
+            className="flex items-center gap-2 rounded-xl bg-[#b9921c] px-6 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-[#997a1b]"
           >
             Next
             <ChevronRight className="h-4 w-4" />
@@ -333,7 +333,7 @@ export const IdeaSubmissionForm: React.FC<IdeaSubmissionFormProps> = ({ existing
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex items-center gap-2 rounded-xl bg-[#b91c1c] px-6 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-[#991b1b] disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex items-center gap-2 rounded-xl bg-[#b9921c] px-6 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-[#997a1b] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Send className="h-4 w-4 text-white" />
             <span>{isSubmitting ? 'Saving Proposal...' : 'Submit Idea Proposal'}</span>

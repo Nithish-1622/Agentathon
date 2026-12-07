@@ -67,16 +67,16 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   /* ---------- materials ---------- */
   // Lambert keeps per-pixel cost low; everything static is merged below into a few draw calls
   const M = {
-    shoji: new THREE.MeshLambertMaterial({ map: shojiTex, emissive: new THREE.Color("#ff9d4a"), emissiveMap: shojiTex, emissiveIntensity: 0.45, side: THREE.DoubleSide }),
-    shaftWall: new THREE.MeshLambertMaterial({ color: "#e5aa75", map: shaftPaper, emissive: "#ff983e", emissiveMap: shaftPaper, emissiveIntensity: 0.65 }),
+    shoji: new THREE.MeshLambertMaterial({ map: shojiTex, emissive: new THREE.Color("#ffd24a"), emissiveMap: shojiTex, emissiveIntensity: 0.45, side: THREE.DoubleSide }),
+    shaftWall: new THREE.MeshLambertMaterial({ color: "#e5c975", map: shaftPaper, emissive: "#ffcf3e", emissiveMap: shaftPaper, emissiveIntensity: 0.65 }),
     wood: new THREE.MeshLambertMaterial({ map: woodTex }),
-    beam: new THREE.MeshLambertMaterial({ color: "#1d0d08" }),
-    red: new THREE.MeshLambertMaterial({ color: "#8e0a1f", emissive: new THREE.Color("#3a0008") }),
+    beam: new THREE.MeshLambertMaterial({ color: "#1d1808" }),
+    gold: new THREE.MeshLambertMaterial({ color: "#8e6d0a", emissive: new THREE.Color("#3a2c00") }),
     tatami: new THREE.MeshLambertMaterial({ map: tatamiTex }),
-    lantern: new THREE.MeshLambertMaterial({ color: "#ffcf8a", emissive: new THREE.Color("#ff7a1a"), emissiveIntensity: 2.4 }),
+    lantern: new THREE.MeshLambertMaterial({ color: "#ffcf8a", emissive: new THREE.Color("#ffc61a"), emissiveIntensity: 2.4 }),
   };
   // floating rooms/stairs (instanced only) dissolve as they near the lens, so a tumbling block never fills the view
-  [M.shoji, M.wood, M.tatami, M.beam, M.red].forEach((mat) => {
+  [M.shoji, M.wood, M.tatami, M.beam, M.gold].forEach((mat) => {
     mat.onBeforeCompile = (sh) => {
       sh.vertexShader = sh.vertexShader
         .replace("void main() {", "#ifdef USE_INSTANCING\nvarying float vNearD;\n#endif\nvoid main() {")
@@ -87,8 +87,8 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
       );
     };
   });
-  scene.add(new THREE.HemisphereLight("#ff9a6a", "#1a0610", 0.5));
-  const camLight = new THREE.PointLight("#ff8a8a", 18, 26, 1.6);
+  scene.add(new THREE.HemisphereLight("#ffda6a", "#1a1506", 0.5));
+  const camLight = new THREE.PointLight("#ffe28a", 18, 26, 1.6);
   scene.add(camLight);
 
   const box = (w, h, d, mat) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -122,20 +122,21 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
         p.position.set(x, fy + 3, z);
         world.add(p);
       });
-      const lin = box(7.4, 0.45, 0.55, M.red);
+      const lin = box(7.4, 0.45, 0.55, M.gold);
       lin.position.set(0, fy + 6.1, z);
       world.add(lin);
       const lin2 = box(6.8, 0.25, 0.4, M.beam);
       lin2.position.set(0, fy + 5.5, z);
       world.add(lin2);
-      const side = i % 2 ? 1 : -1;
-      for (let k = 0; k < 2; k++) {
-        const s = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 5.4), M.shoji);
-        s.position.set(side * 3.05, fy + 2.75, z - 2.2 - k * 2.6);
-        s.rotation.y = (side * Math.PI) / 2;
-        world.add(s);
+      for (const side of [-1, 1]) {
+        for (let k = 0; k < 2; k++) {
+          const s = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 5.4), M.shoji);
+          s.position.set(side * 3.05, fy + 2.75, z - 2.2 - k * 2.6);
+          s.rotation.y = (-side * Math.PI) / 2;
+          world.add(s);
+        }
+        lantern(-side * 2.4, fy + 4.8, z - 5, world);
       }
-      lantern(-side * 2.4, fy + 4.8, z - 5, world);
     }
   }
 
@@ -216,7 +217,7 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   const rooms = new THREE.Group();
   scene.add(rooms);
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const roomMats = [M.shoji, M.wood, M.tatami, M.beam, M.red];
+  const roomMats = [M.shoji, M.wood, M.tatami, M.beam, M.gold];
   const perMat = mobile ? 22 : 44;
   const boxGeo = new THREE.BoxGeometry(1, 1, 1);
   const instanced = [];
@@ -405,7 +406,7 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   routePoint(0, DY, DOOR_Z, doorway.position);
   doorway.rotation.x = -turnAngle(DOOR_Z);
   scene.add(doorway);
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 6.2), new THREE.MeshBasicMaterial({ color: "#ff1030", fog: false, toneMapped: false }));
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 6.2), new THREE.MeshBasicMaterial({ color: "#ffc310", fog: false, toneMapped: false }));
   glow.position.z = -0.6;
   doorway.add(glow);
   const doorL = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 6), M.shoji);
@@ -414,15 +415,104 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   const doorR = doorL.clone();
   doorR.position.x = 1.6;
   doorway.add(doorR);
-  const df = box(7.4, 0.5, 0.5, M.red);
+  const df = box(7.4, 0.5, 0.5, M.gold);
   df.position.y = 3.2;
   doorway.add(df);
 
-  /* ---------- timeline gate positions & progress fractions (3D hanging panels removed) ---------- */
-  const nights = NIGHT_GATES.map((n) => ({
-    ...n,
-    pos: routePoint(0, n.fy + 4.35, n.z),
-  }));
+  /* ---------- suspended timeline boards ---------- */
+  const tickerUpdates = [];
+  const createTicker = (gate) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 460;
+    const context = canvas.getContext("2d");
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    if (!context) return { texture, draw: () => {}, animated: false };
+
+    const rows = [
+      { text: gate.what.toUpperCase(), y: 336, font: "800 44px 'Outfit', sans-serif", color: "#efc444" },
+      { text: gate.at, y: 404, font: "600 28px 'DM Sans', sans-serif", color: "rgba(255,255,255,.9)" },
+    ].filter((row) => row.text);
+    const visibleWidth = canvas.width - 128;
+    const gap = 96;
+    const measuredRows = rows.map((row) => {
+      context.font = row.font;
+      return { ...row, width: context.measureText(row.text).width };
+    });
+    const animated = measuredRows.some((row) => row.width > visibleWidth);
+
+    const draw = (elapsed) => {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.textAlign = "left";
+      context.textBaseline = "alphabetic";
+      measuredRows.forEach((row) => {
+        context.save();
+        context.beginPath();
+        context.rect(64, row.y - 48, visibleWidth, 58);
+        context.clip();
+        context.font = row.font;
+        context.fillStyle = row.color;
+
+        if (row.width <= visibleWidth) {
+          context.fillText(row.text, 64, row.y);
+        } else {
+          const cycle = row.width + gap;
+          let x = 64 - ((elapsed * 92) % cycle);
+          while (x < canvas.width - 64) {
+            context.fillText(row.text, x, row.y);
+            x += cycle;
+          }
+        }
+        context.restore();
+      });
+      texture.needsUpdate = true;
+    };
+
+    draw(0);
+    return { texture, draw, animated };
+  };
+
+  NIGHT_GATES.forEach((gate) => {
+    const board = new THREE.Group();
+    routePoint(0, gate.fy + 6, gate.z, board.position);
+    board.rotation.x = -turnAngle(gate.z);
+
+    const beam = box(7.4, 0.42, 0.55, M.gold);
+    board.add(beam);
+    const signFrame = box(6.45, 2.5, 0.2, M.beam);
+    signFrame.position.set(0, -1.3, 0);
+    board.add(signFrame);
+    for (const x of [-2.65, 2.65]) {
+      const hanger = box(0.1, 0.95, 0.12, M.gold);
+      hanger.position.set(x, -0.5, 0);
+      board.add(hanger);
+    }
+
+    const plaqueTexture = canvasTex(1024, 460, drawPlaque(gate));
+    const plaqueMaterial = new THREE.MeshBasicMaterial({
+      map: plaqueTexture,
+      side: THREE.DoubleSide,
+    });
+    const plaque = new THREE.Mesh(new THREE.PlaneGeometry(6.15, 2.2), plaqueMaterial);
+    plaque.position.set(0, -1.3, 0.111);
+    board.add(plaque);
+
+    const ticker = createTicker(gate);
+    const tickerMaterial = new THREE.MeshBasicMaterial({
+      map: ticker.texture,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const tickerPlane = new THREE.Mesh(new THREE.PlaneGeometry(6.15, 2.2), tickerMaterial);
+    tickerPlane.position.set(0, -1.3, 0.116);
+    board.add(tickerPlane);
+    tickerUpdates.push(ticker);
+    scene.add(board);
+  });
+
+  const nights = NIGHT_GATES.map((n) => ({ ...n }));
   // where on the scroll (0..1) the camera passes each gate: invert the same easing the camera uses
   const progressAt = (z) => {
     const bu = routeFraction(z);
@@ -450,7 +540,7 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   }
   const dg = new THREE.BufferGeometry();
   dg.setAttribute("position", new THREE.BufferAttribute(dust, 3));
-  const dustMat = new THREE.PointsMaterial({ color: "#ffb36b", size: 0.08, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
+  const dustMat = new THREE.PointsMaterial({ color: "#ffda6b", size: 0.08, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
   scene.add(new THREE.Points(dg, dustMat));
 
   /* ---------- biwa shifts: the castle rearranges itself ---------- */
@@ -535,7 +625,6 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   const clock = new THREE.Clock();
   const fwd = new THREE.Vector3();
   const tmp = new THREE.Vector3();
-  const tmp2 = new THREE.Vector3();
   const smoothstep = THREE.MathUtils.smoothstep;
 
   const frame = () => {
@@ -602,19 +691,21 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
 
     // world motion
     glideRooms(dt);
+    tickerUpdates.forEach((ticker) => {
+      if (ticker.animated) ticker.draw(t);
+    });
     M.lantern.emissiveIntensity = 2 + Math.sin(t * 9) * 0.25 + Math.sin(t * 23) * 0.15 + lv * 1.5;
     M.shoji.emissiveIntensity = 0.42 + lv * 0.3 + shiftKick * 0.15;
     dustMat.size = 0.08 + lv * 0.12;
 
-    // which Night gate are we at?
-    // only a gate still ahead of (or just under) the camera counts; once passed its date goes at once
+    // Leave the next board unobstructed before showing its event text.
     let night = -1;
-    let nearestGate = 1e9;
     for (let i = 0; i < nights.length; i++) {
-      const gd = camera.position.distanceTo(nights[i].pos);
-      if (gd < (i === 0 ? 11 : 13) && gd < nearestGate && p > 0.14 && p < 0.86 && tmp2.subVectors(nights[i].pos, camera.position).dot(fwd) > -3) {
+      const nextGateProgress = nights[i + 1]?.p ?? 0.86;
+      const boardPreviewStart = nextGateProgress - 0.06;
+      if (p >= nights[i].p + 0.006 && p < boardPreviewStart && p < 0.86) {
         night = i;
-        nearestGate = gd;
+        break;
       }
     }
     if (night !== pendingNight) {

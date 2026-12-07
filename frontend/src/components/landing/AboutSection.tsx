@@ -9,14 +9,14 @@ export const AboutSection: React.FC = () => {
   };
 
   return (
-    <section id="about" className="py-16 sm:py-20 bg-gradient-to-b from-white/55 via-red-50/50 to-white/55 backdrop-blur-[2px] border-y border-red-300/70 relative scroll-mt-20">
+    <section id="about" className="py-16 sm:py-20 bg-gradient-to-b from-white/55 via-gold-50/50 to-white/55 backdrop-blur-[2px] border-y border-gold-300/70 relative scroll-mt-20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         {/* Header Style */}
         <ScrollReveal direction="up" distance={20} duration={700} className="text-center max-w-3xl mx-auto space-y-3">
           <h2 data-arrow-target="true" className="inline-flex flex-wrap items-baseline justify-center gap-3 sm:gap-5 text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight font-serif">
             <span style={{ fontFamily: '"Momo Signature", cursive', fontWeight: 400 }}>Why</span>
-            <SpecialText inView once speed={28} className="text-[#ed3a45] font-extrabold tracking-wide">Vyugam AI</SpecialText>
+            <SpecialText inView once speed={28} className="text-[#edc03a] font-extrabold tracking-wide">Vyugam AI</SpecialText>
             <span className="text-2xl sm:text-4xl font-normal">?</span>
           </h2>
         </ScrollReveal>
@@ -41,7 +41,7 @@ export const AboutSection: React.FC = () => {
       <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6">
         <button
           onClick={scrollToTop}
-          className="w-9 h-9 sm:w-10 sm:h-10 rounded-none bg-[#b91c1c] hover:bg-red-900 text-white flex items-center justify-center transition-all shadow-md cursor-pointer"
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-none bg-[#b9921c] hover:bg-gold-900 text-white flex items-center justify-center transition-all shadow-md cursor-pointer"
           title="Scroll to top"
         >
           <ChevronUp className="w-5 h-5" />

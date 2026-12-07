@@ -26,9 +26,9 @@ export function canvasTex(
 
 export const drawShoji: CanvasDrawer = (g, w, h) => {
   const grd = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, h * 0.7);
-  grd.addColorStop(0, "#ffe4e6");
-  grd.addColorStop(0.5, "#dc2626");
-  grd.addColorStop(1, "#450a0a");
+  grd.addColorStop(0, "#fff8e4");
+  grd.addColorStop(0.5, "#dcae26");
+  grd.addColorStop(1, "#45360a");
   g.fillStyle = grd;
   g.fillRect(0, 0, w, h);
   g.strokeStyle = "#0a0507";
@@ -50,7 +50,7 @@ export const drawShoji: CanvasDrawer = (g, w, h) => {
 };
 
 export const drawWood: CanvasDrawer = (g, w, h) => {
-  const palette = ["#141418", "#1a1416", "#101014", "#1f1517"];
+  const palette = ["#141418", "#1a1814", "#101014", "#1f1c15"];
   for (let i = 0; i < 8; i++) {
     g.fillStyle = palette[i % 4];
     g.fillRect(0, (i * h) / 8, w, h / 8);
@@ -60,7 +60,7 @@ export const drawWood: CanvasDrawer = (g, w, h) => {
     g.moveTo(0, (i * h) / 8);
     g.lineTo(w, (i * h) / 8);
     g.stroke();
-    g.strokeStyle = "rgba(220,38,38,.08)";
+    g.strokeStyle = "rgba(220,174,38,.08)";
     for (let k = 0; k < 5; k++) {
       g.beginPath();
       const y = (i * h) / 8 + (Math.random() * h) / 8;
@@ -74,7 +74,7 @@ export const drawWood: CanvasDrawer = (g, w, h) => {
 export const drawTatami: CanvasDrawer = (g, w, h) => {
   g.fillStyle = "#18181b";
   g.fillRect(0, 0, w, h);
-  g.strokeStyle = "rgba(220,38,38,.12)";
+  g.strokeStyle = "rgba(220,174,38,.12)";
   for (let y = 0; y < h; y += 4) {
     g.beginPath();
     g.moveTo(0, y);
@@ -94,7 +94,7 @@ export const drawPlaque =
     bg.addColorStop(1, "#080406");
     g.fillStyle = bg;
     g.fillRect(0, 0, w, h);
-    g.strokeStyle = "#dc2626";
+    g.strokeStyle = "#dcae26";
     g.lineWidth = 14;
     g.strokeRect(7, 7, w - 14, h - 14);
     g.strokeStyle = "rgba(255,255,255,.22)";
@@ -102,6 +102,11 @@ export const drawPlaque =
     g.strokeRect(26, 26, w - 52, h - 52);
 
     g.textBaseline = "alphabetic";
+    g.textAlign = "left";
+    g.fillStyle = "#fbbf24";
+    g.font = "800 34px 'Outfit', sans-serif";
+    g.fillText("NIGHT " + n.n, 64, 86);
+
     g.textAlign = "right";
     g.fillStyle = "rgba(255,255,255,.35)";
     g.font = "800 54px 'Outfit', sans-serif";
@@ -110,20 +115,15 @@ export const drawPlaque =
     g.textAlign = "left";
     g.fillStyle = "#ffffff";
     g.font = "900 128px 'Outfit', sans-serif";
-    g.fillText(n.day, 64, 234);
-
     const dw = g.measureText(n.day).width;
-    g.fillStyle = "#ef4444";
+    g.fillStyle = "#efc444";
     g.font = "800 44px 'Space Grotesk', sans-serif";
-    g.fillText(n.yr, 64 + dw + 24, 234);
-
-    g.fillStyle = "#ef4444";
-    g.font = "800 44px 'Outfit', sans-serif";
-    g.fillText(n.what.toUpperCase(), 64, 336);
-
-    if (n.at) {
-      g.fillStyle = "rgba(255,255,255,.82)";
-      g.font = "600 28px 'DM Sans', sans-serif";
-      g.fillText(n.at, 64, 404);
-    }
+    const yw = g.measureText(n.yr).width;
+    const dateX = (w - dw - 24 - yw) / 2;
+    g.fillStyle = "#ffffff";
+    g.font = "900 128px 'Outfit', sans-serif";
+    g.fillText(n.day, dateX, 234);
+    g.fillStyle = "#efc444";
+    g.font = "800 44px 'Space Grotesk', sans-serif";
+    g.fillText(n.yr, dateX + dw + 24, 234);
   };

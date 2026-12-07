@@ -81,10 +81,10 @@ export interface SlatCountPreloaderProps {
 }
 
 const PRESETS: Record<SlatPreset, SlatPalette> = {
-  vermilion: { background: "#ec472c", ink: "#0d0a0a", accent: "#fff1df" },
-  ink: { background: "#0f0e0d", ink: "#ec472c", accent: "#f4ede2" },
-  paper: { background: "#efe9dd", ink: "#141312", accent: "#ec472c" },
-  cobalt: { background: "#d11d28", ink: "#f3efe6", accent: "#ffcd3c" },
+  vermilion: { background: "#ecbc2c", ink: "#0d0a0a", accent: "#fff7df" },
+  ink: { background: "#0f0e0d", ink: "#ecbc2c", accent: "#f4ede2" },
+  paper: { background: "#efe9dd", ink: "#141312", accent: "#ecbc2c" },
+  cobalt: { background: "#d1a41d", ink: "#f3efe6", accent: "#ffcd3c" },
 }
 
 const DEFAULT_FONT_STACK = "'DM Sans', sans-serif"

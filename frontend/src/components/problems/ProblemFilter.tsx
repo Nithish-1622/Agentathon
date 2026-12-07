@@ -35,7 +35,7 @@ export const ProblemFilter: React.FC<ProblemFilterProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by PS Code, Title, Tech Stack..."
-            className="w-full bg-slate-50 border border-slate-300 rounded-none pl-10 pr-9 py-2.5 text-xs md:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all"
+            className="w-full bg-slate-50 border border-slate-300 rounded-none pl-10 pr-9 py-2.5 text-xs md:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-gold-600 focus:ring-1 focus:ring-gold-600 transition-all"
           />
           {search && (
             <button
@@ -52,7 +52,7 @@ export const ProblemFilter: React.FC<ProblemFilterProps> = ({
           
           {/* Category Dropdown */}
           <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-none px-3 py-1.5 text-xs text-slate-700">
-            <Filter className="w-3.5 h-3.5 text-red-600" />
+            <Filter className="w-3.5 h-3.5 text-gold-600" />
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}

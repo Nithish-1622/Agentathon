@@ -1,189 +1,109 @@
 .orb-hero {
-  --header-height: 77px;
+  --gold: #ffcf67;
   position: relative;
-  height: 270svh;
-  background: #000;
-  color: #fff;
-}
-
-.orb-hero__stage {
-  --assemble: 0;
-  --timer-reveal: 0;
-  position: sticky;
-  top: var(--header-height);
-  height: calc(100svh - var(--header-height));
-  overflow: hidden;
   isolation: isolate;
-  container-type: size;
-}
-
-.orb-hero__film {
-  position: absolute;
-  inset: 0 0 auto;
-  height: calc(86% - 35% * var(--assemble));
   overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  min-height: max(38rem, 100svh);
+  padding-inline: 3.45%;
+  color: #f8f6ed;
+  background: #060a0e;
 }
-
-.orb-hero__film video {
+.orb-hero__background {
   position: absolute;
-  left: 50%;
+  z-index: -2;
+  right: -5%;
   top: 50%;
-  height: auto;
-  width: min(177.78cqh, 155vw);
+  transform: translateY(-50%);
   max-width: none;
-  transform: translate(-71%, -50%) scale(calc(0.86 - 0.32 * var(--assemble)));
-  transform-origin: 71% center;
-  mask-image: linear-gradient(to bottom, transparent, black 7%, black 92%, transparent),
-              linear-gradient(to right, transparent, black 7%, black 92%, transparent);
+  width: 82%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  mask-image: linear-gradient(to right, transparent, black 16%), linear-gradient(to bottom, transparent, black 12%, black 80%, transparent 99%);
   mask-composite: intersect;
 }
-
-.orb-hero__idle {
-  opacity: var(--idle-opacity, 1);
-  pointer-events: none;
-}
-
-.orb-hero__running {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 420ms ease-in-out;
-}
-
-.orb-hero__running[data-playing='true'] {
-  opacity: 1;
-}
-
-.orb-hero__title {
-  position: absolute;
-  inset: 51% 0 34%;
-  display: grid;
-  place-items: center;
-  padding-inline: 5%;
-}
-
-.orb-hero__title svg {
-  max-height: 13cqh;
-}
-
-.orb-hero__title svg > g[fill="#ffffff"] > text:nth-child(-n + 2) {
-  fill: #dc2626;
-}
-
-.orb-hero__title svg > g[stroke="#ffffff"] > text:nth-child(-n + 2) {
-  stroke: #dc2626;
-}
-
-.orb-hero__gif,
-.orb-hero__gif-fill {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* The SVG clip provides the exact letter shapes for the GIF. */
-.orb-hero__gif-fill {
-  background-clip: border-box;
-  color: transparent;
-  position: relative;
-  isolation: isolate;
-  opacity: 0;
-}
-
-.orb-hero__gif-fill[data-loaded='true'] {
-  animation: orb-word-fill-in 1.2s ease-in-out both;
-}
-
-/* Colorize the GIF's moving highlights, then uncover the same frames in purple. */
-.orb-hero__gif-fill[data-loaded='true']::after {
+.orb-hero::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: #dc2626;
-  mix-blend-mode: color;
-  animation: orb-release-crimson 3.4s ease-in-out both;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #060a0e 0%, #060a0ef0 16%, #060a0e85 30%, transparent 47%),
+    linear-gradient(0deg, #060a0ee8, transparent 20%, transparent 84%, #060a0e9c);
 }
-
-@keyframes orb-release-crimson {
-  0%, 32% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-/* The parent glyph clip keeps the extra red stroke entirely inside AI. */
-.orb-hero__title [data-completed-word='AI'] .stroke-draw-inner-edge {
-  stroke: #dc2626;
-  stroke-width: 5;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .orb-hero__gif { display: none; }
-}
-
-/* The finished SVG letters clip this fill to their original outlines. */
-.orb-hero__word-fill {
+.orb-hero__navigation { min-width: 0; margin-inline: -3.7%; }
+.orb-hero__navigation .sg-nav-shell { max-width: none; }
+.orb-hero__copy { position: relative; width: 36%; align-self: center; padding-block: 2rem; }
+.orb-hero__dept, .orb-hero__facts { font: 500 clamp(.8rem,1.22vw,1.35rem) ui-monospace,monospace; letter-spacing: .045em; }
+.orb-hero h1 { width: 100%; margin: clamp(.9rem,2svh,1.5rem) 0; }
+.orb-hero__logo {
   display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 6.1 / 1;
+  object-fit: cover;
+  object-position: center;
+}
+.orb-hero__logo--light { width: 102.8%; margin-left: -2.8%; mix-blend-mode: screen; }
+.orb-hero__logo--gold { display: none; width: 100.72%; margin-left: -0.72%; }
+.orb-hero__tagline { font: 400 clamp(1.1rem,2vw,2.25rem) 'Outfit',sans-serif; }
+.orb-hero__countdown {
+  --countdown-size: clamp(1.25rem, 3.65vw, 3.15rem);
+  --countdown-gap: clamp(.35rem, 1vw, .9rem);
+  width: fit-content;
+  max-width: 100%;
+  margin-top: clamp(1.3rem, 4.3svh, 3rem);
+  gap: .65rem;
+}
+.orb-hero__facts { display: flex; align-items: center; justify-content: space-between; min-height: 9.8svh; padding-block: 1rem; border-top: 1px solid #ded5bc9c; }
+.orb-hero__facts > span::before { content: ''; position: absolute; left: -5vw; top: 8%; height: 84%; border-left: 1px solid #dfd8c9; }
+.orb-hero__facts > span { position: relative; }
+@media (max-width: 680px) and (orientation: portrait) {
+  .orb-hero { padding-inline: 5%; min-height: max(45rem,100svh); }
+  .orb-hero__navigation { margin-inline: -5.56%; }
+  .orb-hero__copy { align-self: start; width: 88%; max-width: 28rem; padding-top: 5svh; }
+  .orb-hero__background { width: 136%; height: 42%; top: auto; bottom: 8%; right: -15%; transform: none; object-fit: cover; }
+  .orb-hero::before { background: linear-gradient(0deg,#060a0e 3%,transparent 22%,transparent 47%,#060a0e 59%); }
+  .orb-hero__countdown {
+    --countdown-size: clamp(1.2rem, 5.8vw, 1.75rem);
+    margin-top: 1rem;
+    width: 100%;
+  }
+  .orb-hero__countdown .relative.inline-grid {
+    width: 100%;
+    column-gap: clamp(0.15rem, 1vw, 0.3rem) !important;
+  }
+  .orb-hero__countdown [data-vc-label] {
+    padding-left: 0 !important;
+    font-size: clamp(7px, 2.2vw, 8px) !important;
+    letter-spacing: 0.05em !important;
+  }
+  .orb-hero__facts { display: grid; grid-template-columns: 1fr auto; gap: .5rem; }
+  .orb-hero__facts > span::before { display: none; }
+}
+
+.theme-light .orb-hero {
+  color: #060a0e;
   background: #fff;
-  animation: orb-word-fill-in 1.8s ease-in-out both;
 }
-
-.orb-hero__word-fill > span,
-.orb-hero__word-fill .groot-orb {
-  mix-blend-mode: normal;
+.theme-light .orb-hero::before {
+  background: linear-gradient(90deg, #fff 0%, #fff 27%, #fffffff2 35%, #ffffff59 40%, transparent 44%);
 }
-
-.orb-hero__word-fill .groot-orb {
-  width: 46%;
-  height: 185%;
+.theme-light .orb-hero__logo--light { display: none; }
+.theme-light .orb-hero__logo--gold { display: block; }
+.theme-light .orb-hero__dept,
+.theme-light .orb-hero__tagline,
+.theme-light .orb-hero__countdown,
+.theme-light .orb-hero__facts {
+  color: #060a0e;
 }
+.theme-light .orb-hero__facts { border-color: rgba(6, 10, 14, 0.24); }
+.theme-light .orb-hero__facts > span::before { border-color: rgba(6, 10, 14, 0.24); }
 
-@keyframes orb-word-fill-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@media (max-width: 680px) and (orientation: portrait) {
+  .theme-light .orb-hero::before {
+    background: linear-gradient(0deg, #fff 3%, transparent 22%, transparent 47%, #fff 59%);
+  }
 }
-
-.orb-hero__timer {
-  position: absolute;
-  inset: 66% 0 auto;
-  opacity: var(--timer-reveal);
-  transform: translateY(calc(1rem * (1 - var(--timer-reveal))));
-}
-
-.orb-hero__cue {
-  position: absolute;
-  bottom: 8%;
-  width: 100%;
-  display: grid;
-  justify-items: center;
-  gap: 0.7rem;
-  color: #a3a3a3;
-  font: 600 0.65rem 'Space Grotesk', sans-serif;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  opacity: calc(1 - var(--assemble) * 4);
-  pointer-events: none;
-}
-
-.orb-hero__cue i {
-  width: 1px;
-  height: 1.75rem;
-  background: #dc2626;
-}
-
-@media (max-width: 760px) {
-  .orb-hero { --header-height: 67px; }
-  .orb-hero__film video { width: min(177.78cqh, 195vw); }
-}
-
-@media (max-height: 540px) and (orientation: landscape) {
-  .orb-hero__timer { inset-block-start: 64%; transform: scale(0.72); transform-origin: top; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .orb-hero__word-fill { animation: none; }
-  .orb-hero__running { display: none; }
-  .orb-hero__idle { display: none; }
-  .orb-hero { height: auto; }
-  .orb-hero__stage { --assemble: 1; --timer-reveal: 1; position: relative; top: 0; }
-}
-

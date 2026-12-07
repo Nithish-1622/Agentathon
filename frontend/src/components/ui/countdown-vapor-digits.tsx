@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { gatherParticles } from "./gather-particles";
+import { ParticleTitle } from "./particle-title";
 
 // ---------------------------------------------------------------------------
 // deterministic 2-octave value noise — house field, no deps
@@ -64,6 +66,7 @@ export function VaporCountdown({
   className = "",
   style,
   color,
+  revealDigits = false,
 }: {
   /** countdown target — Date, ISO string, or epoch ms; defaults to 24h from mount */
   targetDate?: Date | string | number;
@@ -75,9 +78,11 @@ export function VaporCountdown({
   style?: React.CSSProperties;
   /** grain and text color */
   color?: string;
+  revealDigits?: boolean;
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const introRef = useRef<HTMLCanvasElement>(null);
   const timeRef = useRef<HTMLTimeElement>(null);
 
   // stable primitive for the deps array (Date identity churns per render)
@@ -153,10 +158,10 @@ export function VaporCountdown({
     // ---- canvas / particle state (unused under reduced motion) -------------
     const ctx = canvas.getContext("2d");
 
-    // grain color tracks explicit prop or real foreground token — defaults to dark navy #111111
-    let grainColor = color || "#111111";
+    // grain color tracks explicit prop or real foreground token — defaults to dark navy #060a0e
+    let grainColor = color || "#060a0e";
     const updateGrainColor = () => {
-      grainColor = color || getComputedStyle(digitEls[0]).color || "#111111";
+      grainColor = color || getComputedStyle(digitEls[0]).color || "#060a0e";
     };
     updateGrainColor();
 
@@ -464,7 +469,8 @@ export function VaporCountdown({
     digits = toDigits();
     for (let s = 0; s < totalDigits; s++) digitEls[s].textContent = digits.charAt(s);
     applyDateTime();
-    if (remaining() > 0) schedule();
+    const intro = introRef.current;
+    if ((!intro || reduced || !ctx) && remaining() > 0) schedule();
 
     if (reduced || !ctx) {
       // reduced motion: canvas stays hidden (CSS), the real <time> is visible
@@ -474,25 +480,30 @@ export function VaporCountdown({
       };
     }
 
-    let ro: ResizeObserver | undefined;
-    // raster only after font has loaded
-    const fontsReady =
-      typeof document !== "undefined" && document?.fonts?.ready
-        ? document.fonts.ready
-        : Promise.resolve();
-
-    fontsReady.then(() => {
+    init();
+    let stopIntro: (() => void) | undefined;
+    const finishIntro = () => {
+      if (intro) intro.hidden = true;
+      canvas.style.removeProperty("opacity");
+      if (!disposed) tick();
+    };
+    const introFrame = intro && requestAnimationFrame(() => {
+      stopIntro = gatherParticles(intro, ctx, grainColor,
+        (opacity) => { canvas.style.opacity = String(opacity); }, finishIntro);
+      if (!stopIntro) finishIntro();
+    });
+    const ro = new ResizeObserver(([entry]) => {
+      if (!entry) return;
+      const w = Math.round(entry.contentRect.width);
+      const h = Math.round(entry.contentRect.height);
+      if (w !== lastW || h !== lastH) init();
+    });
+    ro.observe(root);
+    const font = getComputedStyle(digitEls[0]);
+    void document.fonts?.load(`${font.fontWeight} ${font.fontSize} ${font.fontFamily}`, "0123456789").then(() => {
       if (disposed) return;
       init();
-      ro = new ResizeObserver((entries) => {
-        const entry = entries[0];
-        if (!entry) return;
-        const w = Math.round(entry.contentRect.width);
-        const h = Math.round(entry.contentRect.height);
-        if (w !== lastW || h !== lastH) init();
-      });
-      ro.observe(root);
-    });
+    }).catch(() => {});
 
     // re-derive grain color on theme toggle — class/data-theme flips on
     // documentElement, and OS-level scheme changes fire through matchMedia.
@@ -510,14 +521,25 @@ export function VaporCountdown({
 
     return () => {
       disposed = true;
+      if (introFrame) cancelAnimationFrame(introFrame);
+      stopIntro?.();
+      if (intro) intro.hidden = true;
+      canvas.style.removeProperty("opacity");
       if (timer) clearTimeout(timer);
       cancelAnimationFrame(raf);
       raf = 0;
-      ro?.disconnect();
+      ro.disconnect();
       mo.disconnect();
       colorScheme.removeEventListener("change", onThemeChange);
     };
-  }, [targetKey, numGroups, totalDigits, color]);
+  }, [targetKey, numGroups, totalDigits, color, revealDigits]);
+
+  const overlayStyle = {
+    left: -PAD_X,
+    top: -PAD_TOP,
+    width: `calc(100% + ${PAD_X * 2}px)`,
+    height: `calc(100% + ${PAD_TOP + PAD_BOTTOM}px)`,
+  };
 
   return (
     <div
@@ -547,22 +569,20 @@ export function VaporCountdown({
         labels.map((label) => (
           <span
             key={label}
+            data-vc-label
             className="text-center font-mono text-[9px] md:text-[10px] tracking-[0.25em] pl-[0.25em] text-current font-black"
           >
-            {label}
+            {revealDigits ? <ParticleTitle text={label} /> : label}
           </span>
         ))}
       <canvas
         ref={canvasRef}
         aria-hidden
         className="pointer-events-none absolute motion-reduce:hidden"
-        style={{
-          left: -PAD_X,
-          top: -PAD_TOP,
-          width: `calc(100% + ${PAD_X * 2}px)`,
-          height: `calc(100% + ${PAD_TOP + PAD_BOTTOM}px)`,
-        }}
+        style={overlayStyle}
       />
+      {revealDigits && <canvas ref={introRef} aria-hidden hidden
+        className="pointer-events-none absolute motion-reduce:hidden" style={overlayStyle} />}
     </div>
   );
 }

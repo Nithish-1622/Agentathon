@@ -21,10 +21,10 @@ interface Ripple {
 
 /**
  * PurpleInteractiveBg
- * Full-viewport red + white animated background that reacts smoothly to:
+ * Full-viewport gold + white animated background that reacts smoothly to:
  * - Page scrolling (parallax depth shift + kinetic wave surge proportional to scroll speed)
  * - Mouse movement (magnetic node repulsion/attraction, spotlight glow, constellation links)
- * - Mouse clicks (expanding red shockwave ripples)
+ * - Mouse clicks (expanding gold shockwave ripples)
  */
 export const PurpleInteractiveBg: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -171,20 +171,20 @@ export const PurpleInteractiveBg: React.FC = () => {
         }
       }
 
-      // 1. Pointer spotlight halo (bright white core + red bloom)
+      // 1. Pointer spotlight halo (bright white core + gold bloom)
       if (pointer.active) {
         const halo = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 260);
         halo.addColorStop(0, 'rgba(255,255,255,0.78)');
-        halo.addColorStop(0.28, 'rgba(247,85,95,0.28)');
-        halo.addColorStop(0.65, 'rgba(194,21,31,0.14)');
-        halo.addColorStop(1, 'rgba(194,21,31,0)');
+        halo.addColorStop(0.28, 'rgba(247,206,85,0.28)');
+        halo.addColorStop(0.65, 'rgba(194,151,21,0.14)');
+        halo.addColorStop(1, 'rgba(194,151,21,0)');
         ctx.fillStyle = halo;
         ctx.beginPath();
         ctx.arc(pointer.x, pointer.y, 260, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 2. Scroll-reactive & pointer-interactive red dot lattice
+      // 2. Scroll-reactive & pointer-interactive gold dot lattice
       const scrollOffset = (currentScrollY * 0.35) % DOT_SPACING;
       const cols = Math.ceil(width / DOT_SPACING) + 2;
       const rows = Math.ceil(height / DOT_SPACING) + 2;
@@ -193,7 +193,7 @@ export const PurpleInteractiveBg: React.FC = () => {
       const activeDots: Array<{ x: number; y: number; r: number; alpha: number }> = [];
 
       ctx.save();
-      ctx.fillStyle = `rgba(194, 21, 31, ${0.19 + scrollEnergyBoost * 0.12})`;
+      ctx.fillStyle = `rgba(194, 151, 21, ${0.19 + scrollEnergyBoost * 0.12})`;
       ctx.beginPath();
 
       for (let c = 0; c < cols; c++) {
@@ -248,31 +248,31 @@ export const PurpleInteractiveBg: React.FC = () => {
       ctx.fill();
       ctx.restore();
 
-      // Render energized red-and-white dots
+      // Render energized gold-and-white dots
       for (let i = 0; i < activeDots.length; i++) {
         const d = activeDots[i];
-        ctx.fillStyle = `rgba(247, 85, 95, ${d.alpha * 0.42})`;
+        ctx.fillStyle = `rgba(247, 206, 85, ${d.alpha * 0.42})`;
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r * 1.75, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = d.alpha > 0.62 ? `rgba(255,255,255,0.96)` : `rgba(194, 21, 31, ${d.alpha})`;
+        ctx.fillStyle = d.alpha > 0.62 ? `rgba(255,255,255,0.96)` : `rgba(194, 151, 21, ${d.alpha})`;
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
         ctx.fill();
 
         if (d.alpha > 0.62) {
-          ctx.strokeStyle = `rgba(194, 21, 31, ${d.alpha})`;
+          ctx.strokeStyle = `rgba(194, 151, 21, ${d.alpha})`;
           ctx.lineWidth = 1.2;
           ctx.stroke();
         }
       }
 
-      // 3. Scroll-reactive red flowing sine ribbons
+      // 3. Scroll-reactive gold flowing sine ribbons
       const ribbonDefs = [
-        { freq: 0.0024, amp: 32 + scrollEnergyBoost * 22, speed: 0.65, yBase: height * 0.26, color: `rgba(247, 85, 95, ${0.22 + scrollEnergyBoost * 0.14})` },
-        { freq: 0.0019, amp: 40 + scrollEnergyBoost * 24, speed: -0.5, yBase: height * 0.56, color: `rgba(194, 21, 31, ${0.18 + scrollEnergyBoost * 0.12})` },
-        { freq: 0.0028, amp: 26 + scrollEnergyBoost * 18, speed: 0.45, yBase: height * 0.78, color: `rgba(101, 16, 21, ${0.14 + scrollEnergyBoost * 0.12})` },
+        { freq: 0.0024, amp: 32 + scrollEnergyBoost * 22, speed: 0.65, yBase: height * 0.26, color: `rgba(247, 206, 85, ${0.22 + scrollEnergyBoost * 0.14})` },
+        { freq: 0.0019, amp: 40 + scrollEnergyBoost * 24, speed: -0.5, yBase: height * 0.56, color: `rgba(194, 151, 21, ${0.18 + scrollEnergyBoost * 0.12})` },
+        { freq: 0.0028, amp: 26 + scrollEnergyBoost * 18, speed: 0.45, yBase: height * 0.78, color: `rgba(101, 80, 16, ${0.14 + scrollEnergyBoost * 0.12})` },
       ];
 
       ribbonDefs.forEach((rb, idx) => {
@@ -324,7 +324,7 @@ export const PurpleInteractiveBg: React.FC = () => {
         projectedNodes.push({ x: drawX, y: drawY, r: n.radius, hue: n.hue });
       }
 
-      // Draw red links between close nodes and cursor
+      // Draw gold links between close nodes and cursor
       ctx.lineWidth = 1.15;
       for (let i = 0; i < projectedNodes.length; i++) {
         const a = projectedNodes[i];
@@ -333,7 +333,7 @@ export const PurpleInteractiveBg: React.FC = () => {
           const dist = Math.hypot(a.x - b.x, a.y - b.y);
           if (dist < 155) {
             const alpha = (1 - dist / 155) * (0.28 + scrollEnergyBoost * 0.16);
-            ctx.strokeStyle = `rgba(194, 21, 31, ${alpha})`;
+            ctx.strokeStyle = `rgba(194, 151, 21, ${alpha})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -345,7 +345,7 @@ export const PurpleInteractiveBg: React.FC = () => {
           const distMouse = Math.hypot(a.x - pointer.x, a.y - pointer.y);
           if (distMouse < 205) {
             const alpha = (1 - distMouse / 205) * 0.55;
-            ctx.strokeStyle = `rgba(194, 21, 31, ${alpha})`;
+            ctx.strokeStyle = `rgba(194, 151, 21, ${alpha})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(pointer.x, pointer.y);
@@ -354,7 +354,7 @@ export const PurpleInteractiveBg: React.FC = () => {
         }
       }
 
-      // Draw crisp red and white node shapes
+      // Draw crisp gold and white node shapes
       for (let i = 0; i < projectedNodes.length; i++) {
         const p = projectedNodes[i];
         ctx.beginPath();
@@ -362,17 +362,17 @@ export const PurpleInteractiveBg: React.FC = () => {
         if (p.hue === 'white') {
           ctx.fillStyle = 'rgba(255,255,255,0.96)';
           ctx.fill();
-          ctx.strokeStyle = 'rgba(194,21,31,0.65)';
+          ctx.strokeStyle = 'rgba(194,151,21,0.65)';
           ctx.lineWidth = 1.4;
           ctx.stroke();
         } else if (p.hue === 'deep') {
-          ctx.fillStyle = 'rgba(101,16,21,0.52)';
+          ctx.fillStyle = 'rgba(101,80,16,0.52)';
           ctx.fill();
         } else if (p.hue === 'vivid') {
-          ctx.fillStyle = 'rgba(194,21,31,0.56)';
+          ctx.fillStyle = 'rgba(194,151,21,0.56)';
           ctx.fill();
         } else {
-          ctx.fillStyle = 'rgba(247,85,95,0.62)';
+          ctx.fillStyle = 'rgba(247,206,85,0.62)';
           ctx.fill();
         }
       }
@@ -380,7 +380,7 @@ export const PurpleInteractiveBg: React.FC = () => {
       // 5. Render expanding click shockwave rings
       for (let i = 0; i < ripples.length; i++) {
         const rip = ripples[i];
-        ctx.strokeStyle = `rgba(194, 21, 31, ${rip.alpha * 0.55})`;
+        ctx.strokeStyle = `rgba(194, 151, 21, ${rip.alpha * 0.55})`;
         ctx.lineWidth = 2.2;
         ctx.beginPath();
         ctx.arc(rip.x, rip.y, rip.radius, 0, Math.PI * 2);
@@ -406,23 +406,23 @@ export const PurpleInteractiveBg: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none bg-gradient-to-br from-[#fff1f2] via-[#fff1f2] to-[#fee2e2]"
+      className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none bg-gradient-to-br from-[#fffcf1] via-[#fffcf1] to-[#fef7e2]"
       aria-hidden="true"
     >
-      {/* Scroll-parallax atmospheric red glows */}
+      {/* Scroll-parallax atmospheric gold glows */}
       <div
         ref={orbTopRef}
-        className="absolute -top-24 -left-24 w-[580px] h-[580px] rounded-full bg-red-500/30 blur-3xl will-change-transform"
+        className="absolute -top-24 -left-24 w-[580px] h-[580px] rounded-full bg-gold-500/30 blur-3xl will-change-transform"
       />
       <div
         ref={orbMidRef}
-        className="absolute top-[26%] -right-24 w-[520px] h-[520px] rounded-full bg-red-400/25 blur-3xl will-change-transform"
+        className="absolute top-[26%] -right-24 w-[520px] h-[520px] rounded-full bg-gold-400/25 blur-3xl will-change-transform"
       />
       <div
         ref={orbBotRef}
-        className="absolute -bottom-28 left-[18%] w-[620px] h-[620px] rounded-full bg-[#c2151f]/22 blur-3xl will-change-transform"
+        className="absolute -bottom-28 left-[18%] w-[620px] h-[620px] rounded-full bg-[#c29715]/22 blur-3xl will-change-transform"
       />
-      <div className="absolute top-[55%] left-[5%] w-[360px] h-[360px] rounded-full bg-red-400/20 blur-3xl pointer-events-none" />
+      <div className="absolute top-[55%] left-[5%] w-[360px] h-[360px] rounded-full bg-gold-400/20 blur-3xl pointer-events-none" />
 
       {/* 60fps Interactive Dot Matrix + Constellation Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />

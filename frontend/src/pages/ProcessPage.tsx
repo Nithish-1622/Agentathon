@@ -74,25 +74,25 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ setActiveTab, onOpenAu
     <div className="min-h-screen bg-slate-50 flex flex-col">
       
       {/* Page Header */}
-      <section className="bg-gradient-to-b from-white via-red-50/40 to-slate-50 border-b border-slate-200 py-12 lg:py-16 relative overflow-hidden">
+      <section className="bg-gradient-to-b from-white via-gold-50/40 to-slate-50 border-b border-slate-200 py-12 lg:py-16 relative overflow-hidden">
         <div className="absolute inset-0 vyugam-network-bg opacity-30 pointer-events-none" />
         
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider">
-            <button onClick={() => setActiveTab('home')} className="hover:text-[#b91c1c] transition-colors cursor-pointer">
+            <button onClick={() => setActiveTab('home')} className="hover:text-[#b9921c] transition-colors cursor-pointer">
               Home
             </button>
             <span>/</span>
-            <span className="text-[#b91c1c]">Project Implementation</span>
+            <span className="text-[#b9921c]">Project Implementation</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-red-50 border border-red-200 text-[#b91c1c] text-xs font-bold shadow-xs">
-            <Layers className="w-3.5 h-3.5 text-red-700" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-gold-50 border border-gold-200 text-[#b9921c] text-xs font-bold shadow-xs">
+            <Layers className="w-3.5 h-3.5 text-gold-700" />
             <span>COMPREHENSIVE COMPETITION ROADMAP</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#b91c1c] tracking-tight font-serif">
-            Project <span className="text-red-700">Implementation</span> & Roadmap
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#b9921c] tracking-tight font-serif">
+            Project <span className="text-gold-700">Implementation</span> & Roadmap
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 font-medium max-w-3xl">
@@ -108,8 +108,8 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ setActiveTab, onOpenAu
           {/* Phase Cards Timeline */}
           <div className="space-y-8">
             <div className="text-center max-w-2xl mx-auto space-y-2">
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#b91c1c] font-serif">
-                4-Stage <span className="text-red-700">Hackathon Journey</span>
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#b9921c] font-serif">
+                4-Stage <span className="text-gold-700">Hackathon Journey</span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-500">
                 Each milestone is reviewed transparently by our academic and industry jury panels.
@@ -120,11 +120,11 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ setActiveTab, onOpenAu
               {phases.map((item: any, idx: number) => (
                 <div
                   key={idx}
-                  className="bg-slate-50 rounded-none p-6 border border-slate-200 hover:border-[#b91c1c] hover:shadow-lg transition-all duration-300 flex flex-col justify-between space-y-4 relative group"
+                  className="bg-slate-50 rounded-none p-6 border border-slate-200 hover:border-[#b9921c] hover:shadow-lg transition-all duration-300 flex flex-col justify-between space-y-4 relative group"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold text-[#b91c1c] font-mono tracking-wider">
+                      <span className="text-xs font-extrabold text-[#b9921c] font-mono tracking-wider">
                         {item.step}
                       </span>
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-none ${
@@ -136,12 +136,12 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ setActiveTab, onOpenAu
                       </span>
                     </div>
 
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-[#b91c1c] transition-colors leading-snug">
+                    <h3 className="text-base font-bold text-slate-900 group-hover:text-[#b9921c] transition-colors leading-snug">
                       {item.title}
                     </h3>
 
                     <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                      <Calendar className="w-3.5 h-3.5 text-[#b91c1c]" />
+                      <Calendar className="w-3.5 h-3.5 text-[#b9921c]" />
                       <span>{item.date}</span>
                     </div>
 
@@ -150,7 +150,7 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ setActiveTab, onOpenAu
                     </p>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-200/80 flex items-center gap-1 text-[11px] font-bold text-[#b91c1c]">
+                  <div className="pt-2 border-t border-slate-200/80 flex items-center gap-1 text-[11px] font-bold text-[#b9921c]">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Milestone #{idx + 1}</span>
                   </div>
@@ -162,12 +162,12 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ setActiveTab, onOpenAu
           {/* Evaluation Rubrics & Criteria */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-50 p-8 sm:p-10 rounded-none border border-slate-200">
             <div className="lg:col-span-6 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-red-100 text-[#b91c1c] text-xs font-bold">
-                <Award className="w-3.5 h-3.5 text-red-700" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-gold-100 text-[#b9921c] text-xs font-bold">
+                <Award className="w-3.5 h-3.5 text-gold-700" />
                 <span>OFFICIAL EVALUATION METRICS</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#b91c1c] font-serif">
-                How Will Your Idea Be <span className="text-red-700">Evaluated</span>?
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#b9921c] font-serif">
+                How Will Your Idea Be <span className="text-gold-700">Evaluated</span>?
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Jury scores are calculated systematically against five weighted dimensions to ensure equitable, merit-based selection.
@@ -175,7 +175,7 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ setActiveTab, onOpenAu
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <button
                   onClick={() => setActiveTab('problems')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold text-xs shadow-md transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none bg-[#b9921c] hover:bg-[#997a1b] text-white font-bold text-xs shadow-md transition-all cursor-pointer"
                 >
                   <span>Select Problem Statement</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -195,7 +195,7 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ setActiveTab, onOpenAu
               {rubrics.map((r: any, i: number) => (
                 <div key={i} className="flex items-center justify-between p-3.5 bg-white rounded-none border border-slate-200 shadow-xs">
                   <span className="text-xs sm:text-sm font-bold text-slate-800">{r.criteria}</span>
-                  <span className="text-xs sm:text-sm font-black font-mono text-[#b91c1c] bg-red-50 px-2.5 py-1 rounded-none border border-red-200">
+                  <span className="text-xs sm:text-sm font-black font-mono text-[#b9921c] bg-gold-50 px-2.5 py-1 rounded-none border border-gold-200">
                     {r.weight}
                   </span>
                 </div>

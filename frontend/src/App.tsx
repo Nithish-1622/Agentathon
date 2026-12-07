@@ -10,6 +10,9 @@ import { HeroSection } from './components/landing/HeroSection';
 import { AgentathonDetailsSection } from './components/landing/AgentathonDetailsSection';
 import { FAQSection } from './components/landing/FAQSection';
 import { ContactSection } from './components/landing/ContactSection';
+import { ParticipantPassSection } from './components/landing/ParticipantPassSection';
+import { TestimonialsSection } from './components/ui/testimonials-with-marquee';
+import { EdgeMechanicalSparks } from './components/ui/edge-mechanical-sparks';
 import { useAuth } from './context/AuthContext';
 import { PencilLoader } from './components/ui/loader-1';
 
@@ -22,15 +25,52 @@ const AdminEntryRedirect = React.lazy(() => import('./components/agentathon-admi
 const AdminDashboardPage = React.lazy(() => import('./components/agentathon-admin/AdminDashboard'));
 const TeamDetailsPage = React.lazy(() => import('./components/agentathon-admin/TeamDetails'));
 
+const PARTICIPANT_TESTIMONIALS = [
+  {
+    author: {
+      name: 'Aarav Menon',
+      handle: '@aarav_agents',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=faces',
+    },
+    text: 'Shipping an autonomous multi-tool agent under 24 hours pushed our entire team to think beyond prompt wrappers into real systems engineering.',
+  },
+  {
+    author: {
+      name: 'Diya Krishnan',
+      handle: '@diya_ml',
+      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=faces',
+    },
+    text: 'The industry-backed problem statements made every debug session worth it. Mentor feedback during Round 2 completely leveled up our architecture.',
+  },
+  {
+    author: {
+      name: 'Rohan Kulkarni',
+      handle: '@rohan_builds',
+      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=faces',
+    },
+    text: 'Best hackathon energy on campus — from hardware edge-agent demos to live agent evaluations, the bar was genuinely inspiring.',
+  },
+  {
+    author: {
+      name: 'Sneha Iyer',
+      handle: '@sneha_ai',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=faces',
+    },
+    text: 'Having both software and hardware agent tracks let our robotics squad collaborate directly with LLM engineers for the first time.',
+  },
+];
+
 const MainAppContent: React.FC = () => {
   const { isLoading: isAuthLoading } = useAuth();
   const [activeTab, setActiveTab] = useState<string>('home');
+  const [showImportantBanner, setShowImportantBanner] = useState(false);
+  const [lightMode, setLightMode] = useState(false);
 
   // Synchronize state with browser URL hash
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      const validTabs = ['home', 'about', 'sectors', 'problems-section', 'process', 'timeline', 'sponsors', 'faq', 'contact', 'agentic-engineering', 'event-details', 'prizes', 'rules', 'student-portal', 'evaluator-portal'];
+      const validTabs = ['home', 'about', 'sectors', 'problems-section', 'process', 'timeline', 'sponsors', 'faq', 'contact', 'pass', 'event-details', 'prizes', 'rules', 'student-portal', 'evaluator-portal'];
       if (validTabs.includes(hash)) {
         const normalizedTab = hash === 'timeline' ? 'process' : hash;
         setActiveTab(normalizedTab);
@@ -44,7 +84,9 @@ const MainAppContent: React.FC = () => {
           setTimeout(() => document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' }), 120);
         } else if (normalizedTab === 'contact') {
           setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 120);
-        } else if (['agentic-engineering', 'event-details', 'problems-section', 'sponsors', 'prizes', 'rules'].includes(normalizedTab)) {
+        } else if (normalizedTab === 'pass') {
+          setTimeout(() => document.getElementById('pass')?.scrollIntoView({ behavior: 'smooth' }), 120);
+        } else if (['event-details', 'problems-section', 'sponsors', 'prizes', 'rules'].includes(normalizedTab)) {
           setTimeout(() => document.getElementById(normalizedTab)?.scrollIntoView({ behavior: 'smooth' }), 120);
         }
       }
@@ -60,22 +102,26 @@ const MainAppContent: React.FC = () => {
 
   // Sync activeTab with scroll position when on main page
   useEffect(() => {
-    if (!['home', 'about', 'sectors', 'process', 'faq', 'contact', 'agentic-engineering', 'event-details', 'prizes', 'rules'].includes(activeTab)) return;
+    if (!['home', 'about', 'sectors', 'problems-section', 'process', 'prizes', 'sponsors', 'faq', 'contact', 'pass', 'event-details', 'rules'].includes(activeTab)) return;
 
     const handleScroll = () => {
       const scrollPos = window.scrollY + 250;
       const sections = [
-        ['contact', 'contact'],
         ['faq', 'faq'],
+        ['pass', 'pass'],
+        ['contact', 'contact'],
+        ['sponsors', 'sponsors'],
+        ['prizes', 'prizes'],
         ['timeline', 'process'],
         ['rules', 'rules'],
-        ['prizes', 'prizes'],
+        ['problems-section', 'problems-section'],
         ['event-details', 'event-details'],
-        ['agentic-engineering', 'agentic-engineering'],
       ] as const;
       const currentSection = sections.find(([id]) => {
         const element = document.getElementById(id);
-        return element && scrollPos >= element.offsetTop;
+        if (!element) return false;
+        const top = element.getBoundingClientRect().top + window.scrollY;
+        return scrollPos >= top;
       });
       const nextTab = currentSection?.[1] ?? 'home';
       if (activeTab !== nextTab) {
@@ -88,7 +134,7 @@ const MainAppContent: React.FC = () => {
   }, [activeTab]);
 
   const handleTabChange = (tab: string) => {
-    if (['agentic-engineering', 'event-details', 'problems-section', 'sponsors', 'prizes', 'rules'].includes(tab)) {
+    if (['event-details', 'problems-section', 'sponsors', 'prizes', 'rules', 'pass'].includes(tab)) {
       setActiveTab(tab);
       window.location.hash = `#${tab}`;
       document.getElementById(tab)?.scrollIntoView({ behavior: 'smooth' });
@@ -179,7 +225,7 @@ const MainAppContent: React.FC = () => {
 
   if (isAuthLoading) {
     return (
-      <div className="min-h-screen w-full bg-[#0a0a0b] flex flex-col items-center justify-center p-6 select-none">
+      <div className="min-h-screen w-full bg-[#060a0e] flex flex-col items-center justify-center p-6 select-none">
         <PencilLoader size={180} text="Entering AI Agentathon..." />
       </div>
     );
@@ -193,18 +239,24 @@ const MainAppContent: React.FC = () => {
       case 'process':
       case 'faq':
       case 'contact':
-      case 'agentic-engineering':
       case 'event-details':
       case 'problems-section':
       case 'sponsors':
       case 'prizes':
       case 'rules':
+      case 'pass':
         return (
           <>
-            <HeroSection />
             <AgentathonDetailsSection />
-            <FAQSection setActiveTab={handleTabChange} />
             <ContactSection />
+            <ParticipantPassSection />
+            <FAQSection setActiveTab={handleTabChange} />
+            <TestimonialsSection
+              title="WORDS FROM PARTICIPANTS"
+              description="Reflections from builders, researchers, and finalists who shipped autonomous systems at Agentathon."
+              testimonials={PARTICIPANT_TESTIMONIALS}
+            />
+            <EdgeMechanicalSparks />
           </>
         );
 
@@ -215,26 +267,33 @@ const MainAppContent: React.FC = () => {
         return <EvaluatorDashboard />;
 
       default:
-        return (
-          <HeroSection />
-        );
+        return null;
     }
   };
 
-  return (
-    <div className="min-h-screen flex flex-col bg-[#000000] text-white font-sans selection:bg-[#dc2626] selection:text-white relative">
-      {/* Static Black + Crimson Red Atmospheric Background */}
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_80%_60%_at_15%_15%,rgba(220,38,38,0.12),transparent_65%),radial-gradient(ellipse_75%_60%_at_85%_85%,rgba(185,28,28,0.1),transparent_65%)]"
-      />
-
-      <AnnouncementTicker />
-
+  const siteNavigation = (
+    <>
+      {showImportantBanner && <AnnouncementTicker />}
       <Navbar
         activeTab={activeTab}
         setActiveTab={handleTabChange}
+        showImportantBanner={showImportantBanner}
+        onToggleImportantBanner={() => setShowImportantBanner((visible) => !visible)}
+        lightMode={lightMode}
+        onToggleTheme={() => setLightMode((enabled) => !enabled)}
       />
+    </>
+  );
+
+  return (
+    <div className={`min-h-screen flex flex-col bg-[#060a0e] text-white font-sans selection:bg-[#dcae26] selection:text-[#060a0e] relative${lightMode ? ' theme-light' : ''}`}>
+      {/* Static Black + gold Gold Atmospheric Background */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_80%_60%_at_15%_15%,rgba(220, 174, 38, 0.12),transparent_65%),radial-gradient(ellipse_75%_60%_at_85%_85%,rgba(185, 146, 28, 0.1),transparent_65%)]"
+      />
+
+      {activeTab.endsWith('-portal') ? siteNavigation : <HeroSection navigation={siteNavigation} lightMode={lightMode} />}
 
       <main className="flex-grow relative z-10">
         <React.Suspense

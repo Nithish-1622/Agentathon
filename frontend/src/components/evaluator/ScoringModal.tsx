@@ -62,7 +62,7 @@ export const ScoringModal: React.FC<ScoringModalProps> = ({ submission, onClose,
         <div className="p-6 border-b border-slate-200 flex items-center justify-between bg-slate-50">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="bg-red-50 text-[#c8102e] font-mono font-bold px-2.5 py-0.5 rounded text-xs border border-red-200">
+              <span className="bg-gold-50 text-[#c89a10] font-mono font-bold px-2.5 py-0.5 rounded text-xs border border-gold-200">
                 JURY SCORING SHEET
               </span>
               <span className="text-xs text-slate-500">Team Submission Evaluation</span>
@@ -78,7 +78,7 @@ export const ScoringModal: React.FC<ScoringModalProps> = ({ submission, onClose,
         <form onSubmit={handleSubmitScore} className="p-6 overflow-y-auto space-y-6 text-xs text-slate-700">
           
           {msg && (
-            <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl">
+            <div className="p-3 bg-gold-50 border border-gold-200 text-gold-700 rounded-xl">
               {msg}
             </div>
           )}
@@ -86,25 +86,25 @@ export const ScoringModal: React.FC<ScoringModalProps> = ({ submission, onClose,
           {/* Submission Details Summary Card */}
           <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
             <div className="flex items-center justify-between text-slate-600">
-              <span>Problem Statement: <strong className="text-[#c8102e] font-mono">{submission.problem_statement_id}</strong></span>
+              <span>Problem Statement: <strong className="text-[#c89a10] font-mono">{submission.problem_statement_id}</strong></span>
               <span>Category: <strong className="text-slate-800">{submission.ps_category || 'AI'}</strong></span>
             </div>
             <p className="text-slate-600 text-xs leading-relaxed">{submission.executive_summary}</p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               {submission.ppt_url && (
-                <a href={submission.ppt_url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-[#c8102e] font-bold hover:underline">
+                <a href={submission.ppt_url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-[#c89a10] font-bold hover:underline">
                   <FileText className="w-3.5 h-3.5" />
                   <span>PPT PDF</span>
                 </a>
               )}
               {submission.github_url && (
-                <a href={submission.github_url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-red-600 font-bold hover:underline">
+                <a href={submission.github_url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-gold-600 font-bold hover:underline">
                   <Code2 className="w-3.5 h-3.5" />
                   <span>GitHub Repo</span>
                 </a>
               )}
               {submission.demo_video_url && (
-                <a href={submission.demo_video_url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-red-600 font-bold hover:underline">
+                <a href={submission.demo_video_url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-gold-600 font-bold hover:underline">
                   <Video className="w-3.5 h-3.5" />
                   <span>Video Demo</span>
                 </a>
@@ -113,10 +113,10 @@ export const ScoringModal: React.FC<ScoringModalProps> = ({ submission, onClose,
           </div>
 
           {/* Vyugam AI 5 Criterion Sliders */}
-          <div className="space-y-4 bg-red-50/30 p-5 rounded-2xl border border-red-100">
+          <div className="space-y-4 bg-gold-50/30 p-5 rounded-2xl border border-gold-100">
             <h4 className="text-sm font-bold text-[#111111] uppercase tracking-wider flex items-center justify-between">
               <span>Vyugam AI Evaluation Rubric (100 Points Max)</span>
-              <span className="text-xl font-black font-mono text-[#c8102e] bg-white border border-red-200 px-3 py-1 rounded-xl shadow-xs">
+              <span className="text-xl font-black font-mono text-[#c89a10] bg-white border border-gold-200 px-3 py-1 rounded-xl shadow-xs">
                 {totalScore} / 100
               </span>
             </h4>
@@ -134,7 +134,7 @@ export const ScoringModal: React.FC<ScoringModalProps> = ({ submission, onClose,
                     <span className="font-bold text-slate-800">{criterion.label}</span>
                     <p className="text-[10px] text-slate-500">{criterion.desc}</p>
                   </div>
-                  <span className="font-mono font-bold text-[#c8102e] text-sm">{criterion.val} / 20</span>
+                  <span className="font-mono font-bold text-[#c89a10] text-sm">{criterion.val} / 20</span>
                 </div>
                 <input
                   type="range"
@@ -142,7 +142,7 @@ export const ScoringModal: React.FC<ScoringModalProps> = ({ submission, onClose,
                   max="20"
                   value={criterion.val}
                   onChange={(e) => criterion.setter(Number(e.target.value))}
-                  className="w-full accent-[#c8102e] cursor-pointer"
+                  className="w-full accent-[#c89a10] cursor-pointer"
                 />
               </div>
             ))}
@@ -158,7 +158,7 @@ export const ScoringModal: React.FC<ScoringModalProps> = ({ submission, onClose,
               value={comments}
               onChange={(e) => setComments(e.target.value)}
               placeholder="Provide constructive feedback for the team..."
-              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-[#c8102e] focus:ring-1 focus:ring-[#c8102e]"
+              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-[#c89a10] focus:ring-1 focus:ring-[#c89a10]"
             />
           </div>
 
@@ -178,8 +178,8 @@ export const ScoringModal: React.FC<ScoringModalProps> = ({ submission, onClose,
                       ? dec === 'Shortlist'
                         ? 'bg-emerald-50 border-emerald-500 text-emerald-700 shadow-sm'
                         : dec === 'Reject'
-                        ? 'bg-rose-50 border-rose-500 text-rose-700 shadow-sm'
-                        : 'bg-red-50 border-[#c8102e] text-[#c8102e] shadow-sm'
+                        ? 'bg-gold-50 border-gold-500 text-gold-700 shadow-sm'
+                        : 'bg-gold-50 border-[#c89a10] text-[#c89a10] shadow-sm'
                       : 'bg-slate-50 border-slate-300 text-slate-600 hover:border-slate-400'
                   }`}
                 >
@@ -201,7 +201,7 @@ export const ScoringModal: React.FC<ScoringModalProps> = ({ submission, onClose,
             <button
               type="submit"
               disabled={isSaving}
-              className="px-6 py-2 bg-[#c8102e] hover:bg-red-700 text-white font-bold rounded-xl shadow-md transition-all disabled:opacity-50"
+              className="px-6 py-2 bg-[#c89a10] hover:bg-gold-700 text-white font-bold rounded-xl shadow-md transition-all disabled:opacity-50"
             >
               {isSaving ? 'Saving Score...' : 'Submit Evaluation Score'}
             </button>

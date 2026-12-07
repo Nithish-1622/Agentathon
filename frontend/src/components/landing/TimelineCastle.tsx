@@ -23,19 +23,30 @@ export const TimelineCastle: React.FC = () => {
   const [staticTimeline, setStaticTimeline] = useState(false);
   const [night, setNight] = useState<TimelineGate | null>(null);
   const [gates, setGates] = useState<TimelineGate[]>([]);
+  const [passedGateIndex, setPassedGateIndex] = useState(-1);
   const gatesRef = useRef<TimelineGate[]>([]);
 
   // Castle HUD listeners
   useEffect(() => {
+    const updatePassedGateIndex = () => {
+      const progress = window.CASTLE?.progress ?? 0;
+      let passedIndex = -1;
+      gatesRef.current.forEach((gate, index) => {
+        if (progress >= gate.p + 0.006) passedIndex = index;
+      });
+      setPassedGateIndex(passedIndex);
+    };
     const onNight = (e: Event) => {
       const i = (e as CustomEvent<number>).detail;
       setNight(i < 0 ? null : gatesRef.current[i] ?? null);
+      updatePassedGateIndex();
     };
     const onGates = (e: Event) => {
       const list = (e as CustomEvent<TimelineGate[]>).detail;
       gatesRef.current = list;
       setNight(null);
       setGates(list);
+      updatePassedGateIndex();
     };
     window.addEventListener('castle-night', onNight);
     window.addEventListener('castle-gates', onGates);
@@ -143,7 +154,19 @@ export const TimelineCastle: React.FC = () => {
         .to({}, { duration: 0.04 }, 0.96);
     }, sectionEl);
 
+    let lastViewportWidth = window.innerWidth;
+    let refreshFrame = 0;
+    const refreshOnWidthChange = () => {
+      if (window.innerWidth === lastViewportWidth) return;
+      lastViewportWidth = window.innerWidth;
+      cancelAnimationFrame(refreshFrame);
+      refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+    window.addEventListener('resize', refreshOnWidthChange, { passive: true });
+
     return () => {
+      window.removeEventListener('resize', refreshOnWidthChange);
+      cancelAnimationFrame(refreshFrame);
       ctx.revert();
     };
   }, [staticTimeline]);
@@ -154,16 +177,24 @@ export const TimelineCastle: React.FC = () => {
       id="timeline"
       data-tone="dark"
       data-static={staticTimeline}
-      className="relative z-[5] scroll-mt-24 overflow-hidden border-t border-white/10 bg-black text-white"
+      className="relative z-[5] scroll-mt-24 overflow-hidden border-t border-white/10 bg-[#060a0e] text-white"
     >
       {staticTimeline && (
         <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-red-500">Hackathon Timeline</p>
-          <h2 className="mt-3 text-3xl font-bold text-white sm:text-5xl">Road to Grand Finale</h2>
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-500">AI Agentathon 2027</p>
+          <h2
+            className="mt-3 text-6xl uppercase leading-none text-white sm:text-8xl"
+            style={{ fontFamily: "'Anton', sans-serif", fontWeight: 400 }}
+          >
+            TIMELINE
+          </h2>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-neutral-300">
+            Every room is a problem statement. Six Upper Moons stand between you and dawn.
+          </p>
           <ol className="mt-8 divide-y divide-white/10 border-y border-white/10">
             {NIGHT_GATES.map((gate) => (
               <li key={gate.n} className="grid gap-2 py-5 sm:grid-cols-[12rem_1fr]">
-                <span className="font-mono text-sm font-bold text-red-500">
+                <span className="font-mono text-sm font-bold text-gold-500">
                   {gate.day} · {gate.yr}
                 </span>
                 <div>
@@ -186,13 +217,16 @@ export const TimelineCastle: React.FC = () => {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_80%_at_50%_50%,transparent_38%,rgba(5,5,7,0.88))]" />
 
         {/* Intro title */}
-        <div className="castle__copy pointer-events-none absolute bottom-[10vh] left-1/2 z-[2] w-full -translate-x-1/2 px-6 text-center">
+        <div className="castle__copy pointer-events-none absolute bottom-[14vh] left-6 z-[2] max-w-[680px] sm:left-12">
           <h2
-            className="text-[clamp(36px,7vw,108px)] uppercase leading-[0.9] tracking-tight text-white [text-shadow:0_10px_50px_rgba(0,0,0,0.75)]"
-            style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
+            className="w-max origin-left scale-x-[0.84] text-[clamp(64px,11vw,160px)] uppercase leading-[0.84] tracking-[-0.01em] text-white [text-shadow:0_10px_50px_rgba(0,0,0,0.6)] max-[430px]:text-[clamp(48px,15vw,80px)]"
+            style={{ fontFamily: "'Anton', sans-serif", fontWeight: 400 }}
           >
-            Timeline
+            TIMELINE
           </h2>
+          <p className="mt-[18px] max-w-[44ch] text-neutral-200/85 max-[430px]:max-w-[90%] max-[430px]:text-sm">
+            Every room is a problem statement. Six Upper Moons stand between you and dawn.
+          </p>
         </div>
 
         {/* Active milestone HUD */}
@@ -200,15 +234,18 @@ export const TimelineCastle: React.FC = () => {
           ref={nightRef}
           id="castleNight"
           aria-live="polite"
-          className="pointer-events-none absolute bottom-[14vh] left-1/2 z-[2] w-[min(640px,88vw)] -translate-x-1/2 text-center opacity-0 [text-shadow:0_4px_30px_rgba(0,0,0,0.85)]"
+          className="pointer-events-none absolute bottom-[14vh] left-1/2 z-[2] w-[min(560px,86vw)] -translate-x-1/2 text-center opacity-0 [text-shadow:0_4px_30px_rgba(0,0,0,0.8)] max-[640px]:bottom-[22vh]"
         >
           {night ? (
             <>
+              <span className="mb-2 block font-mono text-[clamp(14px,1.6vw,20px)] tracking-[0.2em] text-amber-300">
+                Night {night.n}
+              </span>
               <b className="block font-['Outfit'] text-[clamp(44px,7vw,108px)] font-black uppercase leading-[0.9] text-white">
                 {night.day}{' '}
-                <em className="ml-2 text-[0.42em] not-italic text-red-500">{night.yr}</em>
+                <em className="ml-2 text-[0.42em] not-italic text-gold-500">{night.yr}</em>
               </b>
-              <span className="mt-3 block font-['Outfit'] text-[clamp(20px,2.5vw,34px)] font-bold uppercase tracking-tight text-red-500">
+              <span className="mt-2.5 block font-['Outfit'] text-[clamp(20px,2.4vw,34px)] font-bold uppercase tracking-tight text-gold-500">
                 {night.what}
               </span>
               {night.at && (
@@ -222,24 +259,25 @@ export const TimelineCastle: React.FC = () => {
 
         {/* Final doors reveal */}
         <div className="castle__end pointer-events-none absolute inset-0 z-[3] flex flex-col items-center justify-center px-6 text-center opacity-0">
-          <div className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.28em] text-red-400 sm:text-sm">
-            The doors open for the
+          <div className="mb-3 inline-flex max-w-full items-center justify-center rounded-full border border-gold-300/50 bg-[#060a0e]/85 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-gold-300 shadow-[0_4px_18px_rgba(6,10,14,0.45)] sm:text-sm sm:tracking-[0.2em]">
+            The doors are open for
           </div>
-          <div className="font-['Outfit'] text-[clamp(56px,11vw,160px)] font-extrabold uppercase leading-[0.86] text-white [text-shadow:0_0_70px_rgba(220,38,38,0.65)]">
+          <div className="font-['Outfit'] text-[clamp(2rem,11vw,3.5rem)] font-extrabold italic uppercase leading-[0.86] text-white [text-shadow:0_2px_10px_rgba(6,10,14,0.9),0_0_30px_rgba(6,10,14,0.5),0_0_70px_rgba(220,174,38,0.65)] sm:text-[clamp(56px,11vw,160px)]">
             Grand Finale
           </div>
         </div>
 
-        {/* Top progress bar & milestone ticks */}
-        <div className="absolute left-6 right-6 top-[92px] z-[2] h-0.5 bg-white/15 sm:left-12 sm:right-12">
+        {/* Timeline progress and alternating date markers sit below the navigation. */}
+        <div className="absolute left-6 right-6 top-[112px] z-[2] h-0.5 bg-white/15 sm:left-12 sm:right-12">
           <i
             ref={barRef}
             id="castleBar"
-            className="absolute inset-0 block origin-left scale-x-0 bg-gradient-to-r from-[#dc2626] via-red-400 to-white"
+            className="absolute inset-0 block origin-left scale-x-0 bg-gradient-to-r from-[#dcae26] via-gold-400 to-white"
           />
           <div className="pointer-events-none absolute inset-0">
-            {gates.map((g) => {
+            {gates.map((g, gateIndex) => {
               const isActive = night?.n === g.n;
+              const isDateRevealed = gateIndex === 0 || gateIndex <= passedGateIndex;
               return (
                 <div
                   key={g.n}
@@ -247,17 +285,19 @@ export const TimelineCastle: React.FC = () => {
                   className="absolute top-0 -translate-x-1/2"
                 >
                   <i
-                    className={`mx-auto block h-3 w-0.5 -translate-y-[5px] transition-colors duration-300 ${
-                      isActive ? 'bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)]' : 'bg-red-500'
+                    className={`absolute left-1/2 top-[-5px] block h-3 w-0.5 -translate-x-1/2 transition-colors duration-300 ${
+                      isActive ? 'bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)]' : 'bg-gold-500'
                     }`}
                   />
-                  <span
-                    className={`mt-1 block whitespace-nowrap font-mono text-[9px] font-bold uppercase tracking-wider transition-colors duration-300 sm:text-[11px] ${
-                      isActive ? 'text-white' : 'text-red-400/90'
-                    }`}
-                  >
-                    {g.day}
-                  </span>
+                  {isDateRevealed && (
+                    <span
+                      className={`absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[9px] font-bold uppercase tracking-wider transition-colors duration-300 sm:text-[11px] ${
+                        isActive ? 'text-white' : 'text-gold-400/90'
+                      } ${gateIndex % 2 ? 'bottom-[14px]' : 'top-[14px]'}`}
+                    >
+                      {g.day}
+                    </span>
+                  )}
                 </div>
               );
             })}

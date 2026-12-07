@@ -129,9 +129,9 @@ export const TEAM_PARTICLE_ITEMS: ParticleStateItem[] = [
 
 const PALETTE = [
   { r: 255, g: 255, b: 255 },
-  { r: 239, g: 68, b: 68 },
-  { r: 220, g: 38, b: 38 },
-  { r: 248, g: 113, b: 113 },
+  { r: 212, g: 175, b: 55 },
+  { r: 234, g: 179, b: 8 },
+  { r: 251, g: 191, b: 36 },
 ];
 
 interface ParticleTextEffectProps {

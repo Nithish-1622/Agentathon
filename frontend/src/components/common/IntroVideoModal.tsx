@@ -146,9 +146,9 @@ export const IntroVideoModal: React.FC<IntroVideoModalProps> = ({ isOpen, onClos
     >
       {/* Lightweight startup state while first video bytes decode */}
       {isBuffering && (
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#1d0506] via-[#36090c] to-[#120304] pointer-events-none">
-          <div className="w-10 h-10 rounded-full border-2 border-red-400/30 border-t-red-400 animate-spin" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-red-200/80">
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#1d1705] via-[#362b09] to-[#120304] pointer-events-none">
+          <div className="w-10 h-10 rounded-full border-2 border-gold-400/30 border-t-gold-400 animate-spin" />
+          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-gold-200/80">
             Launching VyugamAI 2027
           </span>
         </div>
@@ -196,13 +196,13 @@ export const IntroVideoModal: React.FC<IntroVideoModalProps> = ({ isOpen, onClos
             e.stopPropagation();
             handleDismiss();
           }}
-          className="flex items-center gap-2 px-3.5 py-2 sm:px-4 rounded-full bg-black/65 hover:bg-black/85 text-white/95 hover:text-white border border-white/25 backdrop-blur-md font-mono text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all hover:scale-105 active:scale-95 shadow-lg cursor-pointer"
+          className="flex items-center gap-2 px-3.5 py-2 sm:px-4 rounded-full bg-[#060a0e]/65 hover:bg-[#060a0e]/85 text-white/95 hover:text-white border border-white/25 backdrop-blur-md font-mono text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all hover:scale-105 active:scale-95 shadow-lg cursor-pointer"
         >
           <span>SKIP INTRO</span>
           <span className="hidden sm:inline-block text-white/50 text-[10px] px-1 py-0.5 rounded bg-white/10 font-mono">
             ESC
           </span>
-          <SkipForward className="w-3.5 h-3.5 text-red-400" />
+          <SkipForward className="w-3.5 h-3.5 text-gold-400" />
         </button>
       </div>
 
@@ -211,7 +211,7 @@ export const IntroVideoModal: React.FC<IntroVideoModalProps> = ({ isOpen, onClos
         <button
           type="button"
           onClick={toggleMute}
-          className="flex items-center gap-2 px-3.5 py-2 sm:px-4 rounded-full bg-black/65 hover:bg-black/85 text-white/95 hover:text-white border border-white/25 backdrop-blur-md font-mono text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all hover:scale-105 active:scale-95 shadow-lg cursor-pointer ml-auto"
+          className="flex items-center gap-2 px-3.5 py-2 sm:px-4 rounded-full bg-[#060a0e]/65 hover:bg-[#060a0e]/85 text-white/95 hover:text-white border border-white/25 backdrop-blur-md font-mono text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all hover:scale-105 active:scale-95 shadow-lg cursor-pointer ml-auto"
         >
           {isMuted ? (
             <>
@@ -230,7 +230,7 @@ export const IntroVideoModal: React.FC<IntroVideoModalProps> = ({ isOpen, onClos
       {/* Top Border Progress Indicator */}
       <div className="absolute top-0 left-0 right-0 h-1 bg-white/15 z-30 pointer-events-none">
         <div
-          className="h-full bg-gradient-to-r from-red-500 via-red-500 to-red-500 transition-all duration-150 ease-linear"
+          className="h-full bg-gradient-to-r from-gold-500 via-gold-500 to-gold-500 transition-all duration-150 ease-linear"
           style={{ width: `${progress}%` }}
         />
       </div>

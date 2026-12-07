@@ -1,27 +1,33 @@
-import React, { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import SymbioteZoomTransition from '../SymbioteZoomTransition';
+import React, { useState } from 'react';
+import { Check } from 'lucide-react';
+import ReadingMorphCard from '../ui/reading-morph-card';
+import BlinkingAgentathonBanner from '../BlinkingAgentathonBanner';
 import HowItWorks02 from '../ui/how-it-works-02';
-import { WarpCarousel, type WarpCard } from '../ui/warp-carousel';
 import { TravelCard } from '../ui/card-7';
 import { ParticleTextEffect, TEAM_PARTICLE_ITEMS } from '../ui/particle-text-effect';
 import { PrizePodiumCards } from '../ui/prize-podium-cards';
+import '../ui/prize-podium-cards.css';
+import { TiltedGridHero, type TiltedGridImage } from '../ui/tilted-grid-hero';
 import { TimelineCastle } from './TimelineCastle';
 import { AGENTATHON_PROBLEMS, type AgentathonProblem } from '../../data/problems';
 
+const sponsorPlaceholderImages: TiltedGridImage[] = Array.from({ length: 8 }, (_, index) => ({
+  src: '/images/sponsor-placeholder.svg',
+  alt: `Sponsor placeholder ${index + 1}`,
+}));
+
 const teamFormationRules: React.ReactNode[] = [
   <>
-    Every team must have <span className="font-semibold text-red-400">3 or 4 members</span>. Solo entries and
+    Every team must have <span className="font-semibold text-gold-300">3 or 4 members</span>. Solo entries and
     teams of more than four are not accepted.
   </>,
   <>
     Teams may include students from{' '}
-    <span className="font-semibold text-red-400">different departments and academic years</span>. Each
-    participant may join <span className="font-semibold text-red-400">one team only</span>.
+    <span className="font-semibold text-gold-300">different departments and academic years</span>. Each
+    participant may join <span className="font-semibold text-gold-300">one team only</span>.
   </>,
   <>
-    Nominate <span className="font-semibold text-red-400">one team lead</span> as the organisers’ point of
+    Nominate <span className="font-semibold text-gold-300">one team lead</span> as the organisers’ point of
     contact for all official communication.
   </>,
 ];
@@ -41,7 +47,6 @@ const hackathonEthicsRules = [
 
 export const AgentathonDetailsSection: React.FC = () => {
   const [selectedProblem, setSelectedProblem] = useState<AgentathonProblem | null>(null);
-  const [psIndex, setPsIndex] = useState(0);
   const [lockedPsId, setLockedPsId] = useState<string | null>(() => {
     try {
       const saved = localStorage.getItem('vyugam_selected_ps');
@@ -50,20 +55,12 @@ export const AgentathonDetailsSection: React.FC = () => {
       return null;
     }
   });
+  const [psTrackFilter, setPsTrackFilter] = useState<'All' | 'Software' | 'Hardware'>('All');
 
-  const warpCards = useMemo<WarpCard[]>(
-    () =>
-      AGENTATHON_PROBLEMS.map((ps) => ({
-        title: ps.title,
-        value: ps.id,
-        category: ps.domain_bucket,
-        image: ps.image,
-        glow: '#dc2626',
-      })),
-    [],
-  );
-
-  const activeProblem = AGENTATHON_PROBLEMS[psIndex] || AGENTATHON_PROBLEMS[0];
+  const filteredProblems =
+    psTrackFilter === 'All'
+      ? AGENTATHON_PROBLEMS
+      : AGENTATHON_PROBLEMS.filter((p) => p.domain_bucket === psTrackFilter);
 
   const handleLockProblem = (ps: AgentathonProblem) => {
     setLockedPsId(ps.id);
@@ -78,11 +75,11 @@ export const AgentathonDetailsSection: React.FC = () => {
   };
 
   return (
-  <div className="bg-black text-white">
-    <SymbioteZoomTransition />
+  <div className="bg-[#060a0e] text-white">
+    <BlinkingAgentathonBanner />
 
     {/* 1. About Agentathon (Thiran 2027) */}
-    <section id="event-details" className="scroll-mt-24 border-t border-white/10 bg-black px-5 py-20 sm:px-8">
+    <section id="event-details" className="scroll-mt-24 border-t border-white/10 bg-[#060a0e] px-5 py-20 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <p
           className="max-w-4xl text-lg leading-8 text-neutral-200 sm:text-xl sm:leading-9"
@@ -152,7 +149,7 @@ export const AgentathonDetailsSection: React.FC = () => {
           ].map((item) => (
             <div
               key={item.eyebrow}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#0a0a0b] p-6 transition-all duration-300 ease-out hover:border-red-600/70 hover:bg-[#101014] sm:flex-row sm:items-center"
+              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#0b1118] p-6 transition-all duration-300 ease-out hover:border-gold-500/70 hover:bg-[#101a25] sm:flex-row sm:items-center"
             >
               {/* Bare Glance View */}
               <div className="min-w-0 shrink-0">
@@ -163,7 +160,7 @@ export const AgentathonDetailsSection: React.FC = () => {
                   <span className="font-['Outfit'] text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
                     {item.value}
                   </span>
-                  <span className="rounded bg-[#dc2626]/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red-400">
+                  <span className="rounded bg-gold-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-300">
                     {item.badge}
                   </span>
                 </div>
@@ -175,14 +172,14 @@ export const AgentathonDetailsSection: React.FC = () => {
               {/* Hover-Expanded Detail Breakdown */}
               <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-out group-hover:mt-4 group-hover:grid-rows-[1fr] group-hover:opacity-100 sm:group-hover:mt-0 sm:group-hover:ml-6 sm:group-hover:border-l sm:group-hover:border-white/15 sm:group-hover:pl-6">
                 <div className="overflow-hidden">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-red-400">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-300">
                     {item.detailTitle}
                   </p>
                   <div className="mt-2 space-y-1">
                     {item.details.map(([k, v]) => (
                       <p key={k} className="whitespace-nowrap text-xs text-neutral-300">
                         <span className="font-semibold text-white">{k}</span> —{' '}
-                        <span className="text-red-400">{v}</span>
+                        <span className="text-gold-300">{v}</span>
                       </p>
                     ))}
                   </div>
@@ -198,10 +195,10 @@ export const AgentathonDetailsSection: React.FC = () => {
     <HowItWorks02 />
 
     {/* 2. Problem Statements (4 Software, 2 Hardware) */}
-    <section id="problems-section" className="scroll-mt-24 border-t border-white/10 bg-black py-20">
+    <section id="problems-section" className="scroll-mt-24 border-t border-white/10 bg-[#060a0e] py-20">
       <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
         <h2
-          className="text-center text-3xl uppercase tracking-wide text-white sm:text-5xl"
+          className="text-center text-[clamp(1.25rem,6.5vw,3rem)] uppercase tracking-wide text-white sm:text-5xl"
           style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
         >
           PROBLEM STATEMENTS
@@ -215,93 +212,61 @@ export const AgentathonDetailsSection: React.FC = () => {
         </p>
       </div>
 
-      {/* Unboxed Warp Carousel with Left / Right arrow buttons */}
-      <div className="relative mt-14 w-full">
-        <div className="h-[440px] w-full sm:h-[520px]">
-          <WarpCarousel
-            cards={warpCards}
-            index={psIndex}
-            onIndexChange={setPsIndex}
-            onCardClick={(idx) => setSelectedProblem(AGENTATHON_PROBLEMS[idx] || activeProblem)}
-            autoplay={false}
-            background="#000000"
-            glow="#dc2626"
-            warp={0.9}
-            ariaLabel="AI Agentathon Problem Statements"
-          />
-        </div>
-
-        <button
-          type="button"
-          aria-label="Previous problem statement"
-          onClick={() => setPsIndex((i) => (i - 1 + AGENTATHON_PROBLEMS.length) % AGENTATHON_PROBLEMS.length)}
-          className="absolute left-4 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/75 text-white backdrop-blur-md transition-colors hover:border-red-500 hover:bg-[#dc2626] sm:left-10"
-        >
-          <ChevronLeft className="size-5" />
-        </button>
-
-        <button
-          type="button"
-          aria-label="Next problem statement"
-          onClick={() => setPsIndex((i) => (i + 1) % AGENTATHON_PROBLEMS.length)}
-          className="absolute right-4 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/75 text-white backdrop-blur-md transition-colors hover:border-red-500 hover:bg-[#dc2626] sm:right-10"
-        >
-          <ChevronRight className="size-5" />
-        </button>
+      {/* Track Filter Pills */}
+      <div className="problem-track-filters mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-center gap-2 px-5 sm:px-8">
+        {(['All', 'Software', 'Hardware'] as const).map((track) => {
+          const active = psTrackFilter === track;
+          const count =
+            track === 'All'
+              ? AGENTATHON_PROBLEMS.length
+              : AGENTATHON_PROBLEMS.filter((p) => p.domain_bucket === track).length;
+          return (
+            <button
+              key={track}
+              type="button"
+              onClick={() => setPsTrackFilter(track)}
+              className={`problem-track-filter border px-4 py-1.5 text-xs font-bold uppercase tracking-widest transition-colors ${
+                active
+                  ? 'border-gold-400 bg-gold-400 text-[#060a0e]'
+                  : 'border-white/15 bg-white/5 text-neutral-300 hover:border-gold-500/60 hover:text-white'
+              }`}
+            >
+              {track} ({count})
+            </button>
+          );
+        })}
       </div>
 
-      {/* Title, Category & ID below the image with synchronous fade-in */}
-      <div className="mx-auto mt-6 max-w-2xl px-5 text-center">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeProblem.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <h3
-              className="text-xl font-bold tracking-tight text-white sm:text-2xl"
-              style={{ fontFamily: "'Outfit', sans-serif" }}
-            >
-              {activeProblem.title}
-            </h3>
-            <div
-              className="mt-3 flex flex-col items-center justify-center gap-1 text-sm"
-              style={{ fontFamily: "'DM Sans', sans-serif" }}
-            >
-              <p className="font-medium text-neutral-300">
-                Category:{' '}
-                <span className="font-bold text-white">{activeProblem.domain_bucket}</span>
-              </p>
-              <p className="font-medium text-neutral-400">
-                ID:{' '}
-                <span className="font-bold text-red-400">{activeProblem.id}</span>
-              </p>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Minimal indicator dots */}
-        <div className="mt-5 flex items-center justify-center gap-2">
-          {AGENTATHON_PROBLEMS.map((ps, idx) => (
-            <button
+      {/* Problem Statements Morph Cards Grid */}
+      <div className="mx-auto mt-10 grid max-w-6xl grid-cols-1 gap-7 px-5 md:grid-cols-2 xl:grid-cols-3 sm:px-8">
+        {filteredProblems.map((ps) => {
+          const isLocked = lockedPsId === ps.id;
+          return (
+            <ReadingMorphCard
               key={ps.id}
-              type="button"
-              aria-label={`Select ${ps.id}`}
-              onClick={() => setPsIndex(idx)}
-              className={`h-2 rounded-full transition-all ${
-                idx === psIndex ? 'w-6 bg-[#dc2626]' : 'w-2 bg-white/25 hover:bg-white/50'
-              }`}
+              width="100%"
+              height="490px"
+              title={ps.title}
+              author={ps.organization}
+              synopsis={ps.description}
+              resumeLabel={isLocked ? 'Locked ✓' : 'Lock PS'}
+              onResume={() => setSelectedProblem(ps)}
+              scenes={[{ src: ps.image, alt: ps.title }]}
+              stats={[
+                { value: ps.id, label: 'PS Code' },
+                { value: ps.domain_bucket, label: 'Track' },
+                { value: `${ps.submissions_count} / 15`, label: 'Teams' },
+                { value: ps.complexity, label: 'Level', restOnly: true },
+              ]}
             />
-          ))}
-        </div>
+          );
+        })}
       </div>
 
       {/* Blurred Card-7 Modal View on Click */}
       {selectedProblem && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#060a0e]/75 p-4 backdrop-blur-md"
           onClick={() => setSelectedProblem(null)}
         >
           <div onClick={(e) => e.stopPropagation()} className="w-full max-w-lg">
@@ -325,7 +290,7 @@ export const AgentathonDetailsSection: React.FC = () => {
     </section>
 
     {/* 3A. Division 1: Team Formation Rules */}
-    <section id="rules" className="relative scroll-mt-24 overflow-hidden border-t border-white/10 bg-black px-5 py-20 text-white sm:px-8">
+    <section id="rules" className="relative scroll-mt-24 overflow-hidden border-t border-white/10 bg-[#060a0e] px-5 py-20 text-white sm:px-8">
       {/* Full-section particle dispersion & incursion canvas */}
       <ParticleTextEffect items={TEAM_PARTICLE_ITEMS} />
 
@@ -353,7 +318,7 @@ export const AgentathonDetailsSection: React.FC = () => {
           >
             {teamFormationRules.map((rule, idx) => (
               <li key={idx} className="flex items-start gap-4 text-lg leading-relaxed text-neutral-100 sm:text-xl">
-                <span className="mt-1 font-mono text-sm font-bold text-red-500">
+                <span className="mt-1 font-mono text-sm font-bold text-gold-400">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <span>{rule}</span>
@@ -367,48 +332,120 @@ export const AgentathonDetailsSection: React.FC = () => {
       </div>
     </section>
 
-    {/* 3B. Division 2: Hackathon Rules & Eligibility (no boxes) */}
-    <section id="hackathon-rules" className="scroll-mt-24 border-t border-white/10 bg-black px-5 py-20 text-white sm:px-8">
-      <div className="mx-auto max-w-6xl">
-        <h2
-          className="text-center text-2xl uppercase tracking-wide text-white sm:text-4xl"
-          style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
-        >
-          HACKATHON RULES &amp; ELIGIBILITY
-        </h2>
-
-        <div
-          className="mt-12 grid gap-12 md:grid-cols-2"
-          style={{ fontFamily: "'DM Sans', sans-serif" }}
-        >
-          {/* Left: Working of the Hackathon */}
-          <ul className="space-y-5">
-            {hackathonWorkingRules.map((rule) => (
-              <li key={rule} className="flex items-start gap-3 text-base leading-7 text-neutral-200">
-                <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-white" />
-                <span>{rule}</span>
-              </li>
-            ))}
-          </ul>
-
-          {/* Right: Ethics & Competition */}
-          <ul className="space-y-5">
-            {hackathonEthicsRules.map((rule) => (
-              <li key={rule} className="flex items-start gap-3 text-base leading-7 text-neutral-200">
-                <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-red-500" />
-                <span>{rule}</span>
-              </li>
-            ))}
-          </ul>
+    {/* 3B. Division 2: Hackathon Rules & Eligibility (Two-Phase Bento Layout) */}
+    <section id="hackathon-rules" className="scroll-mt-24 border-t border-white/10 bg-[#060a0e] px-5 py-24 text-white sm:px-8">
+      <div className="mx-auto max-w-6xl" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+        {/* Top eyebrow + right-aligned note */}
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400">
+            03 — HACKATHON RULES &amp; ELIGIBILITY
+          </p>
+          <p className="max-w-xs text-xs leading-relaxed text-neutral-400 sm:text-right">
+            Round 1 is FREE for all teams. Shortlisted Round 2 finalists complete a ₹400 registration fee.
+          </p>
         </div>
 
-        <p
-          className="mt-10 border-t border-white/10 pt-5 text-center text-sm leading-6 text-neutral-400"
-          style={{ fontFamily: "'DM Sans', sans-serif" }}
+        {/* Stacked 2-line Display Headline */}
+        <h2
+          className="mt-6 text-4xl font-black uppercase leading-[0.95] tracking-tight sm:text-6xl"
+          style={{ fontFamily: "'Outfit', sans-serif" }}
         >
-          Follow the college code of conduct. Late or incomplete submissions are not considered. Judges’ and
-          organisers’ decisions are final.
-        </p>
+          <span className="block text-white">ONE REGISTRATION.</span>
+          <span className="block text-gold-400">TWO PHASES.</span>
+        </h2>
+
+        {/* 3-Column Numbered Step Strip */}
+        <div className="mt-12 grid grid-cols-1 border-t border-white/15 md:grid-cols-3">
+          {[
+            {
+              num: '1',
+              title: 'Lock Problem Statement',
+              desc: 'Six problem statements across software and hardware AI-agent tracks. Closes at 15 teams.',
+            },
+            {
+              num: '2',
+              title: 'Build & Commit Code',
+              desc: 'All work must be original. At least two members must have genuine GitHub commits.',
+            },
+            {
+              num: '3',
+              title: 'Submit Before Deadline',
+              desc: 'Locking a PS does not replace Round 1 submission. Open-source & AI tools allowed with attribution.',
+            },
+          ].map((step, i) => (
+            <div
+              key={step.num}
+              className={`py-8 ${
+                i < 2 ? 'border-b border-white/15 md:border-b-0 md:border-r md:pr-8' : ''
+              } ${i > 0 ? 'md:pl-8' : ''}`}
+            >
+              <p
+                className="text-4xl font-black text-gold-400"
+                style={{ fontFamily: "'Outfit', sans-serif" }}
+              >
+                {step.num}
+              </p>
+              <h3
+                className="mt-4 text-lg font-bold text-white"
+                style={{ fontFamily: "'Outfit', sans-serif" }}
+              >
+                {step.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-400">{step.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom 2-Column Comparison Cards */}
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {/* Left Card: Working & PS Allocation */}
+          <div className="border border-white/10 bg-[#141418] p-7 sm:p-9">
+            <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-400">
+              <span className="inline-block h-2 w-2 bg-white" />
+              PHASE 01 · FREE
+            </p>
+            <h3
+              className="mt-3 text-2xl font-black uppercase tracking-tight text-white sm:text-3xl"
+              style={{ fontFamily: "'Outfit', sans-serif" }}
+            >
+              WORKING &amp; PS ALLOCATION
+            </h3>
+            <ul className="mt-6 space-y-4">
+              {hackathonWorkingRules.map((rule) => (
+                <li key={rule} className="flex items-start gap-3 text-sm leading-6 text-neutral-300">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-gold-400" />
+                  <span>{rule}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Right Card: Conduct, Commits & Round 2 */}
+          <div className="border border-gold-500/25 bg-[#0d1520] p-7 sm:p-9">
+            <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-gold-300">
+              <span className="inline-block h-2 w-2 bg-gold-400" />
+              PHASE 02 · ₹400 FINALISTS
+            </p>
+            <h3
+              className="mt-3 text-2xl font-black uppercase tracking-tight text-white sm:text-3xl"
+              style={{ fontFamily: "'Outfit', sans-serif" }}
+            >
+              CONDUCT, COMMITS &amp; ELIGIBILITY
+            </h3>
+            <ul className="mt-6 space-y-4">
+              {hackathonEthicsRules.map((rule) => (
+                <li key={rule} className="flex items-start gap-3 text-sm leading-6 text-neutral-200">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-gold-400" />
+                  <span>{rule}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-7 border-t border-white/15 pt-5 text-xs leading-relaxed text-neutral-300">
+              Follow the college code of conduct. Late or incomplete submissions are not considered.
+              Judges’ and organisers’ decisions are final.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -416,8 +453,30 @@ export const AgentathonDetailsSection: React.FC = () => {
     <TimelineCastle />
 
     {/* 5. Prize Pool */}
-    <section id="prizes" className="scroll-mt-24 border-t border-white/10 bg-black px-5 py-20 sm:px-8">
-      <div className="mx-auto max-w-4xl text-center">
+    <section
+      id="prizes"
+      className="relative isolate scroll-mt-24 overflow-hidden border-t border-white/10 bg-[#060a0e] px-5 py-20 sm:px-8"
+    >
+      <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" aria-hidden="true">
+        {Array.from({ length: 64 }, (_, index) => (
+          <span
+            key={index}
+            className={`prize-confetti ${index % 2 === 0 ? 'prize-confetti--white' : ''} ${
+              index % 4 === 0 ? 'prize-confetti--wide' : ''
+            }`}
+            style={
+              {
+                left: `${(index * 47 + 7) % 100}%`,
+                animationDelay: `${-((index * 13) % 90) / 10}s`,
+                animationDuration: `${5 + (index % 7) * 0.75}s`,
+                '--confetti-drift': `${((index % 5) - 2) * 24}px`,
+                '--confetti-rotation': `${(index % 2 ? 1 : -1) * (360 + index * 23)}deg`,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+      </div>
+      <div className="relative z-10 mx-auto max-w-4xl text-center">
         <h2
           className="text-center text-3xl uppercase tracking-wide text-white sm:text-5xl"
           style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
@@ -440,31 +499,38 @@ export const AgentathonDetailsSection: React.FC = () => {
           className="mt-4 text-sm leading-6 text-neutral-300 sm:text-base"
           style={{ fontFamily: "'DM Sans', sans-serif" }}
         >
-          <strong className="text-red-400">Round 1 is FREE for all.</strong> Selected Round 2 finalist teams
-          pay a <strong className="bg-[#dc2626] px-2 py-0.5 text-white">₹400</strong> registration fee.
+          <strong className="text-gold-300">Round 1 is FREE for all.</strong> Selected Round 2 finalist teams
+          pay a <strong className="bg-gold-400 px-2 py-0.5 text-[#060a0e]">₹400</strong> registration fee.
         </p>
       </div>
     </section>
 
-    {/* 6. Our Sponsors (Yet to be revealed) */}
-    <section id="sponsors" className="scroll-mt-24 border-t border-white/10 bg-black px-5 py-20 sm:px-8">
+    {/* 6. Our Sponsors */}
+    <section id="sponsors" className="scroll-mt-24 border-t border-white/10 bg-[#060a0e] px-5 py-20 sm:px-8">
       <div className="mx-auto max-w-6xl text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-red-500">Our Sponsors</p>
-        <h2 className="mt-3 text-3xl font-bold text-white sm:text-5xl">Yet To Be Revealed</h2>
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-neutral-400">
-          Our industry partners and sponsors supporting AI Agentathon 2027 will be announced soon.
+        <h2
+          className="text-[clamp(1.25rem,8vw,3.75rem)] uppercase leading-none tracking-wide text-white sm:text-6xl"
+          style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
+        >
+          Our Sponsors
+        </h2>
+        <TiltedGridHero
+          images={sponsorPlaceholderImages}
+          className="mt-8 h-[300px] w-full sm:h-[360px]"
+          speed={3.5}
+          tileHeight={40}
+          aspectRatio={1}
+          gap={12}
+          axis={50}
+          curve={65}
+          fade={8}
+        />
+        <p
+          className="mt-5 text-2xl font-semibold uppercase tracking-[0.18em] text-white sm:text-4xl"
+          style={{ fontFamily: "'Outfit', sans-serif" }}
+        >
+          Yet To Be Revealed
         </p>
-        <div className="mt-10 grid gap-4 sm:grid-cols-3">
-          {['Title Sponsor', 'Co-Sponsor', 'Community Partner'].map((tier) => (
-            <div
-              key={tier}
-              className="flex min-h-[120px] flex-col items-center justify-center border border-dashed border-white/20 bg-[#121215] p-6"
-            >
-              <span className="text-xs font-bold uppercase tracking-widest text-red-400">{tier}</span>
-              <span className="mt-2 text-sm font-medium text-neutral-400">Yet to be revealed</span>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   </div>

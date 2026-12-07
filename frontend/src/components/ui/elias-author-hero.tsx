@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * Elias: an editorial hero adapted for AI Agentathon (black, red, and white theme).
+ * Elias: an editorial hero adapted for AI Agentathon (black, gold, and white theme).
  * Dependencies: motion (motion/react), lucide-react
  */
 
@@ -226,7 +226,7 @@ const AuthorCoverDays = (props: SVGProps< SVGSVGElement >) => {
           cx={day.x}
           cy={day.y}
           r={day.marked ? 5 : 3.4}
-          fill={day.marked ? '#dc2626' : '#3f3f46'}
+          fill={day.marked ? '#dcae26' : '#3f3f46'}
         />
       ))}
     </svg>
@@ -237,11 +237,11 @@ const AuthorCoverLamp = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
       <rect width='100' height='139' fill='#18181b' />
-      <circle cx='70' cy='86' r='30' fill='#7f1d1d' opacity='0.5' />
-      <circle cx='70' cy='86' r='14' fill='#dc2626' opacity='0.75' />
+      <circle cx='70' cy='86' r='30' fill='#7f661d' opacity='0.5' />
+      <circle cx='70' cy='86' r='14' fill='#dcae26' opacity='0.75' />
       <rect x='12' y='112' width='56' height='10' rx='1.5' fill='#27272a' />
       <rect x='18' y='102' width='46' height='10' rx='1.5' fill='#3f3f46' />
-      <rect x='14' y='92' width='40' height='10' rx='1.5' fill='#dc2626' />
+      <rect x='14' y='92' width='40' height='10' rx='1.5' fill='#dcae26' />
       <rect x='0' y='122' width='100' height='17' fill='#09090b' />
     </svg>
   )
@@ -251,7 +251,7 @@ const AuthorCoverPath = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
       <rect width='100' height='139' fill='#0f0f12' />
-      <circle cx='84' cy='30' r='7' fill='#dc2626' />
+      <circle cx='84' cy='30' r='7' fill='#dcae26' />
       <path
         d='M92 139c-10-14-34-14-30-28s24-12 14-26-46-6-50-18'
         fill='none'
@@ -274,12 +274,12 @@ const AuthorCoverSunrise = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
       <rect width='100' height='139' fill='#141417' />
-      <circle cx='50' cy='96' r='38' fill='#450a0a' />
-      <path d='M20 96a30 30 0 0 1 60 0Z' fill='#dc2626' />
+      <circle cx='50' cy='96' r='38' fill='#45360a' />
+      <path d='M20 96a30 30 0 0 1 60 0Z' fill='#dcae26' />
       <rect y='96' width='100' height='43' fill='#09090b' />
-      <rect x='14' y='104' width='72' height='2.4' rx='1.2' fill='#7f1d1d' />
-      <rect x='24' y='112' width='52' height='2.4' rx='1.2' fill='#7f1d1d' />
-      <rect x='34' y='120' width='32' height='2.4' rx='1.2' fill='#7f1d1d' />
+      <rect x='14' y='104' width='72' height='2.4' rx='1.2' fill='#7f661d' />
+      <rect x='24' y='112' width='52' height='2.4' rx='1.2' fill='#7f661d' />
+      <rect x='34' y='120' width='32' height='2.4' rx='1.2' fill='#7f661d' />
     </svg>
   )
 }
@@ -489,7 +489,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
   const clipId = useId()
   const hole = useMotionValue(0)
   const holeEdge = useTransform(hole, value => value - 1)
-  const maskImage = useMotionTemplate`radial-gradient(circle ${hole}px at 50% 50%, transparent ${holeEdge}px, #000 ${hole}px)`
+  const maskImage = useMotionTemplate`radial-gradient(circle ${hole}px at 50% 50%, transparent ${holeEdge}px, #060a0e ${hole}px)`
   const wipeId = useId()
 
   const open = useCallback(() => {
@@ -1482,8 +1482,8 @@ const FILL = { width: '100%' } as const
 const BLOCK_CSS = `
 [data-slot='elias'],
 .ea-hero {
-  --color-ea-page: #000000;
-  --color-ea-accent: #dc2626;
+  --color-ea-page: #060a0e;
+  --color-ea-accent: #dcae26;
   --color-ea-ink: #ffffff;
   --color-ea-muted: #a3a3a3;
   --color-ea-paper: #0a0a0b;
@@ -1694,7 +1694,7 @@ const BLOCK_CSS = `
 
 .ea-figure::after {
   content: ''; display: block; width: 64cqw; height: 60cqw; margin: 3cqw 0 0 auto;
-  border-radius: 10px 10px 0 0; background: var(--color-ea-paper); border: 1px solid rgb(220 38 38 / 0.35);
+  border-radius: 10px 10px 0 0; background: var(--color-ea-paper); border: 1px solid rgb(220 174 38 / 0.35);
 }
 
 .ea-portrait { position: absolute; z-index: 1; top: 9cqw; left: 0; right: 0; margin-inline: auto; height: calc(100% - 9cqw); width: auto; max-width: none; }
@@ -1721,7 +1721,7 @@ const BLOCK_CSS = `
 .ea-pad-inner { display: flex; flex-direction: column; height: 100%; min-height: 360px; }
 .ea-letter-sheet, .ea-letter-envelope-view { position: relative; display: flex; flex: 1; flex-direction: column; }
 .ea-letter-sheet {
-  padding: 24px 22px 18px; border-radius: 4px; background: #141417; border: 1px solid rgb(220 38 38 / 0.45);
+  padding: 24px 22px 18px; border-radius: 4px; background: #141417; border: 1px solid rgb(220 174 38 / 0.45);
   box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.75);
 }
 .ea-letter-eyebrow { padding-right: 64px; color: var(--color-ea-muted); font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; }
@@ -1767,7 +1767,7 @@ const BLOCK_CSS = `
 .ea-envelope-flap-shape { position: absolute; inset: 0; border-radius: 6px 6px 0 0; background: linear-gradient(to bottom, #18181d, #222228); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .ea-wax-seal {
   top: 60%; left: 50%; display: grid; place-items: center; width: 17cqw; aspect-ratio: 1; margin: -8.5cqw 0 0 -8.5cqw;
-  border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ef4444, var(--color-ea-accent) 55%, #991b1b);
+  border-radius: 50%; background: radial-gradient(circle at 35% 30%, #efc444, var(--color-ea-accent) 55%, #997a1b);
   box-shadow: 0 3px 6px rgb(0 0 0 / 0.5), inset 0 0 0 0.9cqw rgb(255 255 255 / 0.2);
   color: #ffffff; font-size: 7.5cqw; font-weight: 900; line-height: 1;
 }
@@ -1803,11 +1803,11 @@ const BLOCK_CSS = `
   .ea-layer-name { z-index: 0; }
   .ea-layer-portrait { z-index: 2; }
   .ea-layer-base {
-    --ea-spot: radial-gradient(circle var(--ea-spot-r, 0px) at var(--ea-spot-x, 0px) var(--ea-spot-y, 0px), transparent calc(var(--ea-spot-r, 0px) - 1px), #000 calc(var(--ea-spot-r, 0px) + 1px));
+    --ea-spot: radial-gradient(circle var(--ea-spot-r, 0px) at var(--ea-spot-x, 0px) var(--ea-spot-y, 0px), transparent calc(var(--ea-spot-r, 0px) - 1px), #060a0e calc(var(--ea-spot-r, 0px) + 1px));
     mask-image: var(--ea-spot); -webkit-mask-image: var(--ea-spot);
   }
   .ea-layer-ink {
-    --ea-spot: radial-gradient(circle var(--ea-spot-r, 0px) at var(--ea-spot-x, 0px) var(--ea-spot-y, 0px), #000 calc(var(--ea-spot-r, 0px) + 1px), transparent calc(var(--ea-spot-r, 0px) + 2px));
+    --ea-spot: radial-gradient(circle var(--ea-spot-r, 0px) at var(--ea-spot-x, 0px) var(--ea-spot-y, 0px), #060a0e calc(var(--ea-spot-r, 0px) + 1px), transparent calc(var(--ea-spot-r, 0px) + 2px));
     mask-image: var(--ea-spot); -webkit-mask-image: var(--ea-spot);
   }
   .ea-name { --ea-mask-top: 0.115em; --ea-mask-bottom: 0.115em; position: static; display: block; line-height: 1; }

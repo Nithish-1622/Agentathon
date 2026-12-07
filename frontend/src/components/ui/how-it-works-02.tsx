@@ -11,7 +11,7 @@ import {
 const steps = [
   {
     icon: Target,
-    title: 'Take a PS',
+    title: 'Take a Problem Statement',
     body: 'Lock one problem statement from the 4 Software or 2 Hardware tracks for your 3–4 member team.',
   },
   {
@@ -21,18 +21,18 @@ const steps = [
   },
   {
     icon: FileUp,
-    title: 'Submission Form (Round 1 — Free)',
-    body: 'Open Team Portal → Idea Submission & PPT and submit your PPT, GitHub repository URL, and demo link at no cost.',
+    title: 'Submission Form (Round 1)',
+    body: 'Open Team Portal → Idea Submission & PPT and submit your PPT, GitHub repository URL, and demo link.',
   },
   {
     icon: ExternalLink,
-    title: 'Redirect to Ticket9 (Round 2 — ₹400)',
-    body: 'Shortlisted Round 2 finalists click Redirect to Ticket9 ↗ in the portal to complete the ₹400 registration.',
+    title: 'Redirect to Payment Portal (Round 2 — ₹400)',
+    body: 'Shortlisted Round 2 finalists follow the payment link in Team Portal to complete the ₹400 registration.',
   },
   {
     icon: ShieldCheck,
     title: 'Add Screenshot of Payment Proof & Submit (Final)',
-    body: 'Return to Idea Submission & PPT, upload your Ticket9 payment proof screenshot, and click Submit Final Proof.',
+    body: 'Return to Idea Submission & PPT, upload your payment proof screenshot, and click Submit Final Proof.',
   },
   {
     icon: MessageSquare,
@@ -43,7 +43,7 @@ const steps = [
 
 export default function HowItWorks02() {
   return (
-    <section id="student-flow" className="scroll-mt-24 border-t border-white/10 bg-black py-20 sm:py-24">
+    <section id="student-flow" className="scroll-mt-24 border-t border-white/10 bg-[#060a0e] py-20 sm:py-24">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -52,7 +52,7 @@ export default function HowItWorks02() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col gap-3 text-center"
         >
-          <span className="text-xs font-bold uppercase tracking-[0.22em] text-red-500">
+          <span className="text-xs font-bold uppercase tracking-[0.22em] text-gold-500">
             Student Flow
           </span>
           <h2
@@ -65,12 +65,9 @@ export default function HowItWorks02() {
           >
             6 Steps from Problem Statement to Grand Finale
           </h2>
-          <p className="text-xs font-semibold uppercase tracking-widest text-neutral-400">
-            Round 1 Free · Round 2 ₹400 via Ticket9
-          </p>
         </motion.div>
 
-        <ol className="relative mt-14 flex flex-col gap-6 border-l border-dashed border-red-600/50 pl-10 sm:pl-12">
+        <ol className="relative mt-14 flex flex-col gap-6 border-l border-dashed border-gold-600/50 pl-10 sm:pl-12">
           {steps.map((s, i) => (
             <motion.li
               key={s.title}
@@ -84,11 +81,11 @@ export default function HowItWorks02() {
               }}
               className="group relative"
             >
-              <span className="absolute -left-[3.65rem] top-1 grid size-9 place-items-center rounded-full border border-red-600/60 bg-black font-mono text-xs font-bold text-red-400 shadow-sm transition-colors duration-300 group-hover:border-red-500 group-hover:bg-[#dc2626] group-hover:text-white sm:-left-[4.15rem]">
+              <span className="absolute -left-[3.65rem] top-1 grid size-9 place-items-center rounded-full border border-gold-600/60 bg-[#060a0e] font-mono text-xs font-bold text-gold-400 shadow-sm transition-colors duration-300 group-hover:border-gold-500 group-hover:bg-[#dcae26] group-hover:text-[#060a0e] sm:-left-[4.15rem]">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <div className="flex items-start gap-3.5 rounded-xl border border-white/15 bg-[#0a0a0b] p-4 transition-all duration-300 group-hover:translate-x-1 group-hover:border-red-600/70 sm:p-5">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#dc2626]/15 text-red-400 transition-colors duration-300 group-hover:bg-[#dc2626] group-hover:text-white">
+              <div className="flex items-start gap-3.5 rounded-xl border border-white/15 bg-[#060a0e] p-4 transition-all duration-300 group-hover:translate-x-1 group-hover:border-gold-600/70 sm:p-5">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#dcae26]/15 text-gold-400 transition-colors duration-300 group-hover:bg-[#dcae26] group-hover:text-white">
                   <s.icon className="size-4" />
                 </span>
                 <div className="flex flex-col gap-1">

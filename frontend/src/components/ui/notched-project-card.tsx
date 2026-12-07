@@ -39,7 +39,7 @@ export function NotchedProjectCard({
   dim = screen ? 0.45 : 0,
   monochrome = false,
   surface = "#ffffff",
-  accent = "#d92833",
+  accent = "#d9ad28",
   accentForeground = "#ffffff",
   className,
 }: NotchedProjectCardProps) {
@@ -52,7 +52,7 @@ export function NotchedProjectCard({
       href={href}
       onClick={onClick}
       className={cn(
-        "group flex flex-col rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-4 cursor-pointer",
+        "group flex flex-col rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-gold-600 focus-visible:ring-offset-4 cursor-pointer",
         className,
       )}
     >
@@ -83,7 +83,7 @@ export function NotchedProjectCard({
           )}
           {badge && (
             <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center pt-4">
-              <span className="rounded-full border border-white/40 bg-black/35 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+              <span className="rounded-full border border-white/40 bg-[#060a0e]/35 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
                 {badge}
               </span>
             </div>
@@ -117,7 +117,7 @@ export function NotchedProjectCard({
         <span
           aria-hidden
           className={cn(
-            "absolute bottom-0 right-0 flex items-center justify-center rounded-full bg-red-100 text-red-900 transition-[background-color,color,scale] duration-300 group-hover:scale-105",
+            "absolute bottom-0 right-0 flex items-center justify-center rounded-full bg-gold-100 text-gold-900 transition-[background-color,color,scale] duration-300 group-hover:scale-105",
             "group-hover:bg-[var(--card-accent)] group-hover:text-[var(--card-accent-fg)]",
           )}
           style={
@@ -140,7 +140,7 @@ export function NotchedProjectCard({
           {tags.map((t, i) => (
             <li
               key={`${t}-${i}`}
-              className="rounded-md bg-red-100/80 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-red-900"
+              className="rounded-md bg-gold-100/80 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-gold-900"
             >
               {t}
             </li>

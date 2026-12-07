@@ -102,7 +102,7 @@ export const TargetCursor: React.FC = () => {
       {/* Reticle Container: Centered exactly at (0, 0) relative to mouse */}
       <div className="relative -translate-x-1/2 -translate-y-1/2">
         
-        {/* 4 Corner Brackets Target Box: Red HUD Reticle */}
+        {/* 4 Corner Brackets Target Box: gold HUD Reticle */}
         <div
           ref={reticleRef}
           className={`relative w-11 h-11 transition-transform duration-100 ease-out drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)] ${
@@ -114,30 +114,30 @@ export const TargetCursor: React.FC = () => {
           }`}
         >
           {/* Top-Left Corner */}
-          <span className="absolute top-0 left-0 w-3.5 h-3.5 border-t-2 border-l-2 border-[#dc2626]" />
+          <span className="absolute top-0 left-0 w-3.5 h-3.5 border-t-2 border-l-2 border-[#dcae26]" />
 
           {/* Top-Right Corner */}
-          <span className="absolute top-0 right-0 w-3.5 h-3.5 border-t-2 border-r-2 border-[#dc2626]" />
+          <span className="absolute top-0 right-0 w-3.5 h-3.5 border-t-2 border-r-2 border-[#dcae26]" />
 
           {/* Bottom-Left Corner */}
-          <span className="absolute bottom-0 left-0 w-3.5 h-3.5 border-b-2 border-l-2 border-[#dc2626]" />
+          <span className="absolute bottom-0 left-0 w-3.5 h-3.5 border-b-2 border-l-2 border-[#dcae26]" />
 
           {/* Bottom-Right Corner */}
-          <span className="absolute bottom-0 right-0 w-3.5 h-3.5 border-b-2 border-r-2 border-[#dc2626]" />
+          <span className="absolute bottom-0 right-0 w-3.5 h-3.5 border-b-2 border-r-2 border-[#dcae26]" />
 
           {/* Center Target Dot */}
           <span
-            className={`absolute top-1/2 left-1/2 w-[5px] h-[5px] -translate-x-1/2 -translate-y-1/2 bg-[#dc2626] rounded-full transition-transform duration-75 ${
+            className={`absolute top-1/2 left-1/2 w-[5px] h-[5px] -translate-x-1/2 -translate-y-1/2 bg-[#dcae26] rounded-full transition-transform duration-75 ${
               isClicking ? 'scale-150' : 'scale-100'
             }`}
           />
         </div>
 
-        {/* Dynamic Coordinate Tracker: Placed below and to the right of reticle in Red */}
+        {/* Dynamic Coordinate Tracker: Placed below and to the right of reticle in gold */}
         <div className="absolute left-[48px] top-[42px] whitespace-nowrap pointer-events-none select-none">
           <span
             ref={coordsRef}
-            className="font-mono text-xs font-bold tracking-wider text-[#dc2626] drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]"
+            className="font-mono text-xs font-bold tracking-wider text-[#dcae26] drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]"
           >
             X:0000 Y:0000
           </span>

@@ -104,7 +104,7 @@ export const StudentDashboard: React.FC = () => {
     return (
       <div className="py-16 max-w-2xl mx-auto px-4">
         <div className="bg-white p-8 sm:p-10 rounded-none text-center border border-slate-200 space-y-6 shadow-sm">
-          <div className="w-16 h-16 bg-red-50 border border-red-200 rounded-none flex items-center justify-center mx-auto text-[#b91c1c]">
+          <div className="w-16 h-16 bg-gold-50 border border-gold-200 rounded-none flex items-center justify-center mx-auto text-[#b9921c]">
             <Users className="w-8 h-8" />
           </div>
 
@@ -120,7 +120,7 @@ export const StudentDashboard: React.FC = () => {
               onClick={() => {
                 window.location.hash = '#login';
               }}
-              className="w-full sm:w-auto px-6 py-3 bg-[#b91c1c] hover:bg-[#991b1b] text-white font-mono text-xs font-bold uppercase tracking-wider shadow-md transition-all cursor-pointer"
+              className="w-full sm:w-auto px-6 py-3 bg-[#b9921c] hover:bg-[#997a1b] text-white font-mono text-xs font-bold uppercase tracking-wider shadow-md transition-all cursor-pointer"
             >
               Sign In with SECE Mail
             </button>
@@ -134,7 +134,7 @@ export const StudentDashboard: React.FC = () => {
     return (
       <div className="py-12 max-w-4xl mx-auto px-4">
         <div className="bg-white p-10 rounded-none text-center border border-slate-200 space-y-6 shadow-2xs">
-          <div className="w-16 h-16 bg-red-50 border border-red-200 rounded-none flex items-center justify-center mx-auto text-[#b91c1c]">
+          <div className="w-16 h-16 bg-gold-50 border border-gold-200 rounded-none flex items-center justify-center mx-auto text-[#b9921c]">
             <Users className="w-8 h-8" />
           </div>
 
@@ -153,7 +153,7 @@ export const StudentDashboard: React.FC = () => {
 
           <button
             onClick={() => setIsTeamModalOpen(true)}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-none bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold text-sm shadow-md transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-none bg-[#b9921c] hover:bg-[#997a1b] text-white font-bold text-sm shadow-md transition-all cursor-pointer"
           >
             <Plus className="w-5 h-5 text-white" />
             <span>Create Team Now</span>
@@ -181,16 +181,16 @@ export const StudentDashboard: React.FC = () => {
       {/* Dashboard Navigation */}
       <nav
         aria-label="Team dashboard navigation"
-        className="flex w-fit max-w-full flex-wrap items-center gap-2 rounded-full border border-red-100 bg-white/80 p-1.5 shadow-sm"
+        className="flex w-fit max-w-full flex-wrap items-center gap-2 rounded-full border border-gold-100 bg-white/80 p-1.5 shadow-sm"
       >
         <button
           type="button"
           onClick={() => setActiveSubTab('roster')}
           aria-current={activeSubTab === 'roster' ? 'page' : undefined}
-          className={`flex items-center gap-2 rounded-full px-4 py-3 text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 sm:px-5 sm:text-base ${
+          className={`flex items-center gap-2 rounded-full px-4 py-3 text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 sm:px-5 sm:text-base ${
             activeSubTab === 'roster'
-              ? 'bg-[#b91c1c] text-white shadow-md'
-              : 'text-slate-600 hover:bg-red-50 hover:text-[#b91c1c]'
+              ? 'bg-[#b9921c] text-white shadow-md'
+              : 'text-slate-600 hover:bg-gold-50 hover:text-[#b9921c]'
           }`}
         >
           <Users className="h-5 w-5" />
@@ -201,10 +201,10 @@ export const StudentDashboard: React.FC = () => {
           type="button"
           onClick={() => setActiveSubTab('submission')}
           aria-current={activeSubTab === 'submission' ? 'page' : undefined}
-          className={`flex items-center gap-2 rounded-full px-4 py-3 text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 sm:px-5 sm:text-base ${
+          className={`flex items-center gap-2 rounded-full px-4 py-3 text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 sm:px-5 sm:text-base ${
             activeSubTab === 'submission'
-              ? 'bg-[#b91c1c] text-white shadow-md'
-              : 'text-slate-600 hover:bg-red-50 hover:text-[#b91c1c]'
+              ? 'bg-[#b9921c] text-white shadow-md'
+              : 'text-slate-600 hover:bg-gold-50 hover:text-[#b9921c]'
           }`}
         >
           <FileText className="h-5 w-5" />
@@ -230,10 +230,10 @@ export const StudentDashboard: React.FC = () => {
             onSuccess={fetchTeam}
           />
 
-          <div className="border border-red-900/50 bg-[#121215] p-6 text-white sm:p-8">
+          <div className="border border-gold-900/50 bg-[#121215] p-6 text-white sm:p-8">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <span className="inline-block bg-[#dc2626] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-white">
+                <span className="inline-block bg-[#dcae26] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-white">
                   Round 2 Finalist Step
                 </span>
                 <h3 className="mt-2 text-xl font-bold text-white sm:text-2xl">
@@ -248,15 +248,15 @@ export const StudentDashboard: React.FC = () => {
                 href="https://www.ticket9.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center justify-center bg-[#dc2626] px-5 py-2.5 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-red-700"
+                className="inline-flex shrink-0 items-center justify-center bg-[#dcae26] px-5 py-2.5 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-gold-700"
               >
                 Redirect to Ticket9 ↗
               </a>
             </div>
 
             <div className="mt-6 grid gap-5 md:grid-cols-2">
-              <div className="border border-white/15 bg-black/50 p-5">
-                <label className="block text-xs font-bold uppercase tracking-wider text-red-400">
+              <div className="border border-white/15 bg-[#060a0e]/50 p-5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gold-400">
                   Upload Payment Proof Screenshot
                 </label>
                 <input
@@ -269,7 +269,7 @@ export const StudentDashboard: React.FC = () => {
                       setPaymentSubmitted(false);
                     }
                   }}
-                  className="mt-3 block w-full text-xs text-neutral-300 file:mr-3 file:border-0 file:bg-[#dc2626] file:px-3 file:py-2 file:text-xs file:font-bold file:uppercase file:text-white hover:file:bg-red-700"
+                  className="mt-3 block w-full text-xs text-neutral-300 file:mr-3 file:border-0 file:bg-[#dcae26] file:px-3 file:py-2 file:text-xs file:font-bold file:uppercase file:text-white hover:file:bg-gold-700"
                 />
                 {paymentProofName && (
                   <p className="mt-2 text-xs text-neutral-400">Selected: {paymentProofName}</p>
@@ -287,8 +287,8 @@ export const StudentDashboard: React.FC = () => {
                 </button>
               </div>
 
-              <div className="flex flex-col justify-center border border-white/15 bg-black/50 p-5">
-                <p className="text-xs font-bold uppercase tracking-wider text-red-400">
+              <div className="flex flex-col justify-center border border-white/15 bg-[#060a0e]/50 p-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-gold-400">
                   Official WhatsApp Group
                 </p>
                 {paymentSubmitted ? (
@@ -300,7 +300,7 @@ export const StudentDashboard: React.FC = () => {
                       href="https://chat.whatsapp.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-[#dc2626] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-red-700"
+                      className="inline-flex items-center gap-2 bg-[#dcae26] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-gold-700"
                     >
                       Join WhatsApp Group ↗
                     </a>

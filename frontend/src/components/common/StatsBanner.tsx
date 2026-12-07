@@ -57,13 +57,13 @@ export const StatsBanner: React.FC = () => {
               customVariants={revealVariants}
               timelineRef={statsRef}
               hoverScale={1.035}
-              className="stat-hover-card lg:flex-[7] flex-[6] flex flex-col justify-between relative bg-red-50/70 overflow-hidden rounded-xl border border-red-200/80 p-6"
+              className="stat-hover-card lg:flex-[7] flex-[6] flex flex-col justify-between relative bg-gold-50/70 overflow-hidden rounded-xl border border-gold-200/80 p-6"
             >
-              <div className="stat-hover-icon relative z-10 w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center mb-6">
+              <div className="stat-hover-icon relative z-10 w-10 h-10 rounded-xl bg-gold-600 text-white flex items-center justify-center mb-6">
                 <Users className="w-5 h-5" />
               </div>
               <article className="relative z-10 mt-auto">
-                <div className="text-4xl sm:text-5xl font-extrabold text-[#b91c1c] tracking-tight">
+                <div className="text-4xl sm:text-5xl font-extrabold text-[#b9921c] tracking-tight">
                   500+
                 </div>
                 <h3 className="font-semibold text-lg text-slate-900 mt-1">
@@ -80,13 +80,13 @@ export const StatsBanner: React.FC = () => {
               customVariants={revealVariants}
               timelineRef={statsRef}
               hoverScale={1.035}
-              className="stat-hover-card lg:flex-[3] flex-[4] lg:h-fit lg:shrink-0 flex flex-col justify-between relative bg-[#d92833] text-white overflow-hidden rounded-xl border border-red-500 p-6"
+              className="stat-hover-card lg:flex-[3] flex-[4] lg:h-fit lg:shrink-0 flex flex-col justify-between relative bg-[#d9ad28] text-white overflow-hidden rounded-xl border border-gold-500 p-6"
             >
               <article className="mt-auto">
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="text-3xl font-extrabold">24 Hrs</div>
-                    <p className="text-red-100 text-sm mt-0.5">Non-Stop Build Sprint</p>
+                    <p className="text-gold-100 text-sm mt-0.5">Non-Stop Build Sprint</p>
                   </div>
                   <div className="stat-hover-icon w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center">
                     <Clock className="w-6 h-6 text-white" />
@@ -112,7 +112,7 @@ export const StatsBanner: React.FC = () => {
                     Healthcare, FinTech, AgriTech, EdTech, Sustainability &amp; Smart Campus
                   </p>
                 </div>
-                <div className="stat-hover-icon w-11 h-11 rounded-xl bg-red-500/20 text-red-300 flex items-center justify-center shrink-0">
+                <div className="stat-hover-icon w-11 h-11 rounded-xl bg-gold-500/20 text-gold-300 flex items-center justify-center shrink-0">
                   <Layers className="w-5 h-5" />
                 </div>
               </div>
@@ -132,7 +132,7 @@ export const StatsBanner: React.FC = () => {
                     Direct guidance from industry engineers and AI &amp; DS faculty
                   </p>
                 </div>
-                <div className="stat-hover-icon w-11 h-11 rounded-xl bg-red-500/20 text-red-300 flex items-center justify-center shrink-0">
+                <div className="stat-hover-icon w-11 h-11 rounded-xl bg-gold-500/20 text-gold-300 flex items-center justify-center shrink-0">
                   <Sparkles className="w-5 h-5" />
                 </div>
               </div>
@@ -152,7 +152,7 @@ export const StatsBanner: React.FC = () => {
                     Working prototypes pitched before the Grand Finale jury
                   </p>
                 </div>
-                <div className="stat-hover-icon w-11 h-11 rounded-xl bg-red-500/20 text-red-300 flex items-center justify-center shrink-0">
+                <div className="stat-hover-icon w-11 h-11 rounded-xl bg-gold-500/20 text-gold-300 flex items-center justify-center shrink-0">
                   <Award className="w-5 h-5" />
                 </div>
               </div>
@@ -166,13 +166,13 @@ export const StatsBanner: React.FC = () => {
               customVariants={revealVariants}
               timelineRef={statsRef}
               hoverScale={1.035}
-              className="stat-hover-card lg:flex-[3] flex-[4] flex flex-col justify-between relative bg-[#d92833] text-white overflow-hidden rounded-xl border border-red-500 p-6"
+              className="stat-hover-card lg:flex-[3] flex-[4] flex flex-col justify-between relative bg-[#d9ad28] text-white overflow-hidden rounded-xl border border-gold-500 p-6"
             >
               <article className="mt-auto">
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="text-3xl font-extrabold">₹1,00,000+</div>
-                    <p className="text-red-100 text-sm mt-0.5">Total Prize Pool &amp; Incubation</p>
+                    <p className="text-gold-100 text-sm mt-0.5">Total Prize Pool &amp; Incubation</p>
                   </div>
                   <div className="stat-hover-icon w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center">
                     <Trophy className="w-6 h-6 text-white" />
@@ -186,10 +186,10 @@ export const StatsBanner: React.FC = () => {
               customVariants={revealVariants}
               timelineRef={statsRef}
               hoverScale={1.035}
-              className="stat-hover-card lg:flex-[7] flex-[6] flex flex-col justify-between relative bg-red-50/70 overflow-hidden rounded-xl border border-red-200/80 p-6"
+              className="stat-hover-card lg:flex-[7] flex-[6] flex flex-col justify-between relative bg-gold-50/70 overflow-hidden rounded-xl border border-gold-200/80 p-6"
             >
               <article className="relative z-10 mt-auto">
-                <div className="text-4xl sm:text-5xl font-extrabold text-[#b91c1c] tracking-tight">
+                <div className="text-4xl sm:text-5xl font-extrabold text-[#b9921c] tracking-tight">
                   3 Stages
                 </div>
                 <h3 className="font-semibold text-lg text-slate-900 mt-1">

@@ -155,9 +155,9 @@ export const allJourneyItems: JourneyItem[] = [
 ];
 
 export default function Timeline({
-  textColor = "var(--color-foreground, #000000)",
-  mutedTextColor = "var(--color-muted-foreground, #694749)",
-  activeColor = "#ce222c",
+  textColor = "var(--color-foreground, #060a0e)",
+  mutedTextColor = "var(--color-muted-foreground, #696047)",
+  activeColor = "#cea322",
   backgroundColor = "var(--color-background, #ffffff)",
   imageUrl = "/sece_logo/vyugam-logo.png",
   imageAlt = "Vyugam AI Hackathon Official Logo",
@@ -385,7 +385,7 @@ export default function Timeline({
                       <div
                         className={`card-date-${item.id} absolute left-0 right-0 top-[calc(50%+36px)] flex flex-col justify-start`}
                       >
-                        <h3 className={`date-${item.id} text-lg sm:text-xl md:text-2xl font-black leading-tight tracking-tight text-[#b91c1c]`}>
+                        <h3 className={`date-${item.id} text-lg sm:text-xl md:text-2xl font-black leading-tight tracking-tight text-[#b9921c]`}>
                           {item.date}
                         </h3>
                       </div>
@@ -402,7 +402,7 @@ export default function Timeline({
                       <div
                         className={`card-date-${item.id} absolute left-0 right-0 bottom-[calc(50%+36px)] flex flex-col justify-end`}
                       >
-                        <h3 className={`date-${item.id} text-lg sm:text-xl md:text-2xl font-black leading-tight tracking-tight text-[#b91c1c]`}>
+                        <h3 className={`date-${item.id} text-lg sm:text-xl md:text-2xl font-black leading-tight tracking-tight text-[#b9921c]`}>
                           {item.date}
                         </h3>
                       </div>

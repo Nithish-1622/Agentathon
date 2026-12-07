@@ -206,7 +206,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({ isOpen, onClos
                   onClose();
                   window.location.hash = '#login';
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 bg-[#b91c1c] hover:bg-[#991b1b] text-white text-xs font-mono font-bold uppercase tracking-wider rounded-none cursor-pointer flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-5 py-2.5 bg-[#b9921c] hover:bg-[#997a1b] text-white text-xs font-mono font-bold uppercase tracking-wider rounded-none cursor-pointer flex items-center justify-center gap-2"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Go to Student Login</span>
@@ -218,8 +218,8 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({ isOpen, onClos
           <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-5 text-xs text-slate-700">
             
             {error && (
-              <div className="p-3.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-none font-semibold flex items-start gap-2.5">
-                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <div className="p-3.5 bg-gold-50 border border-gold-200 text-gold-700 rounded-none font-semibold flex items-start gap-2.5">
+                <AlertCircle className="w-4 h-4 text-gold-600 shrink-0 mt-0.5" />
                 <span className="leading-tight">{error}</span>
               </div>
             )}
@@ -234,7 +234,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({ isOpen, onClos
                   value={teamName}
                   onChange={(e) => setTeamName(e.target.value)}
                   placeholder="e.g. Neural Knights"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-slate-900 focus:border-[#b91c1c] focus:ring-1 focus:ring-[#b91c1c] focus:outline-none"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-slate-900 focus:border-[#b9921c] focus:ring-1 focus:ring-[#b9921c] focus:outline-none"
                 />
               </div>
 
@@ -247,7 +247,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({ isOpen, onClos
                     setTeamSize(nextSize);
                     setCurrentMemberIndex((index) => Math.min(index, nextSize - 2));
                   }}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-slate-900 focus:border-[#b91c1c] focus:ring-1 focus:ring-[#b91c1c] focus:outline-none"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-slate-900 focus:border-[#b9921c] focus:ring-1 focus:ring-[#b9921c] focus:outline-none"
                 >
                   <option value={3}>3 members</option>
                   <option value={4}>4 members</option>
@@ -258,7 +258,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({ isOpen, onClos
                 <select
                   value={track}
                   onChange={(e) => setTrack(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-slate-900 focus:border-[#b91c1c] focus:ring-1 focus:ring-[#b91c1c] focus:outline-none"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-slate-900 focus:border-[#b9921c] focus:ring-1 focus:ring-[#b9921c] focus:outline-none"
                 >
                   <option value="Software">Software Track</option>
                   <option value="Hardware">Hardware & Embedded Track</option>
@@ -267,14 +267,14 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({ isOpen, onClos
             </div>
 
             {/* Team Leader Badge */}
-            <div className="p-3.5 bg-red-50 border border-red-200 rounded-none flex items-center justify-between text-slate-900">
+            <div className="p-3.5 bg-gold-50 border border-gold-200 rounded-none flex items-center justify-between text-slate-900">
               <div className="flex items-center gap-2.5">
                 <span className="font-medium text-xs">
-                  Team Leader (1 of {teamSize}): <strong className="text-[#b91c1c] font-bold">{user?.name}</strong>{' '}
+                  Team Leader (1 of {teamSize}): <strong className="text-[#b9921c] font-bold">{user?.name}</strong>{' '}
                   <span className="text-slate-600">({user?.email})</span>
                 </span>
               </div>
-              <span className="text-[10px] bg-[#b91c1c] text-white px-2 py-0.5 rounded-none font-bold uppercase tracking-wider">Leader</span>
+              <span className="text-[10px] bg-[#b9921c] text-white px-2 py-0.5 rounded-none font-bold uppercase tracking-wider">Leader</span>
             </div>
 
             <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
@@ -299,7 +299,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({ isOpen, onClos
                     value={leaderCollegeIdNo}
                     onChange={(event) => setLeaderCollegeIdNo(event.target.value.toUpperCase())}
                     placeholder="e.g. 24AD001"
-                    className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900 outline-none transition focus:border-[#b91c1c] focus:ring-2 focus:ring-[#b91c1c]/20"
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900 outline-none transition focus:border-[#b9921c] focus:ring-2 focus:ring-[#b9921c]/20"
                   />
                 </label>
               </div>
@@ -322,7 +322,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({ isOpen, onClos
                   onClick={() => setCurrentMemberIndex((index) => Math.max(index - 1, 0))}
                   disabled={currentMemberIndex === 0}
                   aria-label="Previous teammate"
-                  className="flex size-10 items-center justify-center rounded-full border border-slate-300 text-slate-700 transition-colors hover:border-[#b91c1c] hover:text-[#b91c1c] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex size-10 items-center justify-center rounded-full border border-slate-300 text-slate-700 transition-colors hover:border-[#b9921c] hover:text-[#b9921c] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ChevronLeft className="size-5" />
                 </button>
@@ -334,7 +334,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({ isOpen, onClos
                   onClick={() => setCurrentMemberIndex((index) => Math.min(index + 1, activeMembers.length - 1))}
                   disabled={currentMemberIndex === activeMembers.length - 1}
                   aria-label="Next teammate"
-                  className="flex size-10 items-center justify-center rounded-full border border-slate-300 text-slate-700 transition-colors hover:border-[#b91c1c] hover:text-[#b91c1c] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex size-10 items-center justify-center rounded-full border border-slate-300 text-slate-700 transition-colors hover:border-[#b9921c] hover:text-[#b9921c] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ChevronRight className="size-5" />
                 </button>
@@ -368,7 +368,7 @@ export const CreateTeamModal: React.FC<CreateTeamModalProps> = ({ isOpen, onClos
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-6 py-2 bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold rounded-none shadow-md transition-all disabled:opacity-50 cursor-pointer flex items-center gap-2"
+                className="px-6 py-2 bg-[#b9921c] hover:bg-[#997a1b] text-white font-bold rounded-none shadow-md transition-all disabled:opacity-50 cursor-pointer flex items-center gap-2"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{isSubmitting ? 'Registering Team...' : `Create Team of ${teamSize}`}</span>

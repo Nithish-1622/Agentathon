@@ -127,7 +127,7 @@ const antennaStickMat = new THREE.MeshStandardMaterial({
   metalness: 0.2,
 });
 const antennaTipMat = new THREE.MeshStandardMaterial({
-  color: "#ff3366",
+  color: "#ffcc33",
   roughness: 0.2,
   toneMapped: false,
 });
@@ -210,7 +210,7 @@ const eyeMat = new THREE.MeshBasicMaterial({
   transparent: true,
 });
 const heartMat = new THREE.MeshBasicMaterial({
-  color: "#ff3366",
+  color: "#ffcc33",
   toneMapped: false,
 });
 
@@ -384,7 +384,7 @@ function generatePbrTexturesAsync(): Promise<{
 
           ctxB.beginPath();
           ctxB.arc(x, y, r, 0, Math.PI * 2);
-          ctxB.fillStyle = isDark ? "#000000" : "#ffffff";
+          ctxB.fillStyle = isDark ? "#060a0e" : "#ffffff";
           ctxB.fill();
         }
       }
@@ -419,7 +419,7 @@ export function RobotPrototype({
   },
   bodyParams = { bodyBevelR: 0.21, bodyBevelY: 0.38, bodyBevelT: 0.015 },
   color = "#c4c4c4",
-  pantallaColor = "#c8102e",
+  pantallaColor = "#c89a10",
   pantallaBrillo = 1.2,
   blinkCycle = 3.0,
   metalness = 0.0,
@@ -776,8 +776,8 @@ function AntennaNavbar({
 
               <div className="z-10 w-10 h-10 bg-white/10 border-2 border-white/20 backdrop-blur-md rounded-[12px] flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.3)] transition-all duration-300 group-hover:bg-white/20 group-hover:shadow-[0_4px_25px_rgba(255,255,255,0.15)]">
                 <div className="w-[70%] h-[60%] bg-[#0a0a0a] rounded-lg flex items-center justify-center gap-1.5 overflow-hidden shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)]">
-                  <div className="w-1.5 h-3 bg-[#c8102e] rounded-[2px] shadow-[0_0_8px_#c8102e] transition-transform duration-200 group-hover:scale-y-[0.2]" />
-                  <div className="w-1.5 h-3 bg-[#c8102e] rounded-[2px] shadow-[0_0_8px_#c8102e] transition-transform duration-200 group-hover:scale-y-[0.2]" />
+                  <div className="w-1.5 h-3 bg-[#c89a10] rounded-[2px] shadow-[0_0_8px_#c8102e] transition-transform duration-200 group-hover:scale-y-[0.2]" />
+                  <div className="w-1.5 h-3 bg-[#c89a10] rounded-[2px] shadow-[0_0_8px_#c8102e] transition-transform duration-200 group-hover:scale-y-[0.2]" />
                 </div>
               </div>
             </div>
@@ -796,7 +796,7 @@ function AntennaNavbar({
             </a>
             <button
               onClick={onCtaClick}
-              className="px-5 sm:px-7 py-2.5 rounded-full bg-[#c8102e] text-black text-xs sm:text-sm font-black hover:bg-[#00e5b2] transition-colors flex items-center gap-2 shadow-[0_0_20px_rgba(0,255,198,0.4)]"
+              className="px-5 sm:px-7 py-2.5 rounded-full bg-[#c89a10] text-black text-xs sm:text-sm font-black hover:bg-[#00e5b2] transition-colors flex items-center gap-2 shadow-[0_0_20px_rgba(0,255,198,0.4)]"
             >
               {ctaText}
               <ShoppingBag size={18} />
@@ -826,7 +826,7 @@ export function RobotHero({
   onCtaClick,
   color = "#c4c4c4",
   scale = 1,
-  pantallaColor = "#f7555f",
+  pantallaColor = "#f7ce55",
   pantallaBrillo = 1.3,
   blinkCycle = 3.0,
   metalness = 0.0,
@@ -839,7 +839,7 @@ export function RobotHero({
       ref={containerRef}
       className="relative w-full h-full min-h-[500px] overflow-hidden rounded-2xl flex flex-col justify-center items-center"
       style={{
-        background: `radial-gradient(ellipse at center, #fee2e2 0%, #fee2e2 50%, #fff1f2 100%)`,
+        background: `radial-gradient(ellipse at center, #fef7e2 0%, #fef7e2 50%, #fffcf1 100%)`,
       }}
     >
       <div
@@ -849,7 +849,7 @@ export function RobotHero({
         <h1
           className="font-sans font-black select-none whitespace-nowrap"
           style={{
-            color: "#a82129",
+            color: "#a88621",
             opacity: 0.12,
             letterSpacing: "-0.05em",
             fontSize: "clamp(3rem, 10vw, 8rem)",
@@ -868,7 +868,7 @@ export function RobotHero({
           <directionalLight
             position={[0, 6, 3]}
             intensity={1.0}
-            color="#f7555f"
+            color="#f7ce55"
             castShadow
             shadow-mapSize={[2048, 2048]}
             shadow-bias={-0.0005}
@@ -882,7 +882,7 @@ export function RobotHero({
           <directionalLight
             position={[-5, 2, -5]}
             intensity={0.4}
-            color="#f83844"
+            color="#f8c838"
           />
 
           <Environment preset="studio" blur={0.5} />
@@ -895,7 +895,7 @@ export function RobotHero({
               resolution={1024}
               blur={1.5}
               far={2.5}
-              color="#b91c1c"
+              color="#b9921c"
             />
             <RobotPrototype
               neckParams={{
