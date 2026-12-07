@@ -123,7 +123,7 @@ export function TiltedGridHero({
     `@media(prefers-reduced-motion:reduce){.${tile}{animation-play-state:paused}}`;
   const share = aspectRatio / SLICES;
   const duration = columns * speed;
-  const mask = `linear-gradient(90deg,transparent,#06080c ${fade}%,#06080c ${
+  const mask = `linear-gradient(90deg,transparent,#060a0e ${fade}%,#060a0e ${
     100 - fade
   }%,transparent)`;
 

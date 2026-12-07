@@ -22,7 +22,7 @@ export function TestimonialsSection({
     <section
       id="testimonials"
       className={cn(
-        "border-t border-white/10 bg-[#06080c] px-0 py-16 text-white sm:py-24",
+        "border-t border-white/10 bg-[#060a0e] px-0 py-16 text-white sm:py-24",
         className,
       )}
     >

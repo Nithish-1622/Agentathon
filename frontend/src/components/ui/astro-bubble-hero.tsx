@@ -568,7 +568,7 @@ export function Bubbles({
       o.translate(m.cx * w - s * 50, m.cy * h - s * 50)
       o.scale(s, s)
       o.lineCap = "round"
-      o.strokeStyle = "#06080c"
+      o.strokeStyle = "#060a0e"
       o.lineWidth = 9
       o.stroke(new Path2D(LOGO.ring))
       o.lineWidth = 6.5
@@ -669,7 +669,7 @@ export function Bubbles({
           textFor = key
         }
         ctx.globalCompositeOperation = "destination-in"
-        ctx.fillStyle = "#06080c"
+        ctx.fillStyle = "#060a0e"
         ctx.font = weight + " " + textSize.toFixed(1) + "px " + m.font
         if (m.align === "center") {
           ctx.textAlign = "center"

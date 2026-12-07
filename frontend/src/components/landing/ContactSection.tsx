@@ -1,11 +1,21 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
+const CREW_ALLOCATIONS = [
+  { role: 'Website creators', members: ['Nithish S', 'Shamil', 'Vijai Roshan'] },
+  { role: 'Project Evaluators', members: ['Rahul', 'Jayanth Pravin', 'Jayanth', 'Pramod'] },
+  { role: 'Media and Promotion Committee', members: ['Rahul', 'Pramod'] },
+  { role: 'Certification Committee', members: ['Saadhana', 'Pranika', 'Samyuktha'] },
+  { role: 'MC', members: ['Kungumapriya'] },
+  { role: 'Volunteers', members: ['Rahul', 'Jayanth Pravin', 'Jayanth', 'Pramod'] },
+  { role: 'Participant communication committee', members: ['Deepak', 'Jeyanth II Year', 'Kamalesh kumar'] },
+] as const;
+
 export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/10 bg-[#06080c] px-5 py-20 text-white sm:px-8 sm:py-24"
+      className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/10 bg-[#060a0e] px-5 py-20 text-white sm:px-8 sm:py-24"
     >
       <div className="mx-auto max-w-6xl">
         {/* Heading in BBH Bartle */}
@@ -21,6 +31,26 @@ export const ContactSection: React.FC = () => {
             CREW
           </span>
         </h2>
+
+        <div className="mt-10">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-gold-400">
+            AI Agentathon work allocation
+          </p>
+          <div className="crew-marquee" aria-label="AI Agentathon crew roles and allocations">
+            <div className="crew-marquee-track">
+              {[0, 1].map((copy) => (
+                <div key={copy} className="crew-marquee-group" aria-hidden={copy === 1}>
+                  {CREW_ALLOCATIONS.map(({ role, members }) => (
+                    <article key={role} className="crew-marquee-card">
+                      <h3>{role}</h3>
+                      <p>{members.join(' · ')}</p>
+                    </article>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
 
         {/* Main 2-column layout */}
         <div className="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.35fr_0.9fr] lg:gap-16">

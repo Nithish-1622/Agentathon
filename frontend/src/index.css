@@ -5,7 +5,7 @@
   --font-serif: 'Outfit', sans-serif;
   --font-heading: 'Space Grotesk', sans-serif;
   --font-mono: 'DM Sans', sans-serif;
-  --color-black: #06080c;
+  --color-black: #060a0e;
   --color-gold-50: #fffbeb;
   --color-gold-100: #fef3c7;
   --color-gold-200: #fde68a;
@@ -76,6 +76,7 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
@@ -84,7 +85,7 @@
   }
   
   body {
-    background-color: #06080c;
+    background-color: #060a0e;
     color: #f8fafc;
     min-height: 100vh;
     overflow-x: hidden;
@@ -580,8 +581,8 @@ h1, h1 * {
 }
 
 .scroller-mask {
-  mask-image: linear-gradient(to right, transparent 0%, #06080c 8%, #06080c 92%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #06080c 8%, #06080c 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #060a0e 8%, #060a0e 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #060a0e 8%, #060a0e 92%, transparent 100%);
 }
 
 @keyframes marquee {
@@ -595,4 +596,147 @@ h1, h1 * {
 
 .animate-marquee {
   animation: marquee var(--duration, 40s) linear infinite;
+}
+
+.crew-marquee {
+  position: relative;
+  overflow: hidden;
+  border-block: 1px solid rgba(220, 174, 38, 0.3);
+  background: linear-gradient(90deg, rgba(220, 174, 38, 0.08), transparent 38%, rgba(220, 174, 38, 0.08));
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.crew-marquee-track,
+.crew-marquee-group {
+  display: flex;
+  width: max-content;
+  align-items: stretch;
+}
+
+.crew-marquee-track {
+  animation: crew-marquee-scroll 58s linear infinite;
+}
+
+.crew-marquee-group {
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+.crew-marquee-card {
+  display: flex;
+  min-width: 17rem;
+  max-width: 23rem;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1rem 1.25rem;
+  border-inline: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(6, 10, 14, 0.6);
+  text-align: left;
+}
+
+.crew-marquee-card h3 {
+  color: #fcd34d;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.crew-marquee-card p {
+  margin-top: 0.45rem;
+  color: #d4d4d8;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.crew-marquee:hover .crew-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes crew-marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crew-marquee-track { animation: none; }
+  .crew-marquee-group[aria-hidden='true'] { display: none; }
+}
+
+.theme-light {
+  color: #060a0e;
+  background: #fff !important;
+  color-scheme: light;
+}
+
+.theme-light [class*="bg-[#060a0e]"]:not(#timeline):not(#timeline *),
+.theme-light [class*="bg-[#0a0a0b]"]:not(#timeline):not(#timeline *),
+.theme-light [class*="bg-[#0b1118]"]:not(#timeline):not(#timeline *),
+.theme-light [class*="bg-[#101a25]"]:not(#timeline):not(#timeline *),
+.theme-light [class*="bg-[#0d1520]"]:not(#timeline):not(#timeline *),
+.theme-light [class*="bg-[#121215]"]:not(#timeline):not(#timeline *),
+.theme-light [class*="bg-[#141418]"]:not(#timeline):not(#timeline *),
+.theme-light [class*="bg-[#111111]"]:not(#timeline):not(#timeline *),
+.theme-light [class*="bg-slate-900"]:not(#timeline):not(#timeline *),
+.theme-light .bg-black:not(#timeline):not(#timeline *) {
+  background-color: #fff !important;
+  background-image: none !important;
+}
+
+.theme-light [class*="from-[#14090c]"]:not(#timeline):not(#timeline *) {
+  background-color: #fff !important;
+  background-image: none !important;
+}
+
+.theme-light #faq article[class*="to-[#060a0e]"] {
+  background-color: #fff !important;
+  background-image: none !important;
+}
+
+.theme-light [class*="bg-white/"]:not(#timeline):not(#timeline *) {
+  background-color: rgba(6, 10, 14, 0.04) !important;
+}
+
+.theme-light .text-white:not(#timeline):not(#timeline *),
+.theme-light [class*="text-neutral-100"]:not(#timeline):not(#timeline *),
+.theme-light [class*="text-neutral-200"]:not(#timeline):not(#timeline *),
+.theme-light [class*="text-neutral-300"]:not(#timeline):not(#timeline *),
+.theme-light [class*="text-slate-200"]:not(#timeline):not(#timeline *),
+.theme-light [class*="text-slate-300"]:not(#timeline):not(#timeline *) {
+  color: #18212b !important;
+}
+
+.theme-light [class*="text-gold-100"]:not(#timeline):not(#timeline *),
+.theme-light [class*="text-gold-200"]:not(#timeline):not(#timeline *),
+.theme-light [class*="text-gold-300"]:not(#timeline):not(#timeline *),
+.theme-light [class*="text-gold-400"]:not(#timeline):not(#timeline *),
+.theme-light [class*="text-gold-500"]:not(#timeline):not(#timeline *) {
+  color: #8a6400 !important;
+}
+
+.theme-light [class*="border-white/"]:not(#timeline):not(#timeline *),
+.theme-light [class*="border-slate-800"]:not(#timeline):not(#timeline *) {
+  border-color: rgba(6, 10, 14, 0.16) !important;
+}
+
+.theme-light #testimonials .bg-gradient-to-r,
+.theme-light #testimonials .bg-gradient-to-l {
+  display: none !important;
+}
+
+.theme-light .crew-marquee-card {
+  border-color: rgba(6, 10, 14, 0.14);
+  background: rgba(6, 10, 14, 0.025);
+}
+
+.theme-light .crew-marquee-card h3 { color: #8a6400; }
+.theme-light .crew-marquee-card p { color: #273444; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-light *,
+  .theme-light *::before,
+  .theme-light *::after {
+    scroll-behavior: auto !important;
+  }
 }

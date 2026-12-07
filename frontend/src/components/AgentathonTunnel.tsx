@@ -98,7 +98,7 @@ export default function AgentathonTunnel() {
       if (disposed || W <= 0 || H <= 0) return;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = '#06080c';
+      ctx.fillStyle = '#060a0e';
       ctx.fillRect(0, 0, W, H);
 
       const cx = W * 0.5;

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 
 const DIFFUSION_STATES = [
-  { bg: '#dcae26', fg: '#06080c' }, // gold bg, Black text
-  { bg: '#06080c', fg: '#ffffff' }, // Black bg, White text
+  { bg: '#dcae26', fg: '#060a0e' }, // gold bg, Black text
+  { bg: '#060a0e', fg: '#ffffff' }, // Black bg, White text
   { bg: '#ffffff', fg: '#dcae26' }, // White bg, gold text
 ] as const;
 

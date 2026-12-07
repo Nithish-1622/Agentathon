@@ -83,7 +83,7 @@ export function NotchedProjectCard({
           )}
           {badge && (
             <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center pt-4">
-              <span className="rounded-full border border-white/40 bg-[#06080c]/35 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+              <span className="rounded-full border border-white/40 bg-[#060a0e]/35 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
                 {badge}
               </span>
             </div>

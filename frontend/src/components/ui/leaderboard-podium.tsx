@@ -48,7 +48,7 @@ const PODIUM_CONFIG = {
     color: "text-neutral-200",
     crownColor: "text-gold-500/80",
     bg: "bg-gradient-to-t from-black via-zinc-950 to-zinc-800 border border-white/15",
-    badgeBg: "bg-[#06080c] border border-white/20",
+    badgeBg: "bg-[#060a0e] border border-white/20",
     height: "h-22",
     heightSm: "h-16",
     heightLg: "h-28 sm:h-32",

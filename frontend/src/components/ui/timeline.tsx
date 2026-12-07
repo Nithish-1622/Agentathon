@@ -155,7 +155,7 @@ export const allJourneyItems: JourneyItem[] = [
 ];
 
 export default function Timeline({
-  textColor = "var(--color-foreground, #06080c)",
+  textColor = "var(--color-foreground, #060a0e)",
   mutedTextColor = "var(--color-muted-foreground, #696047)",
   activeColor = "#cea322",
   backgroundColor = "var(--color-background, #ffffff)",

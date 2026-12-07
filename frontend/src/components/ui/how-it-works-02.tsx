@@ -43,7 +43,7 @@ const steps = [
 
 export default function HowItWorks02() {
   return (
-    <section id="student-flow" className="scroll-mt-24 border-t border-white/10 bg-[#06080c] py-20 sm:py-24">
+    <section id="student-flow" className="scroll-mt-24 border-t border-white/10 bg-[#060a0e] py-20 sm:py-24">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -81,10 +81,10 @@ export default function HowItWorks02() {
               }}
               className="group relative"
             >
-              <span className="absolute -left-[3.65rem] top-1 grid size-9 place-items-center rounded-full border border-gold-600/60 bg-[#06080c] font-mono text-xs font-bold text-gold-400 shadow-sm transition-colors duration-300 group-hover:border-gold-500 group-hover:bg-[#dcae26] group-hover:text-[#06080c] sm:-left-[4.15rem]">
+              <span className="absolute -left-[3.65rem] top-1 grid size-9 place-items-center rounded-full border border-gold-600/60 bg-[#060a0e] font-mono text-xs font-bold text-gold-400 shadow-sm transition-colors duration-300 group-hover:border-gold-500 group-hover:bg-[#dcae26] group-hover:text-[#060a0e] sm:-left-[4.15rem]">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <div className="flex items-start gap-3.5 rounded-xl border border-white/15 bg-[#06080c] p-4 transition-all duration-300 group-hover:translate-x-1 group-hover:border-gold-600/70 sm:p-5">
+              <div className="flex items-start gap-3.5 rounded-xl border border-white/15 bg-[#060a0e] p-4 transition-all duration-300 group-hover:translate-x-1 group-hover:border-gold-600/70 sm:p-5">
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#dcae26]/15 text-gold-400 transition-colors duration-300 group-hover:bg-[#dcae26] group-hover:text-white">
                   <s.icon className="size-4" />
                 </span>

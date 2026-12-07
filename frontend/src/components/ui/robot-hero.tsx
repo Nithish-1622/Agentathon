@@ -384,7 +384,7 @@ function generatePbrTexturesAsync(): Promise<{
 
           ctxB.beginPath();
           ctxB.arc(x, y, r, 0, Math.PI * 2);
-          ctxB.fillStyle = isDark ? "#06080c" : "#ffffff";
+          ctxB.fillStyle = isDark ? "#060a0e" : "#ffffff";
           ctxB.fill();
         }
       }
