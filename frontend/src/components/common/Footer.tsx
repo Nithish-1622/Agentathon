@@ -63,47 +63,47 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
             <h4 className="text-base font-bold text-white mb-4">Quick Links</h4>
             <ul className="space-y-2.5 text-sm text-neutral-300 font-medium">
               <li>
-                <button onClick={() => setActiveTab('home')} className="hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('home')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
                   Hero
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('event-details')} className="hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('event-details')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
                   What is Agentathon
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('problems-section')} className="hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('problems-section')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
                   Problem Statements
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('rules')} className="hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('rules')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
                   Rules &amp; Regulations
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('process')} className="hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('process')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
                   Hackathon Timeline
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('prizes')} className="hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('prizes')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
                   Prize Pool
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('sponsors')} className="hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('sponsors')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
                   Our Sponsors
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('faq')} className="hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('faq')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
                   FAQ
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('contact')} className="hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('contact')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
                   Meet our Crew
                 </button>
               </li>
@@ -133,7 +133,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                     href="https://sece.ac.in/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-gold-400 hover:underline transition-colors font-semibold text-white block"
+                    className="inline-flex min-h-11 items-center hover:text-gold-400 hover:underline transition-colors font-semibold text-white"
                     title="Sri Eshwar College of Engineering Official Website"
                   >
                     Sri Eshwar College of Engineering
@@ -170,7 +170,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                   <span>{name}</span>
                   <a
                     href={`tel:${phone.replace(/\s/g, '')}`}
-                    className="font-mono text-xs text-gold-300 hover:text-white hover:underline transition-colors"
+                    className="inline-flex min-h-11 items-center font-mono text-xs text-gold-300 hover:text-white hover:underline transition-colors"
                   >
                     {phone}
                   </a>
@@ -227,7 +227,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                     <button
                       type="button"
                       onClick={() => setActiveTab('event-details')}
-                      className="cursor-pointer transition-colors hover:text-gold-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400"
+                      className="flex min-h-11 min-w-11 items-center cursor-pointer transition-colors hover:text-gold-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400"
                     >
                       {label}
                     </button>
@@ -243,7 +243,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                 {REGISTRATION_CONTACTS.map(({ name, detail, phone }) => (
                   <li key={phone} className="text-sm">
                     <span className="block font-semibold text-white">{name}</span>
-                    <a href={`tel:${phone.replace(/\D/g, '')}`} className="text-neutral-300 transition-colors hover:text-gold-200">
+                    <a href={`tel:${phone.replace(/\D/g, '')}`} className="inline-flex min-h-11 items-center text-neutral-300 transition-colors hover:text-gold-200">
                       {detail} {phone}
                     </a>
                   </li>
@@ -254,7 +254,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                 {ACCOMMODATION_CONTACTS.map(({ name, phone }) => (
                   <li key={name} className="text-sm">
                     <span className="block font-semibold text-white">{name}</span>
-                    <a href={`tel:${phone.replace(/\D/g, '')}`} className="text-neutral-300 transition-colors hover:text-gold-200">
+                    <a href={`tel:${phone.replace(/\D/g, '')}`} className="inline-flex min-h-11 items-center text-neutral-300 transition-colors hover:text-gold-200">
                       --- {phone}
                     </a>
                   </li>
@@ -269,7 +269,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                 {STALL_CONTACTS.map(({ name, phone }) => (
                   <li key={phone} className="text-sm">
                     <span className="block font-semibold text-white">{name}</span>
-                    <a href={`tel:${phone.replace(/\D/g, '')}`} className="text-neutral-300 transition-colors hover:text-gold-200">
+                    <a href={`tel:${phone.replace(/\D/g, '')}`} className="inline-flex min-h-11 items-center text-neutral-300 transition-colors hover:text-gold-200">
                       Coordinator {phone}
                     </a>
                   </li>
@@ -280,7 +280,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                 href="https://sece.ac.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm leading-6 text-neutral-300 transition-colors hover:text-gold-200"
+                className="inline-flex min-h-11 items-center text-sm leading-6 text-neutral-300 transition-colors hover:text-gold-200"
               >
                 Sri Eshwar College of Engineering Campus, Coimbatore, Tamil Nadu, India
               </a>

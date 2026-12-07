@@ -26,16 +26,16 @@ export function TestimonialsSection({
         className,
       )}
     >
-      <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-8 text-center sm:gap-14">
-        <div className="flex flex-col items-center gap-4 px-5">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-8 text-center sm:gap-14">
+        <div className="flex w-full flex-col items-center gap-4 px-5">
           <h2
-            className="text-[clamp(26px,4.5vw,56px)] uppercase leading-[0.95] tracking-tight text-white"
+            className="max-w-full text-[clamp(18px,5.5vw,56px)] uppercase leading-[0.95] tracking-tight text-white"
             style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
           >
             {title}
           </h2>
           {description && (
-            <p className="max-w-[600px] text-sm font-medium text-neutral-400 sm:text-base">
+            <p className="w-full max-w-[600px] text-sm font-medium text-neutral-400 sm:text-base">
               {description}
             </p>
           )}

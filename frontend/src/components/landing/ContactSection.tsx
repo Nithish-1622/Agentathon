@@ -1,14 +1,21 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
-const CREW_ALLOCATIONS = [
-  { role: 'Website creators', members: ['Nithish S', 'Shamil', 'Vijai Roshan'] },
-  { role: 'Project Evaluators', members: ['Rahul', 'Jayanth Pravin', 'Jayanth', 'Pramod'] },
-  { role: 'Media and Promotion Committee', members: ['Rahul', 'Pramod'] },
-  { role: 'Certification Committee', members: ['Saadhana', 'Pranika', 'Samyuktha'] },
-  { role: 'MC', members: ['Kungumapriya'] },
-  { role: 'Volunteers', members: ['Rahul', 'Jayanth Pravin', 'Jayanth', 'Pramod'] },
-  { role: 'Participant communication committee', members: ['Deepak', 'Jeyanth II Year', 'Kamalesh kumar'] },
+const CREW_MEMBERS = [
+  'Nithish S',
+  'Shamil',
+  'Vijai Roshan',
+  'Rahul',
+  'Jayanth Pravin',
+  'Jayanth',
+  'Pramod',
+  'Saadhana',
+  'Pranika',
+  'Samyuktha',
+  'Kungumapriya',
+  'Deepak',
+  'Jeyanth II Year',
+  'Kamalesh Kumar',
 ] as const;
 
 export const ContactSection: React.FC = () => {
@@ -20,7 +27,7 @@ export const ContactSection: React.FC = () => {
       <div className="mx-auto max-w-6xl">
         {/* Heading in BBH Bartle */}
         <h2
-          className="text-left text-[clamp(32px,5.2vw,68px)] uppercase leading-[0.94] tracking-tight text-white"
+          className="crew-heading text-left text-[clamp(32px,5.2vw,68px)] uppercase leading-[0.94] tracking-tight text-white"
           style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
         >
           MEET OUR{' '}
@@ -33,17 +40,13 @@ export const ContactSection: React.FC = () => {
         </h2>
 
         <div className="mt-10">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-gold-400">
-            AI Agentathon work allocation
-          </p>
-          <div className="crew-marquee" aria-label="AI Agentathon crew roles and allocations">
+          <div className="crew-marquee" aria-label="AI Agentathon crew members">
             <div className="crew-marquee-track">
               {[0, 1].map((copy) => (
                 <div key={copy} className="crew-marquee-group" aria-hidden={copy === 1}>
-                  {CREW_ALLOCATIONS.map(({ role, members }) => (
-                    <article key={role} className="crew-marquee-card">
-                      <h3>{role}</h3>
-                      <p>{members.join(' · ')}</p>
+                  {CREW_MEMBERS.map((member) => (
+                    <article key={member} className="crew-marquee-card">
+                      <span>{member}</span>
                     </article>
                   ))}
                 </div>
@@ -77,7 +80,7 @@ export const ContactSection: React.FC = () => {
               </p>
               <a
                 href="tel:+919345812183"
-                className="mt-2 inline-block text-lg font-bold tracking-tight text-white transition-colors hover:text-gold-400 sm:text-xl"
+                className="mt-2 inline-flex min-h-11 items-center text-lg font-bold tracking-tight text-white transition-colors hover:text-gold-400 sm:text-xl"
                 style={{ fontFamily: "'Outfit', sans-serif" }}
               >
                 +91 93458 12183
@@ -100,7 +103,7 @@ export const ContactSection: React.FC = () => {
                   href="https://maps.google.com/?q=Sri+Eshwar+College+of+Engineering+Coimbatore"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-400 transition-colors hover:text-white"
+                  className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-400 transition-colors hover:text-white"
                 >
                   Open in Maps <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
@@ -122,7 +125,7 @@ export const ContactSection: React.FC = () => {
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 transition-colors hover:text-gold-400"
+                        className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-gold-400"
                       >
                         <span>{item.label}</span>
                         <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
