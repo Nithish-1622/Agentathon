@@ -8,25 +8,38 @@ export function HeroSection({ navigation, lightMode }: { navigation: ReactNode; 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    const source = lightMode ? '/hero/agentathon-background-light-hd.mp4' : '/hero/agentathon-background.mp4';
+    const position = video.currentTime;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => {
       if (motion.matches || document.hidden) video.pause();
       else void video.play().catch(() => { /* Keep the poster when autoplay is blocked. */ });
     };
-    sync();
+    const resume = () => {
+      if (position > 0 && Number.isFinite(video.duration)) video.currentTime = position % video.duration;
+      sync();
+    };
+    if (video.getAttribute('src') === source) {
+      sync();
+    } else {
+      video.addEventListener('loadedmetadata', resume, { once: true });
+      video.src = source;
+    }
     motion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     return () => {
       video.pause();
+      video.removeEventListener('loadedmetadata', resume);
       motion.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);
     };
-  }, []);
+  }, [lightMode]);
 
   return (
     <section id="home" className="orb-hero" aria-labelledby="orb-title">
-      <video ref={videoRef} className="orb-hero__background" src="/hero/agentathon-background.mp4"
-        poster="/hero/agentathon-background.jpg" muted playsInline loop preload="auto" disablePictureInPicture aria-hidden="true" />
+      <video ref={videoRef} className="orb-hero__background"
+        poster={lightMode ? '/hero/agentathon-background-light-hd.jpg' : '/hero/agentathon-background.jpg'}
+        muted playsInline loop preload="auto" disablePictureInPicture aria-hidden="true" />
       <div className="orb-hero__navigation">{navigation}</div>
       <div className="orb-hero__copy">
         <p className="orb-hero__dept">
