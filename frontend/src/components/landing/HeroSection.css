@@ -32,7 +32,7 @@
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(90deg, #060a0e 0%, #060a0ef0 16%, #060a0e85 30%, transparent 47%),
-    linear-gradient(0deg, #04090fe8, transparent 20%, transparent 84%, #04090f9c);
+    linear-gradient(0deg, #060a0ee8, transparent 20%, transparent 84%, #060a0e9c);
 }
 .orb-hero__navigation { min-width: 0; margin-inline: -3.7%; }
 .orb-hero__navigation .sg-nav-shell { max-width: none; }

@@ -844,7 +844,7 @@ function drawFallback(
     const a = Math.min(1, amp) * 0.9;
     if (a < 0.01) continue;
     const rx = r * 1.35 * unit;
-    const col = glows[p.layer] || [220, 38, 38];
+    const col = glows[p.layer] || [220, 174, 38];
     const rgb = `${col[0]}, ${col[1]}, ${col[2]}`;
     for (const yy of [h / 2 - (gH - 11) * unit, h / 2 + (gH - 12) * unit]) {
       ctx.save();

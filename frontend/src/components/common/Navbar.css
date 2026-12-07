@@ -61,8 +61,8 @@
   height: 2.65rem;
   place-items: center;
   border-radius: 0.5rem;
-  background: linear-gradient(145deg, #dc2626, #991b1b);
-  color: #fff;
+  background: linear-gradient(145deg, #fbbf24, #b8860b);
+  color: #060a0e;
   font-size: 0.95rem;
   font-weight: 900;
   letter-spacing: -0.06em;
@@ -99,7 +99,7 @@
 
 .sg-countdown-label {
   margin-left: 0.55rem;
-  color: #f87171;
+  color: #fbbf24;
   font-family: var(--font-sans, sans-serif);
   font-size: 0.58rem;
   letter-spacing: 0.13em;
@@ -127,7 +127,7 @@
 
 .sg-account-name {
   max-width: 10rem;
-  color: #f87171;
+  color: #fbbf24;
 }
 
 .sg-account-name span {
@@ -148,21 +148,21 @@
 }
 
 .sg-text-action:hover {
-  color: #f87171;
+  color: #fbbf24;
 }
 
 .sg-register-action {
   padding: 0 0.9rem;
   border-radius: 999px;
-  background: #dc2626;
-  color: #fff;
+  background: #dcae26;
+  color: #060a0e;
   cursor: pointer;
   transition: background 160ms ease, transform 160ms ease;
 }
 
 .sg-register-action:hover {
   transform: translateY(-1px);
-  background: #b91c1c;
+  background: #b8860b;
 }
 
 .sg-register-action svg {
@@ -178,9 +178,9 @@
   justify-content: center;
   gap: 0.75rem;
   padding: 0.65rem 1rem;
-  border: 1px solid rgba(220, 38, 38, 0.45);
+  border: 1px solid rgba(220, 174, 38, 0.45);
   border-radius: 999px;
-  background: #141417;
+  background: #060a0e;
   color: #fff;
   cursor: pointer;
   font-size: 0.72rem;
@@ -192,8 +192,9 @@
 
 .sg-menu-toggle:hover,
 .sg-menu-toggle.is-open {
-  border-color: #ef4444;
-  background: #dc2626;
+  border-color: #fbbf24;
+  background: #dcae26;
+  color: #060a0e;
 }
 
 .sg-menu-toggle svg {
@@ -224,7 +225,7 @@
   width: 100%;
   height: 100%;
   border: 0;
-  background: rgba(5, 5, 7, 0.72);
+  background: rgba(6, 10, 14, 0.72);
   opacity: 0;
   cursor: default;
   transition: opacity 350ms ease;
@@ -240,7 +241,7 @@
   inset: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  background: linear-gradient(115deg, #0a0a0b, #450a0a);
+  background: linear-gradient(115deg, #060a0e, #0b1722);
   color: #fff;
   transform: translateX(110%);
   transition: transform 750ms cubic-bezier(0.65, 0.01, 0.05, 0.99);
@@ -271,15 +272,15 @@
 }
 
 .sg-backdrop-first {
-  background: #050507;
+  background: #060a0e;
 }
 
 .sg-backdrop-second {
-  background: linear-gradient(115deg, #180507, #0a0a0b);
+  background: linear-gradient(115deg, #0b1520, #060a0e);
 }
 
 .sg-backdrop-third {
-  background: linear-gradient(115deg, #0a0a0b, #450a0a);
+  background: linear-gradient(115deg, #060a0e, #0b1722);
 }
 
 .sg-nav-overlay-wrapper[data-nav='open'] .sg-backdrop-layer {
@@ -409,13 +410,13 @@
 
 .sg-nav-link:hover,
 .sg-nav-link.is-active {
-  color: #ef4444;
+  color: #fbbf24;
 }
 
 .sg-nav-link-index {
   width: 2rem;
   flex: 0 0 2rem;
-  color: #fca5a5;
+  color: #fde68a;
   font-family: var(--font-mono, monospace);
   font-size: 0.72rem;
   font-weight: 700;
@@ -564,7 +565,7 @@
   padding: 0.45rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 1.15rem;
-  background: rgba(10, 10, 12, 0.62);
+  background: rgba(6, 10, 14, 0.62);
   -webkit-backdrop-filter: blur(22px) saturate(150%);
   backdrop-filter: blur(22px) saturate(150%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 40px rgba(0, 0, 0, 0.3);
@@ -577,9 +578,12 @@
 
 .sg-nav-brand-mark {
   display: block;
-  width: 2rem;
-  height: 2rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 2.5rem;
+  padding: 0.15rem;
   object-fit: contain;
+  object-position: center;
 }
 
 .sg-brand-name {
@@ -591,7 +595,7 @@
 }
 
 .sg-brand-name span {
-  color: #ef4444;
+  color: #fbbf24;
 }
 
 .sg-main-nav-links {
@@ -627,8 +631,8 @@
   left: 0.4rem;
   height: 2px;
   border-radius: 999px;
-  background: #ef222b;
-  box-shadow: 0 0 12px rgba(239, 34, 43, 0.75);
+  background: #dcae26;
+  box-shadow: 0 0 12px rgba(220, 174, 38, 0.75);
   content: '';
   opacity: 0;
   transform: scaleX(0.45);
@@ -655,11 +659,11 @@
 .sg-register-action {
   min-height: 2.55rem;
   padding: 0 0.95rem;
-  border: 1px solid rgba(255, 95, 95, 0.55);
+  border: 1px solid rgba(220, 174, 38, 0.55);
   border-radius: 0.75rem;
-  background: linear-gradient(135deg, #ff3038, #e3111b);
-  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.22);
-  color: #fff;
+  background: linear-gradient(135deg, #fbbf24, #b8860b);
+  box-shadow: 0 8px 24px rgba(220, 174, 38, 0.22);
+  color: #060a0e;
   font-size: 0.68rem;
   font-weight: 900;
   letter-spacing: 0.12em;
@@ -667,7 +671,7 @@
 }
 
 .sg-register-action:hover {
-  background: linear-gradient(135deg, #ff4d53, #c90d16);
+  background: linear-gradient(135deg, #fde68a, #dcae26);
 }
 
 .sg-register-action svg {
@@ -701,7 +705,7 @@
 .sg-register-action:focus-visible,
 .sg-mobile-menu-toggle:focus-visible,
 .sg-nav-brand:focus-visible {
-  outline: 2px solid #ef4444;
+  outline: 2px solid #fbbf24;
   outline-offset: 3px;
 }
 
@@ -727,7 +731,7 @@
     padding: 0.5rem;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 1rem;
-    background: rgba(10, 10, 12, 0.86);
+    background: rgba(6, 10, 14, 0.86);
     -webkit-backdrop-filter: blur(22px) saturate(150%);
     backdrop-filter: blur(22px) saturate(150%);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
@@ -749,7 +753,7 @@
   }
 
   .sg-mobile-nav-links .sg-main-nav-link[aria-current='page'] {
-    background: rgba(220, 38, 38, 0.12);
+    background: rgba(220, 174, 38, 0.12);
   }
 }
 
@@ -761,8 +765,9 @@
   }
 
   .sg-nav-brand-mark {
-    width: 1.8rem;
-    height: 1.8rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    flex-basis: 2.2rem;
   }
 
   .sg-register-action {

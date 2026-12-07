@@ -85,23 +85,23 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
   return (
     <section
       id="faq"
-      className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/10 bg-[#050505] px-4 py-20 text-white sm:px-8 sm:py-24"
+      className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/10 bg-[#060a0e] px-4 py-20 text-white sm:px-8 sm:py-24"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(127,29,29,0.2),transparent_58%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(220,174,38,0.12),transparent_58%)]"
       />
 
       <div className="mx-auto max-w-7xl">
         <header className="mb-10 text-center sm:mb-12">
-          <p className="mb-3 flex items-center justify-center gap-3 font-mono text-[0.62rem] font-bold uppercase tracking-[0.26em] text-red-500">
-            <span aria-hidden="true" className="h-px w-5 bg-red-600" />
+          <p className="mb-3 flex items-center justify-center gap-3 font-mono text-[0.62rem] font-bold uppercase tracking-[0.26em] text-gold-400">
+            <span aria-hidden="true" className="h-px w-5 bg-gold-500" />
             Got questions?
-            <span aria-hidden="true" className="h-px w-5 bg-red-600" />
+            <span aria-hidden="true" className="h-px w-5 bg-gold-500" />
           </p>
           <h2 className="flex justify-center gap-1 text-5xl font-black uppercase leading-none tracking-[-0.06em] sm:text-6xl">
             <span>F</span>
-            <span className="text-red-600">A</span>
+            <span className="text-gold-400">A</span>
             <span>Q</span>
           </h2>
         </header>
@@ -119,8 +119,8 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
                     key={item.id}
                     className={`overflow-hidden rounded-2xl border transition-colors duration-200 ${
                       isExpanded
-                        ? 'border-red-700/70 bg-gradient-to-br from-red-950/25 to-[#090909]'
-                        : 'border-white/10 bg-[#090909] hover:border-white/20'
+                        ? 'border-gold-600/70 bg-gradient-to-br from-gold-950/25 to-[#060a0e]'
+                        : 'border-white/10 bg-[#0b1118] hover:border-white/20'
                     }`}
                   >
                     <h3>
@@ -131,7 +131,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
                         onClick={() => toggleItem(item.id)}
                         className="flex min-h-[50px] w-full items-center gap-4 px-4 py-3 text-left sm:min-h-[58px] sm:px-5"
                       >
-                        <span className="w-5 shrink-0 font-mono text-[0.62rem] font-bold text-red-600">
+                        <span className="w-5 shrink-0 font-mono text-[0.62rem] font-bold text-gold-400">
                           {String(itemNumber).padStart(2, '0')}
                         </span>
                         <span className="flex-1 text-sm font-bold leading-snug text-neutral-100 sm:text-[0.95rem]">
@@ -141,7 +141,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
                           aria-hidden="true"
                           className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors ${
                             isExpanded
-                              ? 'border-red-600 bg-red-600 text-white'
+                              ? 'border-gold-400 bg-gold-400 text-[#060a0e]'
                               : 'border-white/15 text-neutral-300'
                           }`}
                         >
@@ -168,7 +168,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
           <button
             type="button"
             onClick={() => setActiveTab?.('contact')}
-            className="font-bold text-red-500 transition-colors hover:text-red-300"
+            className="font-bold text-gold-400 transition-colors hover:text-gold-200"
           >
             Contact the Agentathon team.
           </button>

@@ -217,7 +217,7 @@ const MainAppContent: React.FC = () => {
 
   if (isAuthLoading) {
     return (
-      <div className="min-h-screen w-full bg-[#04090f] flex flex-col items-center justify-center p-6 select-none">
+      <div className="min-h-screen w-full bg-[#060a0e] flex flex-col items-center justify-center p-6 select-none">
         <PencilLoader size={180} text="Entering AI Agentathon..." />
       </div>
     );
@@ -275,7 +275,7 @@ const MainAppContent: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#04090f] text-white font-sans selection:bg-[#dcae26] selection:text-white relative">
+    <div className="min-h-screen flex flex-col bg-[#060a0e] text-white font-sans selection:bg-[#dcae26] selection:text-[#060a0e] relative">
       {/* Static Black + gold Gold Atmospheric Background */}
       <div
         aria-hidden="true"
