@@ -17,6 +17,7 @@ export default {
         mono: ['"DM Sans"', 'sans-serif'],
       },
       colors: {
+        black: '#04090f',
         brand: {
           50: '#fefbf2',
           100: '#fef7e2',
@@ -32,8 +33,8 @@ export default {
         },
         vyugam: {
           orange: '#c89a10',
-          blue: '#111111',
-          navy: '#111111',
+          blue: '#04090f',
+          navy: '#04090f',
           accent: '#c89a10',
           gold: '#c89a10',
           emerald: '#c89a10'

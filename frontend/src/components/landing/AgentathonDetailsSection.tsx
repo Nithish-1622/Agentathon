@@ -154,7 +154,7 @@ export const AgentathonDetailsSection: React.FC = () => {
           ].map((item) => (
             <div
               key={item.eyebrow}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#0a0a0b] p-6 transition-all duration-300 ease-out hover:border-gold-600/70 hover:bg-[#101014] sm:flex-row sm:items-center"
+              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#04090f] p-6 transition-all duration-300 ease-out hover:border-gold-600/70 hover:bg-[#101b29] sm:flex-row sm:items-center"
             >
               {/* Bare Glance View */}
               <div className="min-w-0 shrink-0">

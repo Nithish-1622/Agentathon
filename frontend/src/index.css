@@ -16,6 +16,7 @@
   --color-gold-800: #9c6f00;
   --color-gold-900: #7a5a00;
   --color-gold-950: #4a3600;
+  --color-black: #04090f;
   --color-ns-muted: var(--ns-muted);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
@@ -30,12 +31,12 @@
 
 :root {
   --radius: 0px;
-  --foreground: #111111;
-  --background: #ffffff;
+  --foreground: #f8fafc;
+  --background: #04090f;
   --ns-muted: #64748b;
-  --dr-bg-0: #ffffff;
-  --dr-bg-1: #fffcf1;
-  --dr-bg-2: #fef7e2;
+  --dr-bg-0: #04090f;
+  --dr-bg-1: #07111f;
+  --dr-bg-2: #0b1726;
   --dr-calm: #f7ce55;
   --dr-mid: #c29715;
   --dr-hot: #b9921c;
@@ -48,16 +49,16 @@
 
 .dark {
   --foreground: #f8fafc;
-  --background: #111111;
+  --background: #04090f;
   --ns-muted: #94a3b8;
 }
 
 .text-foreground {
-  color: var(--foreground, #111111);
+  color: var(--foreground, #f8fafc);
 }
 
 .bg-background {
-  background-color: var(--background, #ffffff);
+  background-color: var(--background, #04090f);
 }
 
 .text-ns-muted {
@@ -83,7 +84,7 @@
   }
   
   body {
-    background-color: #0a0a0b;
+    background-color: #04090f;
     color: #f8fafc;
     min-height: 100vh;
     overflow-x: hidden;
@@ -145,16 +146,16 @@ h1, h1 * {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #07111f;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #b9921c;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #dcae26;
 }
 
 /* VyugamAI gold, black, and white theme utilities */
@@ -169,11 +170,11 @@ h1, h1 * {
 }
 
 .vyugam-navy-text {
-  color: #111111;
+  color: #04090f;
 }
 
 .vyugam-navy-bg {
-  background-color: #111111;
+  background-color: #04090f;
 }
 
 /* Card and panel styles for the VyugamAI theme */

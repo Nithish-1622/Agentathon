@@ -384,7 +384,7 @@ function generatePbrTexturesAsync(): Promise<{
 
           ctxB.beginPath();
           ctxB.arc(x, y, r, 0, Math.PI * 2);
-          ctxB.fillStyle = isDark ? "#000000" : "#ffffff";
+          ctxB.fillStyle = isDark ? "#04090f" : "#ffffff";
           ctxB.fill();
         }
       }
@@ -586,7 +586,7 @@ export function RobotPrototype({
 
   const headMat = useMemo(() => {
     return new THREE.MeshStandardMaterial({
-      color: "#111111",
+      color: "#04090f",
       roughness: 1.0,
       metalness: 0.0,
     });
@@ -796,7 +796,7 @@ function AntennaNavbar({
             </a>
             <button
               onClick={onCtaClick}
-              className="px-5 sm:px-7 py-2.5 rounded-full bg-[#c89a10] text-black text-xs sm:text-sm font-black hover:bg-[#00e5b2] transition-colors flex items-center gap-2 shadow-[0_0_20px_rgba(0,255,198,0.4)]"
+              className="px-5 sm:px-7 py-2.5 rounded-full bg-[#c89a10] text-[#04090f] text-xs sm:text-sm font-black hover:bg-[#dcae26] transition-colors flex items-center gap-2 shadow-[0_0_20px_rgba(220,174,38,0.4)]"
             >
               {ctaText}
               <ShoppingBag size={18} />

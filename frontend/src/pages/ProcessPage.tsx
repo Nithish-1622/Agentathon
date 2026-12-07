@@ -183,7 +183,7 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ setActiveTab, onOpenAu
                 {onOpenAuthModal && (
                   <button
                     onClick={() => onOpenAuthModal('register')}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none bg-[#111111] hover:bg-slate-800 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none bg-[#04090f] hover:bg-slate-800 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
                   >
                     <span>Register Team</span>
                   </button>

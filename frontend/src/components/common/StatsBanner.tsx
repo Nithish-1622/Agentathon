@@ -103,7 +103,7 @@ export const StatsBanner: React.FC = () => {
               customVariants={revealVariants}
               timelineRef={statsRef}
               hoverScale={1.035}
-              className="stat-hover-card flex flex-col justify-between relative bg-[#111111] text-white overflow-hidden rounded-xl border border-slate-800 p-6"
+              className="stat-hover-card flex flex-col justify-between relative bg-[#04090f] text-white overflow-hidden rounded-xl border border-slate-800 p-6"
             >
               <div className="flex justify-between items-start gap-4">
                 <div>
@@ -123,7 +123,7 @@ export const StatsBanner: React.FC = () => {
               customVariants={revealVariants}
               timelineRef={statsRef}
               hoverScale={1.035}
-              className="stat-hover-card flex flex-col justify-between relative bg-[#111111] text-white overflow-hidden rounded-xl border border-slate-800 p-6"
+              className="stat-hover-card flex flex-col justify-between relative bg-[#04090f] text-white overflow-hidden rounded-xl border border-slate-800 p-6"
             >
               <div className="flex justify-between items-start gap-4">
                 <div>
@@ -143,7 +143,7 @@ export const StatsBanner: React.FC = () => {
               customVariants={revealVariants}
               timelineRef={statsRef}
               hoverScale={1.035}
-              className="stat-hover-card flex flex-col justify-between relative bg-[#111111] text-white overflow-hidden rounded-xl border border-slate-800 p-6"
+              className="stat-hover-card flex flex-col justify-between relative bg-[#04090f] text-white overflow-hidden rounded-xl border border-slate-800 p-6"
             >
               <div className="flex justify-between items-start gap-4">
                 <div>

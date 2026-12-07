@@ -1482,11 +1482,11 @@ const FILL = { width: '100%' } as const
 const BLOCK_CSS = `
 [data-slot='elias'],
 .ea-hero {
-  --color-ea-page: #000000;
+  --color-ea-page: #04090f;
   --color-ea-accent: #dcae26;
   --color-ea-ink: #ffffff;
   --color-ea-muted: #a3a3a3;
-  --color-ea-paper: #0a0a0b;
+  --color-ea-paper: #04090f;
 
   --font-ea-display: 'BBH Bartle', 'Outfit', ui-sans-serif, system-ui, sans-serif;
   --font-ea-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;

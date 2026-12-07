@@ -26,7 +26,7 @@ interface FaqCardProps {
 
 export const FaqCard: React.FC<FaqCardProps> = ({ question, answer }) => {
   return (
-    <div className="flex w-80 sm:w-96 flex-shrink-0 flex-col items-start gap-3 rounded-xl border border-white/15 bg-[#0a0a0b] p-6 shadow-lg transition-colors duration-300 hover:border-gold-600/70 faq-card">
+    <div className="flex w-80 sm:w-96 flex-shrink-0 flex-col items-start gap-3 rounded-xl border border-white/15 bg-[#04090f] p-6 shadow-lg transition-colors duration-300 hover:border-gold-600/70 faq-card">
       <h3 className="text-lg sm:text-xl font-bold leading-snug text-white faq-title">
         {question}
       </h3>

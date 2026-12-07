@@ -67,7 +67,7 @@ export const ScoringModal: React.FC<ScoringModalProps> = ({ submission, onClose,
               </span>
               <span className="text-xs text-slate-500">Team Submission Evaluation</span>
             </div>
-            <h3 className="text-xl font-bold text-[#111111] leading-snug">{submission.idea_title}</h3>
+            <h3 className="text-xl font-bold text-[#04090f] leading-snug">{submission.idea_title}</h3>
           </div>
           <button onClick={onClose} className="p-2 text-slate-500 hover:text-slate-900 rounded-lg bg-slate-200 hover:bg-slate-300 transition-colors">
             <X className="w-5 h-5" />
@@ -114,7 +114,7 @@ export const ScoringModal: React.FC<ScoringModalProps> = ({ submission, onClose,
 
           {/* Vyugam AI 5 Criterion Sliders */}
           <div className="space-y-4 bg-gold-50/30 p-5 rounded-2xl border border-gold-100">
-            <h4 className="text-sm font-bold text-[#111111] uppercase tracking-wider flex items-center justify-between">
+            <h4 className="text-sm font-bold text-[#04090f] uppercase tracking-wider flex items-center justify-between">
               <span>Vyugam AI Evaluation Rubric (100 Points Max)</span>
               <span className="text-xl font-black font-mono text-[#c89a10] bg-white border border-gold-200 px-3 py-1 rounded-xl shadow-xs">
                 {totalScore} / 100

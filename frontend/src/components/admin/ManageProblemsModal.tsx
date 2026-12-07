@@ -59,7 +59,7 @@ export const ManageProblemsModal: React.FC<ManageProblemsModalProps> = ({ isOpen
       <div className="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl">
         
         <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-white">
-          <h3 className="text-lg font-bold text-[#111111] flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#04090f] flex items-center gap-2">
             <PlusCircle className="w-5 h-5 text-[#c89a10]" />
             <span>Publish New Problem Statement</span>
           </h3>

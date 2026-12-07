@@ -39,7 +39,7 @@ export const EvaluatorDashboard: React.FC = () => {
             </span>
             <span className="text-xs text-slate-500">Vyugam AI 5-Criterion Evaluation Rubric</span>
           </div>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-[#111111]">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-[#04090f]">
             Evaluator Scoring Center
           </h2>
           <p className="text-xs text-slate-500">
@@ -77,7 +77,7 @@ export const EvaluatorDashboard: React.FC = () => {
                   <span className="text-slate-600 font-semibold">{sub.team_name} ({sub.team_college})</span>
                 </div>
 
-                <h3 className="text-base font-bold text-[#111111] leading-snug">{sub.idea_title}</h3>
+                <h3 className="text-base font-bold text-[#04090f] leading-snug">{sub.idea_title}</h3>
 
                 <p className="text-xs text-slate-600 line-clamp-3">{sub.executive_summary}</p>
               </div>

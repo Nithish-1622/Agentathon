@@ -325,7 +325,7 @@ export const FlyingRobotMascot: React.FC = () => {
                   : 'opacity-0 translate-y-2 scale-90 pointer-events-none'
               }`}
             >
-              <div className="relative bg-white/95 backdrop-blur-md border-2 border-gold-400 text-[#111111] px-4 py-2.5 rounded-none shadow-xl shadow-gold-500/15">
+              <div className="relative bg-white/95 backdrop-blur-md border-2 border-gold-400 text-[#04090f] px-4 py-2.5 rounded-none shadow-xl shadow-gold-500/15">
                 <div className="flex items-start gap-2">
                   <Sparkles className="w-4 h-4 text-gold-500 shrink-0 mt-0.5 animate-spin" style={{ animationDuration: '4s' }} />
                   <p className="text-xs sm:text-sm font-bold leading-snug">
@@ -345,7 +345,7 @@ export const FlyingRobotMascot: React.FC = () => {
               {renderRobotVisual(false)}
 
               {/* Hover Badge */}
-              <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity bg-[#111111] text-gold-300 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-none border border-gold-500 shadow-md">
+              <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity bg-[#04090f] text-gold-300 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-none border border-gold-500 shadow-md">
                 CLICK FOR TIPS
               </div>
             </div>
@@ -399,7 +399,7 @@ export const FlyingRobotMascot: React.FC = () => {
                     : 'opacity-0 translate-y-4 scale-80 pointer-events-none'
                 }`}
               >
-                <div className="relative bg-white/95 backdrop-blur-lg border-2 border-gold-400 text-[#111111] px-5 py-3.5 rounded-none shadow-2xl shadow-gold-500/30">
+                <div className="relative bg-white/95 backdrop-blur-lg border-2 border-gold-400 text-[#04090f] px-5 py-3.5 rounded-none shadow-2xl shadow-gold-500/30">
                   <div className="flex items-start gap-3">
                     <span className="text-3xl animate-bounce">👋</span>
                     <div className="flex-1">
@@ -407,7 +407,7 @@ export const FlyingRobotMascot: React.FC = () => {
                         <Sparkles className="w-3 h-3 text-gold-500" />
                         <span>Vyu-Bot &bull; AI Companion</span>
                       </div>
-                      <p className="text-sm sm:text-base font-extrabold text-[#111111] leading-snug">
+                      <p className="text-sm sm:text-base font-extrabold text-[#04090f] leading-snug">
                         Hi! Sri Eshwar College welcomes you to VyugamAI! 🚀
                       </p>
                       <p className="text-[11px] font-medium text-slate-500 mt-1">

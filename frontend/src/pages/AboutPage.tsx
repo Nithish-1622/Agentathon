@@ -92,7 +92,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ setActiveTab, onOpenAuthMo
 
             {/* Quick Fact Sidebar Card */}
             <div className="lg:col-span-4 space-y-6">
-              <div className="bg-[#111111] text-white p-7 rounded-none shadow-xl space-y-6 border border-slate-800">
+              <div className="bg-[#04090f] text-white p-7 rounded-none shadow-xl space-y-6 border border-slate-800">
                 <div className="space-y-1">
                   <span className="text-[11px] font-mono text-gold-400 font-bold uppercase tracking-wider">At a Glance</span>
                   <h3 className="text-xl font-bold font-serif text-white">Event Credentials</h3>

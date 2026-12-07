@@ -972,7 +972,7 @@ export function WarpCarousel({
   autoplay = true,
   interval = 3.6667,
   step = 1,
-  background = "#000000",
+  background = "#04090f",
   glow,
   warp = 1,
   font = DEFAULT_FONT,
