@@ -20,6 +20,7 @@ const CARD_THEMES: Record<
     bgGradient: string;
     glowColor: string;
     heightClass: string;
+    orderClass: string;
     trophyStops: [string, string, string, string];
     badgeFill: string;
   }
@@ -28,6 +29,7 @@ const CARD_THEMES: Record<
     bgGradient: 'linear-gradient(145deg, #e0c472 0%, #b89839 48%, #7d6212 100%)',
     glowColor: 'rgba(234, 196, 82, 0.48)',
     heightClass: 'min-h-[290px] sm:min-h-[340px] md:-translate-y-4',
+    orderClass: 'order-1 sm:order-2',
     trophyStops: ['#fff0d8', '#f0d584', '#c5a238', '#7a6010'],
     badgeFill: '#72580c',
   },
@@ -35,6 +37,7 @@ const CARD_THEMES: Record<
     bgGradient: 'linear-gradient(145deg, #c9c7ce 0%, #8b8790 50%, #545158 100%)',
     glowColor: 'rgba(210, 210, 224, 0.36)',
     heightClass: 'min-h-[270px] sm:min-h-[305px]',
+    orderClass: 'order-2 sm:order-1',
     trophyStops: ['#ffffff', '#dedce3', '#9d9aa4', '#57545e'],
     badgeFill: '#49464f',
   },
@@ -42,6 +45,7 @@ const CARD_THEMES: Record<
     bgGradient: 'linear-gradient(145deg, #d5c9a6 0%, #9f926a 50%, #685d3b 100%)',
     glowColor: 'rgba(212, 194, 138, 0.38)',
     heightClass: 'min-h-[260px] sm:min-h-[290px]',
+    orderClass: 'order-3 sm:order-3',
     trophyStops: ['#fff9e8', '#e6d8b0', '#b3a271', '#695c36'],
     badgeFill: '#5d512c',
   },
@@ -156,7 +160,7 @@ export const PrizePodiumCards: React.FC<PrizePodiumCardsProps> = ({
       {items.map((item) => {
         const theme = CARD_THEMES[item.rank];
         return (
-          <div key={item.rank} className="group relative">
+          <div key={item.rank} className={cn('group relative', theme.orderClass)}>
             {/* Ambient hover glow */}
             <div
               className="pointer-events-none absolute -inset-2 rounded-[2rem] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"

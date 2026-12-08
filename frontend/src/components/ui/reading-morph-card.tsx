@@ -23,6 +23,8 @@ export interface ReadingMorphCardProps {
   scenes?: ReadingScene[]
   resumeLabel?: string
   onResume?: () => void
+  hideActionButton?: boolean
+  minimalScrim?: boolean
   /** Force a face: true = light, false = dark. Leave undefined for hover/focus/tap. */
   open?: boolean
   /** Card width; it never grows past its container. */
@@ -177,6 +179,8 @@ export default function ReadingMorphCard({
   scenes = DEFAULT_SCENES,
   resumeLabel = "Resume Reading",
   onResume,
+  hideActionButton = false,
+  minimalScrim = false,
   open,
   width = "460px",
   height = "544px",
@@ -479,7 +483,7 @@ export default function ReadingMorphCard({
             <span className="rmc-t" style={{ fontSize: 21 }}>{title}</span>
             <span className="rmc-a">{author}</span>
           </div>
-          <span className="rmc-gbtn">{resumeLabel}</span>
+          {!hideActionButton && <span className="rmc-gbtn">{resumeLabel}</span>}
         </div>
         <div className="rmc-gstats">
           {stats.map((s, i) => (
@@ -502,7 +506,7 @@ export default function ReadingMorphCard({
                 <div key={i} className="rmc-gstat"><span className="rmc-gs">{statBlock(s)}</span></div>
               ))}
             </div>
-            <span className="rmc-gbtn">{resumeLabel}</span>
+            {!hideActionButton && <span className="rmc-gbtn">{resumeLabel}</span>}
           </div>
         </div>
       </div>
@@ -524,7 +528,18 @@ export default function ReadingMorphCard({
             style={{ maxWidth: "none", width: "100%", height: "100%" }}
           />
         ))}
-        <div className="rmc-scrim" ref={(el) => { L.scrim = el }} />
+        <div
+          className="rmc-scrim"
+          ref={(el) => { L.scrim = el }}
+          style={
+            minimalScrim
+              ? {
+                  background:
+                    "linear-gradient(180deg, rgba(10,12,14,.34) 0%, rgba(10,12,14,0) 24%, rgba(10,12,14,0) 68%, rgba(8,10,12,.76) 100%)",
+                }
+              : undefined
+          }
+        />
         {n > 1 && (
           <div className="rmc-ctl" ref={(el) => { L.ctl = el }} style={{ opacity: 0 }}>
             <button type="button" className="rmc-arrow" style={{ left: 10 }} aria-label="Previous scene" onClick={() => go(-1)} onPointerUp={stop}>
@@ -568,7 +583,9 @@ export default function ReadingMorphCard({
       {stats.slice(1).map((_, i) => (
         <div key={i} className="rmc-live rmc-div" ref={(el) => { L.dividers[i] = el }} style={{ width: 1, zIndex: 2 }} aria-hidden="true" />
       ))}
-      <div className="rmc-btnshadow" ref={(el) => { L.btnShadow = el }} aria-hidden="true" />
+      {!hideActionButton && (
+        <>
+          <div className="rmc-btnshadow" ref={(el) => { L.btnShadow = el }} aria-hidden="true" />
       <button
         type="button"
         className="rmc-btn"
@@ -581,6 +598,8 @@ export default function ReadingMorphCard({
         <span className="rmc-bl rmc-bl-l" ref={(el) => { L.labelL = el }}>{resumeLabel}</span>
         <span className="rmc-bl rmc-bl-d" ref={(el) => { L.labelD = el }} aria-hidden="true">{resumeLabel}</span>
       </button>
+        </>
+      )}
     </div>
   )
 }

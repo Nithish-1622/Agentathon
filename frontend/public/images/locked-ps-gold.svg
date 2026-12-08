@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <!-- Outer bevel frame gold -->
+    <linearGradient id="outerBevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c99918" />
+      <stop offset="50%" stop-color="#9e740b" />
+      <stop offset="100%" stop-color="#785606" />
+    </linearGradient>
+
+    <!-- Inner glossy gold tile -->
+    <linearGradient id="innerGold" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#fff2a6" />
+      <stop offset="28%" stop-color="#f7d556" />
+      <stop offset="68%" stop-color="#e3b422" />
+      <stop offset="100%" stop-color="#bd890c" />
+    </linearGradient>
+
+    <!-- Top glossy glass reflection -->
+    <linearGradient id="topGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02" />
+    </linearGradient>
+
+    <!-- Subtle inner glow -->
+    <radialGradient id="tileGlow" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#fffbe0" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#8a6004" stop-opacity="0.18" />
+    </radialGradient>
+
+    <filter id="qShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#5c3f02" flood-opacity="0.28" />
+    </filter>
+  </defs>
+
+  <!-- Outer beveled border -->
+  <rect width="900" height="1200" fill="url(#outerBevel)" />
+
+  <!-- Outer dark hairline -->
+  <rect
+    x="26"
+    y="26"
+    width="848"
+    height="1148"
+    rx="42"
+    fill="none"
+    stroke="#4a3303"
+    stroke-opacity="0.55"
+    stroke-width="6"
+  />
+
+  <!-- Inner glossy gold face -->
+  <rect
+    x="32"
+    y="32"
+    width="836"
+    height="1136"
+    rx="38"
+    fill="url(#innerGold)"
+  />
+  <rect
+    x="32"
+    y="32"
+    width="836"
+    height="1136"
+    rx="38"
+    fill="url(#tileGlow)"
+  />
+
+  <!-- Crisp inner highlight rim -->
+  <rect
+    x="40"
+    y="40"
+    width="820"
+    height="1120"
+    rx="32"
+    fill="none"
+    stroke="#fff9d6"
+    stroke-opacity="0.75"
+    stroke-width="4"
+  />
+
+  <!-- Glossy curved top highlight (like the reference) -->
+  <path
+    d="M44 76 C44 52, 62 42, 86 42 H814 C838 42, 856 52, 856 76 V285 Q450 385 44 265 Z"
+    fill="url(#topGloss)"
+  />
+
+  <!-- Bold chunky tilted black question mark matching the reference -->
+  <g transform="translate(450 565) rotate(-5)" filter="url(#qShadow)">
+    <text
+      x="0"
+      y="30"
+      text-anchor="middle"
+      dominant-baseline="central"
+      fill="#0d0e11"
+      font-family="'Arial Black', 'Outfit', 'Montserrat', sans-serif"
+      font-weight="900"
+      font-size="470"
+    >
+      ?
+    </text>
+  </g>
+</svg>
