@@ -1,3 +1,4 @@
+import { ScrambleText } from "@/components/ui/motion-scramble-text";
 import { useEffect, useRef, type ReactNode } from 'react';
 import { ParticleTitle } from '@/components/ui/particle-title';
 import { CountdownTimer } from '../common/CountdownTimer';
@@ -66,8 +67,8 @@ export function HeroSection({ navigation, lightMode }: { navigation: ReactNode; 
         <CountdownTimer className="orb-hero__countdown" revealHeading lightMode={lightMode} />
       </div>
       <footer className="orb-hero__facts">
-        <time dateTime="2027-01-28">28 Jan 2027</time><span>9:30 AM–5:00 PM IST</span>
-        <span>Collab Space</span><span>Teams of 3–4</span>
+        <time dateTime="2027-01-28"><ScrambleText text="28 Jan 2027" /></time><span><ScrambleText text="9:30 AM–5:00 PM IST" /></span>
+        <span><ScrambleText text="Collab Space" /></span><span><ScrambleText text="Teams of 3–4" /></span>
       </footer>
     </section>
   );
