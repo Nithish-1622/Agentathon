@@ -39,7 +39,7 @@ export const BlinkingAgentathonBanner: React.FC = () => {
           fontSize: 'min(7.4vw, 13.5rem)',
         }}
       >
-        WHAT IS AI AGENTATHON ?
+        WHAT IS<br />AI AGENTATHON ?
       </h2>
     </section>
   );
