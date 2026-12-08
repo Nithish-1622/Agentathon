@@ -347,4 +347,28 @@ describe('Submission API integration', () => {
     expect(state.uploadedObjects).toHaveLength(4);
     expect(state.deletedObjects).toEqual(state.uploadedObjects);
   });
+
+  it('allows empty demoVideoUrl as optional while rejecting non-Google-Drive demoVideoUrl', async () => {
+    const { app } = buildTestSubmissionApp();
+
+    const optionalRes = await attachMemberScreenshots(
+      attachValidSubmissionFields(request(app).post('/api/agentathon/register'), {
+        demoVideoUrl: '',
+        teamLeadEmail: 'nodemo@example.com',
+        idempotencyKey: 'optional-demo-0001',
+      }),
+      3
+    ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+    expect(optionalRes.status).toBe(201);
+
+    const invalidDemoRes = await attachMemberScreenshots(
+      attachValidSubmissionFields(request(app).post('/api/agentathon/register'), {
+        demoVideoUrl: 'https://youtube.com/watch?v=123',
+        teamLeadEmail: 'baddemo@example.com',
+        idempotencyKey: 'bad-demo-0001',
+      }),
+      3
+    ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+    expect(invalidDemoRes.status).toBe(422);
+  });
 });

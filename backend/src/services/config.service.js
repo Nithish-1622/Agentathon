@@ -24,7 +24,10 @@ export function createConfigService({
         registrationDeadline: event.registration_deadline,
         isRegistrationOpen: Boolean(event.is_registration_open) && !isDeadlinePassed,
         isDeadlinePassed,
-        optionalFields: event.optional_fields || {},
+        optionalFields: {
+          ...(event.optional_fields || {}),
+          demoVideoUrl: true,
+        },
       };
     },
 

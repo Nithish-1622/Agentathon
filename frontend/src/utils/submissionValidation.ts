@@ -172,7 +172,7 @@ export function validateStep2(params: {
     errors.githubRepoUrl = 'Enter a valid GitHub repository URL (e.g. https://github.com/owner/repo).';
   }
 
-  if ((!optionalFields.demoVideoUrl || draft.demoVideoUrl.trim() !== '') && !isValidGoogleDriveUrl(draft.demoVideoUrl)) {
+  if (draft.demoVideoUrl.trim() !== '' && !isValidGoogleDriveUrl(draft.demoVideoUrl)) {
     errors.demoVideoUrl = 'Enter a valid Google Drive link (https://drive.google.com/...).';
   }
 

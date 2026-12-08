@@ -69,7 +69,6 @@ function parseTeamMembersInput(raw) {
 
 export function createRegistrationSchema(optionalFields = {}) {
   const githubOptional = Boolean(optionalFields.githubRepoUrl);
-  const demoVideoOptional = Boolean(optionalFields.demoVideoUrl);
   const liveDemoOptional = Boolean(optionalFields.liveDemoUrl);
 
   const githubSchema = z
@@ -84,7 +83,7 @@ export function createRegistrationSchema(optionalFields = {}) {
     .string()
     .trim()
     .refine(
-      (val) => (demoVideoOptional && val === '') || isValidGoogleDriveUrl(val),
+      (val) => val === '' || isValidGoogleDriveUrl(val),
       'Must be a valid Google Drive URL (drive.google.com or docs.google.com)'
     );
 
@@ -148,7 +147,7 @@ export function createRegistrationSchema(optionalFields = {}) {
       .refine((val) => val.length > 0, 'Project summary is required')
       .refine((val) => countWords(val) <= 30, 'Project summary must not exceed 30 words'),
     githubRepoUrl: githubOptional ? githubSchema.optional().default('') : githubSchema,
-    demoVideoUrl: demoVideoOptional ? demoVideoSchema.optional().default('') : demoVideoSchema,
+    demoVideoUrl: demoVideoSchema.optional().default(''),
     liveDemoUrl: liveDemoOptional ? liveDemoSchema.optional().default('') : liveDemoSchema,
     idempotencyKey: z
       .string({ required_error: 'Submission idempotency key is required' })

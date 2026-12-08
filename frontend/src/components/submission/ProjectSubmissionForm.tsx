@@ -268,7 +268,7 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
         <div>
           <label htmlFor="demoVideoUrl" className="mb-1.5 block text-sm font-semibold text-white">
             Demo Video (Google Drive Link){' '}
-            {!optionalFields.demoVideoUrl && <span className="text-gold-400">*</span>}
+            <span className="text-xs font-normal text-neutral-400">(Optional)</span>
           </label>
           <input
             id="demoVideoUrl"
@@ -276,7 +276,6 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
             value={draft.demoVideoUrl}
             onChange={(e) => onUpdateField('demoVideoUrl', e.target.value)}
             placeholder="https://drive.google.com/file/d/..."
-            required={!optionalFields.demoVideoUrl}
             className={inputClass(errors.demoVideoUrl)}
           />
           <p className="mt-1 flex items-center gap-1.5 text-xs text-neutral-400">

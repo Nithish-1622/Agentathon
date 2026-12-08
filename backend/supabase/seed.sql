@@ -31,7 +31,7 @@ BEGIN
     TRUE,
     '{
       "githubRepoUrl": false,
-      "demoVideoUrl": false,
+      "demoVideoUrl": true,
       "liveDemoUrl": false,
       "paymentScreenshot": false,
       "projectPpt": false
