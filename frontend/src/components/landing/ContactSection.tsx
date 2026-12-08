@@ -11,10 +11,10 @@ const CREW_MEMBERS = [
   'Pramod',
   'Saadhana',
   'Pranika',
-  'Samyuktha',
-  'Kungumapriya',
+  'Samyukta R',
+  'Kungumapriyaa M',
   'Deepak',
-  'Jeyanth II Year',
+  'Jeyanth J',
   'Kamalesh Kumar',
 ] as const;
 
