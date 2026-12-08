@@ -43,12 +43,11 @@ export function HeroSection({ navigation, lightMode }: { navigation: ReactNode; 
         muted playsInline loop preload="auto" disablePictureInPicture aria-hidden="true" />
       <div className="orb-hero__navigation">{navigation}</div>
       <div className="orb-hero__copy">
-        <p className="orb-hero__dept">
-          <ParticleTitle
-            key={lightMode ? 'light' : 'dark'}
-            text="Department of Artificial Intelligence & Data Science"
-          />
-        </p>
+        <img
+          src="/images/thiran-2027-logo.png"
+          alt="Sri Eshwar Thiran 2027 — Confluence of Talents"
+          className="orb-hero__thiran"
+        />
         <h1 id="orb-title" aria-label="AI AGENTATHON">
           <img
             src="/images/agentathon-white-logo.jpeg"
@@ -62,13 +61,19 @@ export function HeroSection({ navigation, lightMode }: { navigation: ReactNode; 
           />
         </h1>
         <p className="orb-hero__tagline">
-          <ParticleTitle key={lightMode ? 'light' : 'dark'} text="Build Agents, Create Impact" />
+          {/* <ParticleTitle key={lightMode ? 'light' : 'dark'} text="Build Agents, Create Impact" /> */}
+          <ParticleTitle
+            key={lightMode ? 'light' : 'dark'}
+            text="From the Department of Artificial Intelligence and Data Science"
+          />
         </p>
         <CountdownTimer className="orb-hero__countdown" revealHeading lightMode={lightMode} />
       </div>
       <footer className="orb-hero__facts">
-        <time dateTime="2027-01-28"><ScrambleText text="28 Jan 2027" /></time><span><ScrambleText text="9:30 AM–5:00 PM IST" /></span>
-        <span><ScrambleText text="Collab Space" /></span><span><ScrambleText text="Teams of 3–4" /></span>
+        <time dateTime="2027-01-28"><ScrambleText text="28 Jan 2027" /></time>
+        <span><ScrambleText text="9:00 AM–4:30 PM IST" /></span>
+        <span><ScrambleText text="Collab Space, AI Block" /></span>
+        <span><ScrambleText text="Teams of 3–5" /></span>
       </footer>
     </section>
   );

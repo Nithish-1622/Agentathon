@@ -189,7 +189,7 @@ export const TimelineCastle: React.FC = () => {
             TIMELINE
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-6 text-neutral-300">
-            Every room is a problem statement. Six Upper Moons stand between you and dawn.
+            Six autonomous agent challenges. Four key milestones from release to final submission.
           </p>
           <ol className="mt-8 divide-y divide-white/10 border-y border-white/10">
             {NIGHT_GATES.map((gate) => (
@@ -225,7 +225,7 @@ export const TimelineCastle: React.FC = () => {
             TIMELINE
           </h2>
           <p className="mt-[18px] max-w-[44ch] text-neutral-200/85 max-[430px]:max-w-[90%] max-[430px]:text-sm">
-            Every room is a problem statement. Six Upper Moons stand between you and dawn.
+            Six autonomous agent challenges. Four key milestones from release to final submission.
           </p>
         </div>
 

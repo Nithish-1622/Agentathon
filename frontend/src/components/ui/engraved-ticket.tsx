@@ -1342,11 +1342,11 @@ export default function EngravedTicket({
               aria-label="AI Agentathon"
               className="absolute whitespace-nowrap text-center text-white"
               style={{
-                left: px(L.bar[0]),
-                top: py(L.bar[1]),
-                width: px(L.bar[2]),
+                left: px(360),
+                top: py(42),
+                width: px(480),
                 fontFamily: "'BBH Bartle', " + FONT,
-                fontSize: cq(8.5),
+                fontSize: cq(15.5),
                 lineHeight: 1.1,
                 letterSpacing: "0.1em",
                 transformOrigin: "center",
@@ -1395,12 +1395,14 @@ export default function EngravedTicket({
                 ...small,
                 whiteSpace: "normal",
                 left: px(L.body[0]),
-                top: py(L.body[1]),
+                top: py(344),
                 width: px(L.body[2]),
-                fontSize: cq(8),
-                fontWeight: 600,
+                fontFamily: "'Outfit', " + FONT,
+                fontSize: cq(18),
+                fontWeight: 800,
+                letterSpacing: "0.08em",
                 lineHeight: 1.22,
-                textAlign: "justify",
+                textAlign: "center",
                 textAlignLast: "center",
               }}
             >

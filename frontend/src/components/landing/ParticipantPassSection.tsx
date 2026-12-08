@@ -140,6 +140,7 @@ export const ParticipantPassSection = () => {
               <EngravedTicket
                 word={normalizedTeamName || 'YOUR TEAM'}
                 variant="gold"
+                dot={-1}
                 tagline="MAKE THE INVITE OFFICIAL"
                 quote="OFFICIAL INVITE"
                 body={

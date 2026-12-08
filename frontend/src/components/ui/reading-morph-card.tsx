@@ -485,7 +485,10 @@ export default function ReadingMorphCard({
           </div>
           {!hideActionButton && <span className="rmc-gbtn">{resumeLabel}</span>}
         </div>
-        <div className="rmc-gstats">
+        <div
+          className="rmc-gstats"
+          style={stats.length <= 2 ? { gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` } : undefined}
+        >
           {stats.map((s, i) => (
             <div key={i} style={{ position: "relative" }}>
               {i > 0 ? <span className="rmc-gdiv" style={{ position: "absolute", left: 0, top: 2, bottom: 2, width: 1 }} /> : null}
@@ -501,7 +504,10 @@ export default function ReadingMorphCard({
           <span className="rmc-a">{author}</span>
           <p className="rmc-syn">{synopsis}</p>
           <div className="rmc-foot">
-            <div className="rmc-gstats">
+            <div
+          className="rmc-gstats"
+          style={stats.length <= 2 ? { gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` } : undefined}
+        >
               {shownStats.map((s, i) => (
                 <div key={i} className="rmc-gstat"><span className="rmc-gs">{statBlock(s)}</span></div>
               ))}
