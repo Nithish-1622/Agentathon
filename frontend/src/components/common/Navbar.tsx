@@ -64,7 +64,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => selectTab('home')}
             aria-label="AI Agentathon home"
           >
-            <img src="/images/agentathon-gold-a-logo.png" alt="" className="sg-nav-brand-mark" />
+            <img src="/images/agentathon-mark.svg" alt="" className="sg-nav-brand-mark" />
             <span className="sg-brand-name">
               AI <span>Agentathon</span>
             </span>

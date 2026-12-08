@@ -591,9 +591,7 @@
   width: 2.5rem;
   height: 2.5rem;
   flex: 0 0 2.5rem;
-  padding: 0.15rem;
   object-fit: contain;
-  object-position: center;
 }
 
 .sg-brand-name {

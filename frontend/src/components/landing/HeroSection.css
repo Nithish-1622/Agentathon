@@ -63,7 +63,7 @@
 @media (max-width: 680px) and (orientation: portrait) {
   .orb-hero { padding-inline: 5%; min-height: max(45rem,100svh); }
   .orb-hero__navigation { margin-inline: -5.56%; }
-  .orb-hero__copy { align-self: start; width: 88%; max-width: 28rem; padding-top: 5svh; }
+  .orb-hero__copy { align-self: start; justify-self: center; text-align: center; width: 88%; max-width: 28rem; padding-top: 5svh; }
   .orb-hero__background { width: 136%; height: 42%; top: auto; bottom: 8%; right: -15%; transform: none; object-fit: cover; }
   .orb-hero::before { background: linear-gradient(0deg,#060a0e 3%,transparent 22%,transparent 47%,#060a0e 59%); }
   .orb-hero__countdown {

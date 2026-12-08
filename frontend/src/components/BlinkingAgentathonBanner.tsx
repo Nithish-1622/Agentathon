@@ -24,7 +24,7 @@ export const BlinkingAgentathonBanner: React.FC = () => {
 
   return (
     <section
-      aria-label="AI Agentathon"
+      aria-label="WHAT IS AI AGENTATHON ?"
       className="flex h-[60vh] w-full select-none items-center justify-center overflow-hidden border-t border-white/10 px-2 sm:h-[75vh]"
       style={{
         backgroundColor: current.bg,
@@ -36,10 +36,10 @@ export const BlinkingAgentathonBanner: React.FC = () => {
         className="w-full whitespace-nowrap text-center font-black uppercase leading-none tracking-[-0.03em]"
         style={{
           fontFamily: "'Outfit', sans-serif",
-          fontSize: 'clamp(2.4rem, 11.4vw, 13.5rem)',
+          fontSize: 'min(7.4vw, 13.5rem)',
         }}
       >
-        AI AGENTATHON
+        WHAT IS<br />AI AGENTATHON ?
       </h2>
     </section>
   );

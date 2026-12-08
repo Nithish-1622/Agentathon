@@ -11,10 +11,10 @@ const CREW_MEMBERS = [
   'Pramod',
   'Saadhana',
   'Pranika',
-  'Samyuktha',
-  'Kungumapriya',
+  'Samyukta R',
+  'Kungumapriyaa M',
   'Deepak',
-  'Jeyanth II Year',
+  'Jeyanth J',
   'Kamalesh Kumar',
 ] as const;
 
@@ -100,7 +100,7 @@ export const ContactSection: React.FC = () => {
                   <p>Tamil Nadu, India — 641202</p>
                 </div>
                 <a
-                  href="https://maps.google.com/?q=Sri+Eshwar+College+of+Engineering+Coimbatore"
+                  href="https://www.google.com/maps/place/Sri+Eshwar+College+of+Engineering,+Coimbatore/@10.8279133,77.0579419,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba84ee37569ae7f:0x3c5b1824b6e79192!8m2!3d10.827908!4d77.0605168!16s%2Fg%2F1tdyp6pq?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-400 transition-colors hover:text-white"
@@ -115,10 +115,10 @@ export const ContactSection: React.FC = () => {
                 </p>
                 <ul className="mt-3 space-y-2.5 text-sm font-medium text-neutral-200">
                   {[
-                    { label: 'Instagram', href: 'https://instagram.com' },
-                    { label: 'LinkedIn', href: 'https://linkedin.com' },
-                    { label: 'X / Twitter', href: 'https://x.com' },
-                    { label: 'GitHub', href: 'https://github.com' },
+                    { label: 'Instagram', href: 'https://www.instagram.com/srieshwar_cbe/' },
+                    { label: 'LinkedIn', href: 'https://www.linkedin.com/school/srieshwar/posts/?feedView=all' },
+                    { label: 'Sri Eshwar (SECE)', href: 'https://sece.ac.in/' },
+                    { label: 'Thiran 2027', href: 'https://thiran.sece.ac.in/' },
                   ].map((item) => (
                     <li key={item.label}>
                       <a
