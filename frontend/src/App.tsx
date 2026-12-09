@@ -48,7 +48,7 @@ const PARTICIPANT_TESTIMONIALS = [
       handle: '@rohan_builds',
       avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=faces',
     },
-    text: 'Best hackathon energy on campus — from hardware edge-agent demos to live agent evaluations, the bar was genuinely inspiring.',
+    text: 'Best hackathon energy on campus, from hardware edge-agent demos to live agent evaluations, the bar was genuinely inspiring.',
   },
   {
     author: {

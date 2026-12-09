@@ -37,7 +37,16 @@
 .orb-hero__navigation { min-width: 0; margin-inline: -3.7%; }
 .orb-hero__navigation .sg-nav-shell { max-width: none; }
 .orb-hero__copy { position: relative; width: 36%; align-self: center; padding-block: 2rem; }
-.orb-hero__dept, .orb-hero__facts { font: 500 clamp(.8rem,1.22vw,1.35rem) ui-monospace,monospace; letter-spacing: .045em; }
+.orb-hero__thiran {
+  display: block;
+  height: clamp(2.75rem, 4.8vw, 4.25rem);
+  width: auto;
+  max-width: 100%;
+  margin-left: 0;
+  object-fit: contain;
+  object-position: left center;
+}
+.orb-hero__dept, .orb-hero__facts { font: 500 clamp(.8rem,1.12vw,1.15rem) ui-monospace,monospace; letter-spacing: .04em; }
 .orb-hero h1 { width: 100%; margin: clamp(.9rem,2svh,1.5rem) 0; }
 .orb-hero__logo {
   display: block;
@@ -48,7 +57,7 @@
 }
 .orb-hero__logo--light { width: 102.8%; margin-left: -2.8%; mix-blend-mode: screen; }
 .orb-hero__logo--gold { display: none; width: 100.72%; margin-left: -0.72%; }
-.orb-hero__tagline { font: 400 clamp(1.1rem,2vw,2.25rem) 'Outfit',sans-serif; }
+.orb-hero__tagline { font: 400 clamp(0.95rem, 1.35vw, 1.4rem) 'Space Grotesk', sans-serif; letter-spacing: 0.01em; }
 .orb-hero__countdown {
   --countdown-size: clamp(1.25rem, 3.65vw, 3.15rem);
   --countdown-gap: clamp(.35rem, 1vw, .9rem);
@@ -57,13 +66,39 @@
   margin-top: clamp(1.3rem, 4.3svh, 3rem);
   gap: .65rem;
 }
-.orb-hero__facts { display: flex; align-items: center; justify-content: space-between; min-height: 9.8svh; padding-block: 1rem; border-top: 1px solid #ded5bc9c; }
-.orb-hero__facts > span::before { content: ''; position: absolute; left: -5vw; top: 8%; height: 84%; border-left: 1px solid #dfd8c9; }
-.orb-hero__facts > span { position: relative; }
+.orb-hero__bottom { width: 100%; }
+.orb-hero__dept-credit {
+  margin-bottom: 0.7rem;
+  text-align: left;
+  font: 500 clamp(0.8rem, 1.05vw, 1.05rem) 'Outfit', sans-serif;
+  letter-spacing: 0.04em;
+  color: rgba(248, 246, 237, 0.85);
+}
+.orb-hero__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+  min-height: 8.5svh;
+  padding-block: 0.9rem;
+  border-top: 1px solid #ded5bc9c;
+}
+.orb-hero__facts > * {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.75rem;
+}
+.orb-hero__facts > span {
+  position: relative;
+  border-left: 1px solid rgba(223, 216, 201, 0.45);
+}
 @media (max-width: 680px) and (orientation: portrait) {
   .orb-hero { padding-inline: 5%; min-height: max(45rem,100svh); }
   .orb-hero__navigation { margin-inline: -5.56%; }
-  .orb-hero__copy { align-self: start; width: 88%; max-width: 28rem; padding-top: 5svh; }
+  .orb-hero__copy { align-self: start; justify-self: center; text-align: center; width: 88%; max-width: 28rem; padding-top: 5svh; }
   .orb-hero__background { width: 136%; height: 42%; top: auto; bottom: 8%; right: -15%; transform: none; object-fit: cover; }
   .orb-hero::before { background: linear-gradient(0deg,#060a0e 3%,transparent 22%,transparent 47%,#060a0e 59%); }
   .orb-hero__countdown {
@@ -80,8 +115,9 @@
     font-size: clamp(7px, 2.2vw, 8px) !important;
     letter-spacing: 0.05em !important;
   }
-  .orb-hero__facts { display: grid; grid-template-columns: 1fr auto; gap: .5rem; }
-  .orb-hero__facts > span::before { display: none; }
+  .orb-hero__thiran { margin-inline: auto; object-position: center; }
+  .orb-hero__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem .5rem; }
+  .orb-hero__facts > span { border-left: none; }
 }
 
 .theme-light .orb-hero {
@@ -93,14 +129,16 @@
 }
 .theme-light .orb-hero__logo--light { display: none; }
 .theme-light .orb-hero__logo--gold { display: block; }
+.theme-light .orb-hero__thiran { filter: brightness(0.15) contrast(1.2); }
 .theme-light .orb-hero__dept,
+.theme-light .orb-hero__dept-credit,
 .theme-light .orb-hero__tagline,
 .theme-light .orb-hero__countdown,
 .theme-light .orb-hero__facts {
   color: #060a0e;
 }
 .theme-light .orb-hero__facts { border-color: rgba(6, 10, 14, 0.24); }
-.theme-light .orb-hero__facts > span::before { border-color: rgba(6, 10, 14, 0.24); }
+.theme-light .orb-hero__facts > span { border-color: rgba(6, 10, 14, 0.24); }
 
 @media (max-width: 680px) and (orientation: portrait) {
   .theme-light .orb-hero::before {

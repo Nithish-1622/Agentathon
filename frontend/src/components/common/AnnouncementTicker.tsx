@@ -24,17 +24,17 @@ export const AnnouncementTicker: React.FC = () => {
           REGISTRATION
         </span>
         <span className="text-white font-bold">
-          Round 1 is{' '}
+          Single-round{' '}
           <span className="bg-white px-2 py-0.5 text-xs font-black uppercase text-black">
-            FREE
+            ON-CAMPUS
           </span>{' '}
-          for all teams
+          hackathon
         </span>
         <span className="text-black font-black">•</span>
         <span className="text-white font-semibold">
-          Round 2 (Finalist Teams) requires{' '}
+          Team registration requires{' '}
           <span className="mx-1 inline-flex items-center bg-[#060a0e] px-2.5 py-0.5 text-xs font-black tracking-wide text-white ring-1 ring-white">
-            ₹400
+            ₹400 per person
           </span>{' '}
           registration fee
         </span>
@@ -44,9 +44,9 @@ export const AnnouncementTicker: React.FC = () => {
         <span className="bg-[#060a0e] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
           AI AGENTATHON 2027
         </span>
-        <span className="text-white font-bold">6 Problem Statements Live (4 Software, 2 Hardware)</span>
+        <span className="text-white font-bold">6 Software Problem Statements</span>
         <span className="text-black font-black">|</span>
-        <span className="text-white">Round 1 is completely free to enter</span>
+        <span className="text-white">Single-round finale at Collab Space, AI Block</span>
       </span>
 
       {announcements.map((ann) => (

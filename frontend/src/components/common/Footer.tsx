@@ -33,77 +33,79 @@ const STALL_CONTACTS = [
 export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
   return (
     <>
-      <footer className="bg-[#060a0e] text-neutral-300 pt-16 pb-8 border-t border-gold-900/40 relative z-10">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        
-        {/* 4-Column Clean Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-12">
-          
+      <footer className="relative isolate overflow-hidden border-t border-gold-900/40 bg-[#060a0e] py-10 text-neutral-300 z-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(220,174,38,0.10),transparent_62%)]"
+        />
+        <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+
+        {/* 4-Column Compact Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.2fr_1.15fr_0.95fr_0.9fr] gap-8 pb-7">
+
           {/* Col 1: Brand & Bio */}
-          <div className="space-y-4">
-            <div className="space-y-2">
+          <div className="space-y-2.5">
+            <div>
               <img
                 src="/images/agentathon-gold-logo.png"
                 alt="AI Agentathon Logo"
-                className="h-9 w-auto object-contain"
+                className="h-8 w-auto object-contain"
               />
-              <div>
-                <p className="text-[11px] text-neutral-400 font-medium mt-1">
-                  Department of AI &amp; DS &bull; Sri Eshwar College
-                </p>
-              </div>
+              <p className="text-[11px] text-neutral-400 font-medium mt-1">
+                Department of AI &amp; DS &bull; Sri Eshwar College
+              </p>
             </div>
-            <p className="text-sm text-neutral-400 leading-relaxed max-w-sm">
-              Build original AI agents for real-world challenges. Round 1 is free for all; Round 2 finalist registration is ₹400.
+            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-xs">
+              Build original AI agents for real-world challenges in a single-round on-campus hackathon (₹400 per person registration).
             </p>
           </div>
 
-          {/* Col 2: Quick Links */}
+          {/* Col 2: Quick Links (2 compact columns) */}
           <div>
-            <h4 className="text-base font-bold text-white mb-4">Quick Links</h4>
-            <ul className="space-y-2.5 text-sm text-neutral-300 font-medium">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-3">Quick Links</h4>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm text-neutral-300 font-medium">
               <li>
-                <button onClick={() => setActiveTab('home')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('home')} className="text-left hover:text-gold-400 transition-colors cursor-pointer">
                   Hero
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('event-details')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('event-details')} className="text-left hover:text-gold-400 transition-colors cursor-pointer">
                   What is Agentathon
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('problems-section')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('problems-section')} className="text-left hover:text-gold-400 transition-colors cursor-pointer">
                   Problem Statements
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('rules')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('rules')} className="text-left hover:text-gold-400 transition-colors cursor-pointer">
                   Rules &amp; Regulations
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('process')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('process')} className="text-left hover:text-gold-400 transition-colors cursor-pointer">
                   Hackathon Timeline
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('prizes')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('prizes')} className="text-left hover:text-gold-400 transition-colors cursor-pointer">
                   Prize Pool
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('sponsors')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('sponsors')} className="text-left hover:text-gold-400 transition-colors cursor-pointer">
                   Our Sponsors
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('faq')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('faq')} className="text-left hover:text-gold-400 transition-colors cursor-pointer">
                   FAQ
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('contact')} className="flex min-h-11 min-w-11 items-center text-left hover:text-gold-400 transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('contact')} className="text-left hover:text-gold-400 transition-colors cursor-pointer">
                   Meet our Crew
                 </button>
               </li>
@@ -112,33 +114,76 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
 
           {/* Col 3: Event Details */}
           <div>
-            <h4 className="text-base font-bold text-white mb-4">Event Details</h4>
-            <ul className="space-y-3 text-sm text-slate-300 font-medium">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-3">Event Details</h4>
+            <ul className="space-y-1.5 text-sm text-slate-300 font-medium">
               <li>Final event: 28 January 2027</li>
-              <li>Time: 9:30 AM–5:00 PM</li>
-              <li>Venue: Collab Space</li>
-              <li>Round 1 deadline: 11 January 2027</li>
-              <li>Round 2: 30 finalist teams</li>
+              <li>Time: 9:00 AM–4:30 PM</li>
+              <li>
+                Venue:{' '}
+                <a
+                  href="https://www.google.com/maps/place/Sri+Eshwar+College+of+Engineering,+Coimbatore/@10.8279133,77.0579419,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba84ee37569ae7f:0x3c5b1824b6e79192!8m2!3d10.827908!4d77.0605168!16s%2Fg%2F1tdyp6pq?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gold-300 hover:text-gold-200 hover:underline transition-colors"
+                >
+                  Collab Space, AI Block
+                </a>
+              </li>
+              <li>Registration &amp; Ideation ends: 18 January 2027</li>
+              <li>Format: Single-round finale</li>
             </ul>
           </div>
 
           {/* Col 4: Contact Hub */}
           <div>
-            <h4 className="text-base font-bold text-white mb-4">Contact Hub</h4>
-            <div className="space-y-3.5 text-sm text-slate-300">
-              <div className="flex items-start gap-3">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-3">Contact Hub</h4>
+            <div className="space-y-2 text-sm text-slate-300">
+              <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
                 <div>
                   <a
                     href="https://sece.ac.in/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center hover:text-gold-400 hover:underline transition-colors font-semibold text-white"
+                    className="block hover:text-gold-400 hover:underline transition-colors font-semibold text-white"
                     title="Sri Eshwar College of Engineering Official Website"
                   >
                     Sri Eshwar College of Engineering
                   </a>
-                  <span className="text-xs text-slate-400">COIMBATORE - 641 202</span>
+                  <a
+                    href="https://www.google.com/maps/place/Sri+Eshwar+College+of+Engineering,+Coimbatore/@10.8279133,77.0579419,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba84ee37569ae7f:0x3c5b1824b6e79192!8m2!3d10.827908!4d77.0605168!16s%2Fg%2F1tdyp6pq?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-xs text-gold-300 hover:text-gold-200 hover:underline transition-colors mt-0.5"
+                  >
+                    COIMBATORE - 641 202 (Google Maps)
+                  </a>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1.5 pt-3 text-xs font-medium text-neutral-300">
+                    <a
+                      href="https://www.instagram.com/srieshwar_cbe/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-gold-400 hover:underline transition-colors"
+                    >
+                      Instagram
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/school/srieshwar/posts/?feedView=all"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-gold-400 hover:underline transition-colors"
+                    >
+                      LinkedIn
+                    </a>
+                    <a
+                      href="https://thiran.sece.ac.in/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-gold-400 hover:underline transition-colors"
+                    >
+                      Thiran 2027
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -147,30 +192,30 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
         </div>
 
         {/* Organizing Committee */}
-        <div className="py-8 border-t border-slate-800/80 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-900/50 border border-slate-800/90 p-5 space-y-2.5">
-            <h4 className="text-sm font-bold text-white flex items-center gap-2 uppercase tracking-wider">
+        <div className="py-4 border-t border-slate-800/80 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-slate-900/50 border border-slate-800/90 px-4 py-3 space-y-1.5">
+            <h4 className="text-xs font-bold text-white flex items-center gap-2 uppercase tracking-wider">
               <UserCheck className="w-4 h-4 text-gold-500 shrink-0" />
               <span>Faculty Coordinators</span>
             </h4>
-            <ol className="space-y-1.5 text-sm text-slate-300 font-medium">
+            <ol className="flex flex-wrap gap-x-5 gap-y-1 text-xs sm:text-sm text-slate-300 font-medium">
               <li>Dr. G. Shobana, ASP / AI&amp;DS</li>
               <li>Mr. R. Divakar, AP / AI&amp;DS</li>
             </ol>
           </div>
 
-          <div className="bg-slate-900/50 border border-slate-800/90 p-5 space-y-2.5">
-            <h4 className="text-sm font-bold text-white flex items-center gap-2 uppercase tracking-wider">
+          <div className="bg-slate-900/50 border border-slate-800/90 px-4 py-3 space-y-1.5">
+            <h4 className="text-xs font-bold text-white flex items-center gap-2 uppercase tracking-wider">
               <Users className="w-4 h-4 text-gold-500 shrink-0" />
               <span>Student Coordinators</span>
             </h4>
-            <ul className="space-y-1.5 text-sm text-slate-300 font-medium">
+            <ul className="flex flex-wrap gap-x-6 gap-y-1 text-xs sm:text-sm text-slate-300 font-medium">
               {STUDENT_COORDINATORS.map(({ name, phone }) => (
-                <li key={phone} className="flex items-center justify-between gap-2 flex-wrap">
+                <li key={phone} className="flex items-center gap-2">
                   <span>{name}</span>
                   <a
                     href={`tel:${phone.replace(/\s/g, '')}`}
-                    className="inline-flex min-h-11 items-center font-mono text-xs text-gold-300 hover:text-white hover:underline transition-colors"
+                    className="font-mono text-xs text-gold-300 hover:text-white hover:underline transition-colors"
                   >
                     {phone}
                   </a>
@@ -181,7 +226,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="pt-8 border-t border-slate-800/80 text-center text-xs text-slate-400 font-normal">
+        <div className="pt-4 border-t border-slate-800/80 text-center text-xs text-slate-400 font-normal">
           <p>
             &copy; 2027 AI AGENTATHON. All Rights Reserved.
           </p>
@@ -206,13 +251,21 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
         <div className="relative mx-auto max-w-7xl px-6 py-12 sm:px-8 lg:px-12 lg:py-16">
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1.15fr_1.15fr] lg:gap-12">
             <div className="space-y-4">
-              <img
-                src="/images/thiran-2027-logo.png"
-                alt="Sri Eshwar Thiran 2027 — Confluence of Talents"
-                className="h-14 w-auto max-w-[190px] object-contain object-left mix-blend-screen"
-              />
+              <a
+                href="https://thiran.sece.ac.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block"
+                title="Thiran 2027 Official Website"
+              >
+                <img
+                  src="/images/thiran-2027-logo.png"
+                  alt="Sri Eshwar Thiran 2027 — Confluence of Talents"
+                  className="h-14 w-auto max-w-[190px] object-contain object-left mix-blend-screen"
+                />
+              </a>
               <p className="max-w-sm text-sm leading-6 text-neutral-400">
-                An international-level inter-college techno-cultural-sports fest hosted by Sri Eshwar College of Engineering, Coimbatore — three days of hackathons, workshops, contests and celebrity shows.
+                An international-level inter-college techno-cultural-sports fest hosted by Sri Eshwar College of Engineering, Coimbatore, featuring three days of hackathons, workshops, contests and celebrity shows.
               </p>
               <p className="text-sm font-semibold text-white">
                 Jan 28, 29 &amp; 30, 2027 <span className="text-gold-400">·</span> Coimbatore, Tamil Nadu
@@ -277,7 +330,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
               </ul>
               <p className="mb-2 mt-6 text-xs font-bold uppercase tracking-wide text-gold-400">Venue</p>
               <a
-                href="https://sece.ac.in/"
+                href="https://www.google.com/maps/place/Sri+Eshwar+College+of+Engineering,+Coimbatore/@10.8279133,77.0579419,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba84ee37569ae7f:0x3c5b1824b6e79192!8m2!3d10.827908!4d77.0605168!16s%2Fg%2F1tdyp6pq?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center text-sm leading-6 text-neutral-300 transition-colors hover:text-gold-200"

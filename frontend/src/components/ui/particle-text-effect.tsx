@@ -121,27 +121,36 @@ export interface ParticleStateItem {
 }
 
 export const TEAM_PARTICLE_ITEMS: ParticleStateItem[] = [
-  { word: "3–4 MEMBERS", caption: "Every team must have 3 or 4 members — no solo entries." },
+  { word: "3–5 MEMBERS", caption: "Every team must have 3 to 5 members. Solo entries not encouraged." },
   { word: "INTERDISCIPLINARY", caption: "Cross-department & cross-year collaborations welcome." },
-  { word: "ONE TEAM ONLY", caption: "Each participant may join one team only." },
-  { word: "1 TEAM LEAD", caption: "Nominate one lead for all official communication." },
+  { word: "ONE TEAM ONLY", caption: "Each participant must join one team only." },
+  { word: "1 TEAM LEAD", caption: "Nominate one lead as SPOC for all official communication." },
 ];
 
-const PALETTE = [
+const DARK_PALETTE = [
   { r: 255, g: 255, b: 255 },
   { r: 212, g: 175, b: 55 },
   { r: 234, g: 179, b: 8 },
   { r: 251, g: 191, b: 36 },
 ];
 
+const LIGHT_PALETTE = [
+  { r: 24, g: 33, b: 43 },
+  { r: 185, g: 146, b: 28 },
+  { r: 138, g: 100, b: 0 },
+  { r: 212, g: 168, b: 32 },
+];
+
 interface ParticleTextEffectProps {
   items?: ParticleStateItem[];
   onStateChange?: (item: ParticleStateItem) => void;
+  contained?: boolean;
 }
 
 export function ParticleTextEffect({
   items = TEAM_PARTICLE_ITEMS,
   onStateChange,
+  contained = false,
 }: ParticleTextEffectProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number | undefined>(undefined);
@@ -169,13 +178,13 @@ export function ParticleTextEffect({
     const offscreenCtx = offscreenCanvas.getContext("2d")!;
 
     const isDesktop = canvas.width >= 1024;
-    const maxTextWidth = isDesktop ? canvas.width * 0.42 : canvas.width * 0.85;
-    const centerX = isDesktop ? canvas.width * 0.73 : canvas.width * 0.5;
-    const centerY = isDesktop ? canvas.height * 0.48 : canvas.height * 0.64;
+    const maxTextWidth = contained ? canvas.width * 0.88 : isDesktop ? canvas.width * 0.42 : canvas.width * 0.85;
+    const centerX = contained ? canvas.width * 0.5 : isDesktop ? canvas.width * 0.73 : canvas.width * 0.5;
+    const centerY = contained ? canvas.height * 0.42 : isDesktop ? canvas.height * 0.48 : canvas.height * 0.64;
 
-    let fontSize = isDesktop ? 76 : 48;
+    let fontSize = contained ? (canvas.width >= 520 ? 58 : 42) : isDesktop ? 76 : 48;
     offscreenCtx.font = `900 ${fontSize}px Outfit, Arial, sans-serif`;
-    while (offscreenCtx.measureText(word).width > maxTextWidth && fontSize > 26) {
+    while (offscreenCtx.measureText(word).width > maxTextWidth && fontSize > 22) {
       fontSize -= 3;
       offscreenCtx.font = `900 ${fontSize}px Outfit, Arial, sans-serif`;
     }
@@ -188,7 +197,9 @@ export function ParticleTextEffect({
     const imageData = offscreenCtx.getImageData(0, 0, canvas.width, canvas.height);
     const pixels = imageData.data;
 
-    const newColor = PALETTE[colorIdx % PALETTE.length];
+    const isLight = document.documentElement.classList.contains("theme-light");
+    const activePalette = isLight ? LIGHT_PALETTE : DARK_PALETTE;
+    const newColor = activePalette[colorIdx % activePalette.length];
     const particles = particlesRef.current;
     let particleIndex = 0;
 
@@ -265,6 +276,11 @@ export function ParticleTextEffect({
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
 
+    const mo = new MutationObserver(() => {
+      nextWord(items[wordIndexRef.current].word, canvas, wordIndexRef.current);
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
     const animate = () => {
       const particles = particlesRef.current;
       ctx.globalCompositeOperation = "destination-out";
@@ -305,9 +321,10 @@ export function ParticleTextEffect({
 
     return () => {
       ro.disconnect();
+      mo.disconnect();
       if (animationRef.current) cancelAnimationFrame(animationRef.current);
     };
-  }, [items]);
+  }, [items, contained]);
 
   const activeItem = items[activeIndex] || items[0];
 
@@ -318,7 +335,13 @@ export function ParticleTextEffect({
         aria-hidden="true"
         className="absolute inset-0 h-full w-full"
       />
-      <div className="absolute left-1/2 top-[calc(64%+46px)] w-[min(90%,420px)] -translate-x-1/2 text-center lg:left-[73%] lg:top-[calc(48%+52px)]">
+      <div
+        className={
+          contained
+            ? "absolute left-1/2 top-[calc(42%+42px)] w-[min(92%,420px)] -translate-x-1/2 text-center"
+            : "absolute left-1/2 top-[calc(64%+46px)] w-[min(90%,420px)] -translate-x-1/2 text-center lg:left-[73%] lg:top-[calc(48%+52px)]"
+        }
+      >
         <AnimatePresence mode="wait">
           <motion.p
             key={activeItem.word}

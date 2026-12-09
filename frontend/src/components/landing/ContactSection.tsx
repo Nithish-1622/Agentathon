@@ -1,10 +1,28 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import { CrewCarousel, type CrewCarouselItem } from '../ui/crew-carousel';
+import ReadingMorphCard from '../ui/reading-morph-card';
 
-const CREW_MEMBERS = [
+const CREW_PHOTOS = [
+  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1463453091185-61582044d556?auto=format&fit=crop&w=600&q=80',
+] as const;
+
+const CREW_NAMES = [
   'Nithish S',
-  'Shamil',
+  'Shamil S J',
   'Vijai Roshan',
   'Rahul',
   'Jayanth Pravin',
@@ -12,184 +30,102 @@ const CREW_MEMBERS = [
   'Pramod',
   'Saadhana',
   'Pranika',
-  'Samyuktha',
-  'Kungumapriya',
+  'Samyukta R',
+  'Kungumapriyaa M',
   'Deepak',
-  'Jeyanth II Year',
+  'Jeyanth J',
   'Kamalesh Kumar',
+] as const;
+
+const CREW_REEL_ITEMS: CrewCarouselItem[] = CREW_NAMES.map((name, idx) => ({
+  src: CREW_PHOTOS[idx % CREW_PHOTOS.length],
+  alt: name,
+  title: name,
+}));
+
+const CREW_CONTACTS = [
+  {
+    name: 'Deepak',
+    email: 'deepak@sece.ac.in',
+    contact: '+91 93611 37378',
+    photo: CREW_PHOTOS[11],
+  },
+  {
+    name: 'Jeyanth J',
+    email: 'jeyanth.j@sece.ac.in',
+    contact: '+91 96266 93000',
+    photo: CREW_PHOTOS[12],
+  },
+  {
+    name: 'Kamalesh Kumar',
+    email: 'kamalesh@sece.ac.in',
+    contact: '+91 63835 25774',
+    photo: CREW_PHOTOS[13],
+  },
 ] as const;
 
 export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/10 bg-[#060a0e] px-5 py-20 text-white sm:px-8 sm:py-24"
+      className="crew-section relative isolate scroll-mt-20 overflow-hidden border-t border-black/15 py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="w-full px-5 sm:px-8">
         {/* Heading in BBH Bartle */}
         <h2
-          className="crew-heading text-left text-[clamp(32px,5.2vw,68px)] uppercase leading-[0.94] tracking-tight text-white"
+          className="crew-heading text-left text-[clamp(32px,5.2vw,68px)] uppercase leading-[0.94] tracking-tight"
           style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
         >
           MEET OUR{' '}
           <span
-            className="text-[#dcae26]"
+            className="crew-heading-accent"
             style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
           >
             CREW
           </span>
         </h2>
+      </div>
 
-        <div className="mt-10">
-          <div className="crew-marquee" aria-label="AI Agentathon crew members">
-            <div className="crew-marquee-track">
-              {[0, 1].map((copy) => (
-                <div key={copy} className="crew-marquee-group" aria-hidden={copy === 1}>
-                  {CREW_MEMBERS.map((member) => (
-                    <article key={member} className="crew-marquee-card">
-                      <span>{member}</span>
-                    </article>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+      {/* Hall of Famer Crew Carousel */}
+      <div className="mt-14 w-full sm:mt-16">
+        <CrewCarousel items={CREW_REEL_ITEMS} speed={46} />
+      </div>
 
-        {/* Main 2-column layout */}
-        <div className="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.35fr_0.9fr] lg:gap-16">
-          {/* Left column: Email, Shamil SJ's number, Visit & Follow */}
-          <div style={{ fontFamily: "'DM Sans', sans-serif" }}>
-            {/* Email */}
-            <a
-              href="mailto:ai.agentathon@gmail.com"
-              className="group flex items-center justify-between gap-4 border-b border-white/15 pb-6 transition-colors hover:border-gold-500/60"
-            >
-              <span
-                className="truncate text-xl font-bold tracking-tight text-white transition-colors group-hover:text-gold-400 sm:text-3xl"
-                style={{ fontFamily: "'Outfit', sans-serif" }}
-              >
-                ai.agentathon@gmail.com
-              </span>
-              <ArrowUpRight className="h-6 w-6 shrink-0 text-white/75 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-400" />
-            </a>
-
-            {/* Shamil SJ Phone Number */}
-            <div className="border-b border-white/15 py-6">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500">
-                Shamil SJ
-              </p>
-              <a
-                href="tel:+919345812183"
-                className="mt-2 inline-flex min-h-11 items-center text-lg font-bold tracking-tight text-white transition-colors hover:text-gold-400 sm:text-xl"
-                style={{ fontFamily: "'Outfit', sans-serif" }}
-              >
-                +91 93458 12183
-              </a>
-            </div>
-
-            {/* Visit & Follow */}
-            <div className="grid grid-cols-1 gap-8 pt-7 sm:grid-cols-2">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500">
-                  Visit
-                </p>
-                <div className="mt-3 space-y-1 text-sm leading-relaxed text-neutral-300">
-                  <p>Dept. of AI &amp; DS — Collab Space</p>
-                  <p>Sri Eshwar College of Engineering</p>
-                  <p>Kinathukadavu, Coimbatore</p>
-                  <p>Tamil Nadu, India — 641202</p>
-                </div>
-                <a
-                  href="https://maps.google.com/?q=Sri+Eshwar+College+of+Engineering+Coimbatore"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-400 transition-colors hover:text-white"
-                >
-                  Open in Maps <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500">
-                  Follow
-                </p>
-                <ul className="mt-3 space-y-2.5 text-sm font-medium text-neutral-200">
-                  {[
-                    { label: 'Instagram', href: 'https://instagram.com' },
-                    { label: 'LinkedIn', href: 'https://linkedin.com' },
-                    { label: 'X / Twitter', href: 'https://x.com' },
-                    { label: 'GitHub', href: 'https://github.com' },
-                  ].map((item) => (
-                    <li key={item.label}>
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-gold-400"
-                      >
-                        <span>{item.label}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          {/* Right column: Dark Register Card */}
-          <div
-            className="rounded-xl border border-white/15 bg-gradient-to-b from-[#14090c] to-[#0b0b0e] p-7 shadow-[0_24px_60px_rgba(0,0,0,0.65)] sm:p-8"
-            style={{ fontFamily: "'DM Sans', sans-serif" }}
+      {/* For further communication + Email */}
+      <div className="mx-auto mt-14 max-w-6xl px-5 sm:px-8" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+        <p className="crew-comm-label text-lg font-bold uppercase tracking-[0.16em] sm:text-2xl">
+          For further communication:
+        </p>
+        <a
+          href="mailto:ai.agentathon@gmail.com"
+          className="crew-email-link group mt-3 flex items-center justify-between gap-4 border-b pb-6 transition-colors"
+        >
+          <span
+            className="truncate text-lg font-bold tracking-tight transition-opacity group-hover:opacity-80 sm:text-2xl"
+            style={{ fontFamily: "'Outfit', sans-serif" }}
           >
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-500">
-              Register
-            </p>
-            <h3
-              className="mt-4 text-3xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-4xl"
-              style={{ fontFamily: "'Outfit', sans-serif" }}
-            >
-              Two Phases.
-              <br />
-              Two Tracks.
-              <br />
-              One Finale.
-            </h3>
+            ai.agentathon@gmail.com
+          </span>
+          <ArrowUpRight className="h-6 w-6 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
 
-            <dl className="mt-7 divide-y divide-white/10 border-t border-white/10 text-sm">
-              <div className="flex items-center justify-between py-3.5">
-                <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-500">
-                  Dates
-                </dt>
-                <dd className="font-semibold text-white">18 Dec – 28 Jan &apos;27</dd>
-              </div>
-              <div className="flex items-center justify-between py-3.5">
-                <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-500">
-                  Entry
-                </dt>
-                <dd className="font-semibold text-white">Free (Round 1)</dd>
-              </div>
-              <div className="flex items-center justify-between py-3.5">
-                <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-500">
-                  Venue
-                </dt>
-                <dd className="font-semibold text-white">Sri Eshwar College of Engineering, Coimbatore</dd>
-              </div>
-            </dl>
-
-            <Link
-              to="/submission"
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-[#dcae26] px-5 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_0_24px_rgba(220,174,38,0.4)] transition-colors hover:bg-gold-500"
-            >
-              <span>Register for Agentathon</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-
-            <p className="mt-4 text-center text-xs text-neutral-500">
-              Round 1 is free for 3–4 member teams. Questions? Write to us any time.
-            </p>
-          </div>
+        {/* 3 Static ReadingMorphCard Contact Cards (no onHover effect) */}
+        <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-3">
+          {CREW_CONTACTS.map((person) => (
+            <ReadingMorphCard
+              key={person.name}
+              width="100%"
+              height="290px"
+              title={person.name}
+              author=""
+              open={false}
+              hideActionButton
+              scenes={[{ src: person.photo, alt: person.name }]}
+              stats={[
+                { value: person.contact, label: 'Contact' },
+              ]}
+            />
+          ))}
         </div>
       </div>
     </section>

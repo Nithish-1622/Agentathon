@@ -24,8 +24,8 @@ export const BlinkingAgentathonBanner: React.FC = () => {
 
   return (
     <section
-      aria-label="AI Agentathon"
-      className="flex h-[60vh] w-full select-none items-center justify-center overflow-hidden border-t border-white/10 px-2 sm:h-[75vh]"
+      aria-label="WHAT IS AI AGENTATHON ?"
+      className="flex min-h-[58vh] w-full select-none flex-col items-center justify-center overflow-hidden border-t border-white/10 px-5 py-16 text-center sm:min-h-[68vh] sm:px-8 sm:py-20"
       style={{
         backgroundColor: current.bg,
         color: current.fg,
@@ -36,11 +36,21 @@ export const BlinkingAgentathonBanner: React.FC = () => {
         className="w-full whitespace-nowrap text-center font-black uppercase leading-none tracking-[-0.03em]"
         style={{
           fontFamily: "'Outfit', sans-serif",
-          fontSize: 'clamp(2.4rem, 11.4vw, 13.5rem)',
+          fontSize: 'clamp(1.35rem, 5.3vw, 5.8rem)',
         }}
       >
-        AI AGENTATHON
+        WHAT IS AI AGENTATHON ?
       </h2>
+
+      <p
+        className="mt-6 max-w-4xl text-sm font-bold leading-relaxed sm:mt-8 sm:text-lg md:text-xl md:leading-8"
+        style={{ fontFamily: "'DM Sans', sans-serif" }}
+      >
+        Built for Thiran 2027 at Sri Eshwar College of Engineering, AI Agentathon challenges student
+        builders to engineer autonomous, tool-using AI agents: systems that reason across
+        multi-step workflows, coordinate memory and APIs, and ship verifiable software
+        prototypes for real-world impact.
+      </p>
     </section>
   );
 };

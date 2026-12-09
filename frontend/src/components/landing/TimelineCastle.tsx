@@ -189,7 +189,7 @@ export const TimelineCastle: React.FC = () => {
             TIMELINE
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-6 text-neutral-300">
-            Every room is a problem statement. Six Upper Moons stand between you and dawn.
+            Six autonomous agent challenges. Five key milestones from release to final submission.
           </p>
           <ol className="mt-8 divide-y divide-white/10 border-y border-white/10">
             {NIGHT_GATES.map((gate) => (
@@ -225,7 +225,7 @@ export const TimelineCastle: React.FC = () => {
             TIMELINE
           </h2>
           <p className="mt-[18px] max-w-[44ch] text-neutral-200/85 max-[430px]:max-w-[90%] max-[430px]:text-sm">
-            Every room is a problem statement. Six Upper Moons stand between you and dawn.
+            Six autonomous agent challenges. Five key milestones from release to final submission.
           </p>
         </div>
 
@@ -264,6 +264,9 @@ export const TimelineCastle: React.FC = () => {
           </div>
           <div className="font-['Outfit'] text-[clamp(2rem,11vw,3.5rem)] font-extrabold italic uppercase leading-[0.86] text-white [text-shadow:0_2px_10px_rgba(6,10,14,0.9),0_0_30px_rgba(6,10,14,0.5),0_0_70px_rgba(220,174,38,0.65)] sm:text-[clamp(56px,11vw,160px)]">
             Grand Finale
+          </div>
+          <div className="mt-4 inline-flex items-center justify-center rounded-full border border-gold-300/50 bg-[#060a0e]/85 px-4 py-1.5 font-mono text-xs font-bold tracking-[0.22em] text-gold-300 shadow-[0_4px_18px_rgba(6,10,14,0.45)] sm:text-base">
+            28/01/2027
           </div>
         </div>
 

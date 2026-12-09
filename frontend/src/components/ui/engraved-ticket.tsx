@@ -7,7 +7,7 @@ import * as React from "react"
  * that breathes.
  *
  * Two prints of the same stub: `paper` is an engraving on white stock with gold
- * ink spattered across it, `gold` is a mirrored gold ornament plate on navy
+ * ink spattered across it, `gold` is a mirrored gold ornament plate on black
  * with the word knocked out in white.
  *
  * Nothing is loaded. The engraving is traced from a flow field, the ornament is
@@ -50,7 +50,7 @@ export type EngravedTicketProps = {
   splats?: number
   /** Seeds the engraving, the ornament and the first spray. */
   seed?: number
-  /** The gold accent. */
+  /** The gold. */
   accent?: string
   /** Line colour of the engraving; the headline on paper. */
   ink?: string
@@ -278,8 +278,8 @@ export const layoutWord = (word: string): { glyphs: { ch: string; x: number; w: 
 }
 // #endregion
 
-const PAPER = { accent: "#dcae26", ink: "#161412", ground: "#ece9e3", type: "#161412" }
-const GOLD = { accent: "#dcae26", ink: "#dcae26", ground: "#060a0e", type: "#f1eee8" }
+const PAPER = { accent: "#e2b01b", ink: "#161512", ground: "#ece9e3", type: "#161512" }
+const gold = { accent: "#d9aa1c", ink: "#d9aa1c", ground: "#0e0b0b", type: "#f1eee8" }
 
 const DEFAULT_BODY =
   "To breathe is the first thing a body learns and the last thing it forgets. Air in, air out: " +
@@ -337,13 +337,13 @@ const LAYOUT: Record<TicketVariant, Layout> = {
     body: [470, 316, 672],
   },
   gold: {
-    tag: [300, 50],
-    bar: [548, 50, 150, 14],
+    tag: [150, 50],
+    bar: [450, 50, 300, 14],
     quote: [884, 50],
     notes: [884, 68],
     word: [230, 132, 740, 186],
     align: "center",
-    body: [290, 332, 620],
+    body: [290, 354, 620],
   },
 }
 
@@ -634,7 +634,7 @@ const drawPaper = (ctx: Ctx, seed: number, pal: typeof PAPER) => {
     ctx.stroke()
   }
   ctx.globalAlpha = 1
-  // Ink specks, and a few flecks of gold where it bled off the figures.
+  // Ink specks, and a few flecks of the gold where it bled off the figures.
   for (let i = 0; i < 220; i++) {
     const x = rnd() * 900
     const y = rnd() * VIEW_H
@@ -653,7 +653,7 @@ type Orn = (ctx: Ctx) => void
  * composed on the left half and printed again mirrored — which is how a
  * grotesque panel is actually cut, and why it reads as one at a glance.
  */
-const drawGold = (ctx: Ctx, seed: number, pal: typeof GOLD) => {
+const drawCrimson = (ctx: Ctx, seed: number, pal: typeof gold) => {
   const rnd = mulberry32(seed)
   const gold = pal.accent
   const dark = pal.ground
@@ -854,7 +854,7 @@ const drawPlate = (canvas: HTMLCanvasElement, variant: TicketVariant, seed: numb
   canvas.width = Math.round(w * dpr)
   canvas.height = Math.round(h * dpr)
   ctx.setTransform((w * dpr) / VIEW_W, 0, 0, (h * dpr) / VIEW_H, 0, 0)
-  if (variant === "gold") drawGold(ctx, seed, pal)
+  if (variant === "gold") drawCrimson(ctx, seed, pal)
   else drawPaper(ctx, seed, pal)
   // Grain over everything: the print is on stock, not on a screen.
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -881,14 +881,12 @@ const CSS =
 export default function EngravedTicket({
   word = "Breathe",
   variant = "paper",
- tagline = "No rights reserved",
+  tagline = "No rights reserved",
   quote = "“Just stay calm”",
   body = DEFAULT_BODY,
   notes = DEFAULT_NOTES,
-  code,
   dot = 1,
   rhythm = [4, 2, 6, 1],
-  phases = ["Inhale", "Hold", "Exhale", "Rest"],
   breathe = true,
   splats,
   seed = 7,
@@ -901,7 +899,7 @@ export default function EngravedTicket({
   onBreath,
   className = "",
 }: EngravedTicketProps) {
-  const base = variant === "gold" ? GOLD : PAPER
+  const base = variant === "gold" ? gold : PAPER
   const pal = {
     accent: accent || base.accent,
     ink: ink || (variant === "gold" ? accent || base.ink : base.ink),
@@ -916,27 +914,24 @@ export default function EngravedTicket({
   const artRef = React.useRef<HTMLCanvasElement>(null)
   const inkRef = React.useRef<SVGSVGElement>(null)
   const typeRef = React.useRef<HTMLDivElement>(null)
+  const brandRef = React.useRef<HTMLDivElement>(null)
   const glareRef = React.useRef<HTMLDivElement>(null)
   const letterRefs = React.useRef<(SVGGElement | null)[]>([])
   const shadowRefs = React.useRef<(SVGGElement | null)[]>([])
   const dotRef = React.useRef<SVGRectElement>(null)
   const dotShadowRef = React.useRef<SVGRectElement>(null)
-  const barRefs = React.useRef<(SVGRectElement | null)[]>([])
-  const phaseRef = React.useRef<HTMLSpanElement>(null)
-  const countRef = React.useRef<HTMLSpanElement>(null)
 
   const [spray, setSpray] = React.useState(0)
   const [holding, setHolding] = React.useState(false)
 
   const layout = React.useMemo(() => layoutWord(word), [word])
   const paths = React.useMemo(() => layout.glyphs.map((g) => glyphPath(g.ch)), [layout])
-  const bars = React.useMemo(() => barcode(code || word + "-" + seed, L.bar[2]), [code, word, seed, L.bar])
   const splatCount = splats ?? (variant === "paper" ? 5 : 0)
   const marks = React.useMemo(() => makeSplats(seed + spray, splatCount, variant), [seed, spray, splatCount, variant])
 
   // Everything the frame loop reads, kept current without restarting it.
-  const live = React.useRef({ rhythm, phases, breathe, tilt, onBreath, n: layout.glyphs.length, dot, bars: bars.length, pal })
-  live.current = { rhythm, phases, breathe, tilt, onBreath, n: layout.glyphs.length, dot, bars: bars.length, pal }
+  const live = React.useRef({ rhythm, breathe, tilt, onBreath, n: layout.glyphs.length, dot })
+  live.current = { rhythm, breathe, tilt, onBreath, n: layout.glyphs.length, dot }
 
   const input = React.useRef({
     holding: false,
@@ -991,8 +986,6 @@ export default function EngravedTicket({
     let value = 0
     let cycle = 0
     let count = 0
-    let lit = -1
-    let label = ""
     let vx = 0
     let vy = 0
     let written = -1
@@ -1015,7 +1008,6 @@ export default function EngravedTicket({
 
     const completed = () => {
       count++
-      if (countRef.current) countRef.current.textContent = "Nº " + String(count).padStart(3, "0")
       const cb = live.current.onBreath
       if (cb) cb(count)
     }
@@ -1026,19 +1018,13 @@ export default function EngravedTicket({
       last = now
       const cfg = live.current
       const inp = input.current
-      let phase = 3
-      let left = 0
 
       if (inp.holding && !manual) manual = true
       if (manual) {
         if (inp.holding) {
           value = Math.min(1, value + dt / Math.max(0.5, cfg.rhythm[0]))
-          phase = value >= 1 ? 1 : 0
-          left = (1 - value) * cfg.rhythm[0]
         } else {
           value = Math.max(0, value - dt / Math.max(0.5, cfg.rhythm[2]))
-          phase = 2
-          left = value * cfg.rhythm[2]
           if (value <= 0) {
             manual = false
             t0 = now
@@ -1053,8 +1039,6 @@ export default function EngravedTicket({
           completed()
         }
         value = b.value
-        phase = b.phase
-        left = b.left
       } else {
         value = 0
         t0 = now
@@ -1078,23 +1062,6 @@ export default function EngravedTicket({
         const dy = String(100 - 100 * dotScale - DOT_GAP - DOT)
         if (dotRef.current) dotRef.current.setAttribute("y", dy)
         if (dotShadowRef.current) dotShadowRef.current.setAttribute("y", dy)
-        // The barcode doubles as the breath meter.
-        const on = Math.round(shown * cfg.bars)
-        if (on !== lit) {
-          lit = on
-          for (let i = 0; i < barRefs.current.length; i++) {
-            const bar = barRefs.current[i]
-            if (bar) bar.setAttribute("fill", i < on ? cfg.pal.accent : "currentColor")
-          }
-        }
-      }
-      const text =
-        !manual && (!cfg.breathe || reduced)
-          ? "Hold to breathe"
-          : cfg.phases[phase] + " · " + Math.max(1, Math.ceil(left - 1e-3))
-      if (text !== label && phaseRef.current) {
-        label = text
-        phaseRef.current.textContent = text
       }
 
       // Tilt, parallax and glare ease toward the pointer.
@@ -1117,6 +1084,15 @@ export default function EngravedTicket({
         typeEl.style.setProperty("--et-mx", (vx * 4).toFixed(3))
         typeEl.style.setProperty("--et-my", (vy * 3).toFixed(3))
         typeEl.style.transform = "translate3d(" + (vx * 3 * unit).toFixed(2) + "px," + (vy * 2 * unit).toFixed(2) + "px,0)"
+      }
+      const brand = brandRef.current
+      if (brand) {
+        brand.style.transform =
+          "perspective(260px) rotateX(" +
+          ((shown - 0.5) * -12 - vy * 4).toFixed(2) +
+          "deg) rotateY(" +
+          (vx * 7).toFixed(2) +
+          "deg)"
       }
       const glare = glareRef.current
       if (glare) {
@@ -1362,37 +1338,23 @@ export default function EngravedTicket({
             </div>
 
             <div
-              className="absolute"
-              style={{ left: px(L.bar[0]), top: py(L.bar[1]), width: px(L.bar[2]) }}
+              ref={brandRef}
+              aria-label="AI Agentathon"
+              className="absolute whitespace-nowrap text-center"
+              style={{
+                color: "#ffffff",
+                left: px(360),
+                top: py(42),
+                width: px(480),
+                fontFamily: "'BBH Bartle', " + FONT,
+                fontSize: cq(15.5),
+                lineHeight: 1.1,
+                letterSpacing: "0.1em",
+                transformOrigin: "center",
+                willChange: "transform",
+              }}
             >
-              <svg
-                aria-hidden="true"
-                viewBox={"0 0 " + L.bar[2] + " " + L.bar[3]}
-                preserveAspectRatio="none"
-                className="block"
-                style={{ width: "100%", height: "auto", aspectRatio: L.bar[2] + " / " + L.bar[3], maxWidth: "none" }}
-              >
-                {bars.map((b, i) => (
-                  <rect
-                    key={i}
-                    ref={(el) => { barRefs.current[i] = el }}
-                    x={b.x}
-                    y={0}
-                    width={b.w}
-                    height={L.bar[3]}
-                    fill="currentColor"
-                  />
-                ))}
-              </svg>
-              <div
-                className="flex justify-between"
-                style={{ ...small, fontSize: cq(5.6), marginTop: cq(3), letterSpacing: "0.12em" }}
-              >
-                <span ref={phaseRef} aria-live="off">
-                  {phases[0]}
-                </span>
-                <span ref={countRef}>{"Nº 000"}</span>
-              </div>
+              AI AGENTATHON
             </div>
 
             <div
@@ -1434,12 +1396,14 @@ export default function EngravedTicket({
                 ...small,
                 whiteSpace: "normal",
                 left: px(L.body[0]),
-                top: py(L.body[1]),
+                top: py(344),
                 width: px(L.body[2]),
-                fontSize: cq(7),
-                fontWeight: 600,
+                fontFamily: "'Outfit', " + FONT,
+                fontSize: cq(18),
+                fontWeight: 800,
+                letterSpacing: "0.08em",
                 lineHeight: 1.22,
-                textAlign: "justify",
+                textAlign: "center",
                 textAlignLast: "center",
               }}
             >
