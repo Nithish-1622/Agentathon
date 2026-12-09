@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { FilmReel, type ReelItem } from '../ui/film-reel';
+import { CrewCarousel, type CrewCarouselItem } from '../ui/crew-carousel';
 import ReadingMorphCard from '../ui/reading-morph-card';
 
 const CREW_PHOTOS = [
@@ -37,7 +37,7 @@ const CREW_NAMES = [
   'Kamalesh Kumar',
 ] as const;
 
-const CREW_REEL_ITEMS: ReelItem[] = CREW_NAMES.map((name, idx) => ({
+const CREW_REEL_ITEMS: CrewCarouselItem[] = CREW_NAMES.map((name, idx) => ({
   src: CREW_PHOTOS[idx % CREW_PHOTOS.length],
   alt: name,
   title: name,
@@ -47,19 +47,19 @@ const CREW_CONTACTS = [
   {
     name: 'Deepak',
     email: 'deepak@sece.ac.in',
-    contact: '+91 90000 00001',
+    contact: '+91 93611 37378',
     photo: CREW_PHOTOS[11],
   },
   {
     name: 'Jeyanth J',
     email: 'jeyanth.j@sece.ac.in',
-    contact: '+91 90000 00002',
+    contact: '+91 96266 93000',
     photo: CREW_PHOTOS[12],
   },
   {
     name: 'Kamalesh Kumar',
     email: 'kamalesh@sece.ac.in',
-    contact: '+91 90000 00003',
+    contact: '+91 63835 25774',
     photo: CREW_PHOTOS[13],
   },
 ] as const;
@@ -70,7 +70,7 @@ export const ContactSection: React.FC = () => {
       id="contact"
       className="crew-section relative isolate scroll-mt-20 overflow-hidden border-t border-black/15 py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="w-full px-5 sm:px-8">
         {/* Heading in BBH Bartle */}
         <h2
           className="crew-heading text-left text-[clamp(32px,5.2vw,68px)] uppercase leading-[0.94] tracking-tight"
@@ -86,9 +86,9 @@ export const ContactSection: React.FC = () => {
         </h2>
       </div>
 
-      {/* Automatic 35mm Film Reel Photo Carousel + Synchronous Fade Name */}
-      <div className="mt-20 w-full sm:mt-24">
-        <FilmReel items={CREW_REEL_ITEMS} drift={56} bend={1} showCounter={false} />
+      {/* Hall of Famer Crew Carousel */}
+      <div className="mt-14 w-full sm:mt-16">
+        <CrewCarousel items={CREW_REEL_ITEMS} speed={46} />
       </div>
 
       {/* For further communication + Email */}

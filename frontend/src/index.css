@@ -770,6 +770,14 @@ h1, h1 * {
   color: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.2) !important;
 }
+.theme-light .crew-section .crew-carousel-btn {
+  background-color: #161b24 !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+.theme-light .crew-section .crew-carousel-name {
+  color: #ffffff !important;
+}
 
 .theme-light .crew-marquee-card {
   border-color: rgba(6, 10, 14, 0.14);
