@@ -33,7 +33,7 @@ function buildTestSubmissionApp(overrides = {}) {
       currency: 'INR',
       payment_gateway_url: 'https://www.theticket9.com/',
       min_team_size: 3,
-      max_team_size: 4,
+      max_team_size: 5,
       registration_deadline: '2027-01-11T23:59:59+05:30',
       is_registration_open: true,
       optional_fields: {},

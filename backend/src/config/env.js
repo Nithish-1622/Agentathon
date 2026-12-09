@@ -37,8 +37,8 @@ const envSchema = z.object({
   REGISTRATION_FEE: z.coerce.number().nonnegative().default(400),
   REGISTRATION_CURRENCY: z.string().min(3).max(10).default('INR'),
 
-  MIN_TEAM_SIZE: z.coerce.number().int().min(1).default(1),
-  MAX_TEAM_SIZE: z.coerce.number().int().min(1).default(4),
+  MIN_TEAM_SIZE: z.coerce.number().int().min(1).default(3),
+  MAX_TEAM_SIZE: z.coerce.number().int().min(1).default(5),
   REGISTRATION_DEADLINE: z.string().default('2027-01-11T23:59:59+05:30'),
 
   EMAIL_MAX_RETRIES: z.coerce.number().int().min(1).max(10).default(3),

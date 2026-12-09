@@ -18,7 +18,7 @@ import { SubmissionSuccess } from './SubmissionSuccess';
 
 const DRAFT_STORAGE_KEY = 'agentathon_submission_draft';
 
-function createInitialDraft(minTeamSize = 1): SubmissionDraft {
+function createInitialDraft(minTeamSize = 3): SubmissionDraft {
   const initialAdditionalCount = Math.max(0, minTeamSize - 1);
   return {
     teamName: '',
@@ -71,9 +71,9 @@ export const SubmissionPage: React.FC = () => {
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const [step, setStep] = useState<1 | 2>(1);
-  const [draft, setDraft] = useState<SubmissionDraft>(() => loadSessionDraft(1));
+  const [draft, setDraft] = useState<SubmissionDraft>(() => loadSessionDraft(3));
   const [paymentScreenshots, setPaymentScreenshots] = useState<Array<File | null>>(() =>
-    Array.from({ length: 1 + loadSessionDraft(1).teamMembers.length }, () => null)
+    Array.from({ length: 1 + loadSessionDraft(3).teamMembers.length }, () => null)
   );
   const [projectPpt, setProjectPpt] = useState<File | null>(null);
 

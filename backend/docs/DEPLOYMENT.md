@@ -12,6 +12,7 @@
    - `backend/supabase/migrations/006_add_team_head_department.sql`
    - `backend/supabase/migrations/007_member_payment_screenshots.sql`
    - `backend/supabase/migrations/008_evaluation_and_announcement_emails.sql`
+   - `backend/supabase/migrations/009_update_team_size_3_to_5.sql`
 3. Seed initial event configuration and problem statements:
    - `backend/supabase/seed.sql`
 4. Verify in Supabase Storage that `payment-screenshots` and `project-presentations` exist and both are marked **Private** (`public = false`).
