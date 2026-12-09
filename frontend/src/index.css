@@ -717,6 +717,43 @@ h1, h1 * {
   display: none !important;
 }
 
+.crew-section {
+  background-color: #dcae26;
+  color: #060a0e;
+}
+.crew-section .crew-heading {
+  color: #060a0e;
+}
+.crew-section .crew-heading-accent {
+  color: #ffffff;
+}
+.crew-section .crew-comm-label {
+  color: rgba(6, 10, 14, 0.78);
+}
+.crew-section .crew-email-link {
+  color: #060a0e;
+  border-color: rgba(6, 10, 14, 0.25);
+}
+
+.theme-light .crew-section {
+  background-color: #060a0e !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+.theme-light .crew-section .crew-heading {
+  color: #ffffff !important;
+}
+.theme-light .crew-section .crew-heading-accent {
+  color: #dcae26 !important;
+}
+.theme-light .crew-section .crew-comm-label {
+  color: #f3d266 !important;
+}
+.theme-light .crew-section .crew-email-link {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
 .theme-light .crew-marquee-card {
   border-color: rgba(6, 10, 14, 0.14);
   background: rgba(6, 10, 14, 0.025);

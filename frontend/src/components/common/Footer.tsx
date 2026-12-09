@@ -56,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
               </p>
             </div>
             <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-xs">
-              Build original AI agents for real-world challenges. Round 1 is free for all; Round 2 finalist registration is ₹400.
+              Build original AI agents for real-world challenges in a single-round on-campus hackathon (₹400 team registration).
             </p>
           </div>
 
@@ -117,7 +117,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
             <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-3">Event Details</h4>
             <ul className="space-y-1.5 text-sm text-slate-300 font-medium">
               <li>Final event: 28 January 2027</li>
-              <li>Time: 9:30 AM–5:00 PM</li>
+              <li>Time: 9:00 AM–4:30 PM</li>
               <li>
                 Venue:{' '}
                 <a
@@ -126,11 +126,11 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                   rel="noopener noreferrer"
                   className="text-gold-300 hover:text-gold-200 hover:underline transition-colors"
                 >
-                  Collab Space
+                  Collab Space, AI Block
                 </a>
               </li>
-              <li>Round 1 deadline: 11 January 2027</li>
-              <li>Round 2: 30 finalist teams</li>
+              <li>Registration &amp; Ideation ends: 18 January 2027</li>
+              <li>Format: Single-round finale</li>
             </ul>
           </div>
 
