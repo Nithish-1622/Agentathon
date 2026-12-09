@@ -6,7 +6,7 @@ const HACKATHON_STEPS = [
   'Forge a team',
   'Choose a challenge',
   'Register',
-  'Build and Commit Code',
+  'Build & Commit',
   'Submit before deadline',
 ] as const;
 

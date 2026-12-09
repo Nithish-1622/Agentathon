@@ -662,6 +662,9 @@ h1, h1 * {
   color-scheme: light;
 }
 
+.theme-light [class*="bg-[#050505]"]:not(#timeline):not(#timeline *),
+.theme-light [class*="bg-[#0e0b0b]"]:not(#timeline):not(#timeline *),
+.theme-light [class*="bg-black/"]:not(#timeline):not(#timeline *),
 .theme-light [class*="bg-[#060a0e]"]:not(#timeline):not(#timeline *),
 .theme-light [class*="bg-[#0a0a0b]"]:not(#timeline):not(#timeline *),
 .theme-light [class*="bg-[#0b1118]"]:not(#timeline):not(#timeline *),
@@ -699,6 +702,11 @@ h1, h1 * {
   color: #18212b !important;
 }
 
+.theme-light .pass-ticket .text-white,
+.theme-light .prize-podium-card .text-white {
+  color: #ffffff !important;
+}
+
 .theme-light [class*="text-gold-100"]:not(#timeline):not(#timeline *),
 .theme-light [class*="text-gold-200"]:not(#timeline):not(#timeline *),
 .theme-light [class*="text-gold-300"]:not(#timeline):not(#timeline *),
@@ -710,6 +718,15 @@ h1, h1 * {
 .theme-light [class*="border-white/"]:not(#timeline):not(#timeline *),
 .theme-light [class*="border-slate-800"]:not(#timeline):not(#timeline *) {
   border-color: rgba(6, 10, 14, 0.16) !important;
+}
+
+.theme-light #pass > [aria-hidden="true"] {
+  display: none !important;
+}
+
+.theme-light .prize-confetti--white {
+  background: #18212b !important;
+  box-shadow: 0 0 10px rgba(24, 33, 43, 0.35) !important;
 }
 
 .theme-light #testimonials .bg-gradient-to-r,
@@ -752,6 +769,14 @@ h1, h1 * {
 .theme-light .crew-section .crew-email-link {
   color: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.2) !important;
+}
+.theme-light .crew-section .crew-carousel-btn {
+  background-color: #161b24 !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+.theme-light .crew-section .crew-carousel-name {
+  color: #ffffff !important;
 }
 
 .theme-light .crew-marquee-card {

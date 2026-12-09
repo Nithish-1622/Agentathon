@@ -26,8 +26,8 @@ const steps = [
   },
   {
     icon: ExternalLink,
-    title: 'Redirect to Payment Portal (Round 2 — ₹400)',
-    body: 'Shortlisted Round 2 finalists follow the payment link in Team Portal to complete the ₹400 registration.',
+    title: 'Redirect to Payment Portal (Round 2: ₹400 per person)',
+    body: 'Shortlisted Round 2 finalists follow the payment link in Team Portal to complete the ₹400 per person registration.',
   },
   {
     icon: ShieldCheck,

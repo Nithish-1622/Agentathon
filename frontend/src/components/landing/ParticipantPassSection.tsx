@@ -57,7 +57,7 @@ export const ParticipantPassSection = () => {
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <p className="mb-4 font-mono text-[0.65rem] font-bold uppercase tracking-[0.28em] text-gold-500">
-            — AI AGENTATHON 2027 · PARTICIPANT PASS —
+            AI AGENTATHON 2027 · PARTICIPANT PASS
           </p>
           <h2
             className="text-3xl font-normal uppercase leading-tight tracking-[0.03em] text-white sm:text-5xl"
@@ -150,7 +150,7 @@ export const ParticipantPassSection = () => {
                 }
                 notes={'TEAM PASS\n2027'}
                 width="100%"
-                className="mx-auto"
+                className="mx-auto pass-ticket"
               />
             </div>
           </div>
