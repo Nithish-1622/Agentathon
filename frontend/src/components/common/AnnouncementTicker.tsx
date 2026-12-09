@@ -34,7 +34,7 @@ export const AnnouncementTicker: React.FC = () => {
         <span className="text-white font-semibold">
           Team registration requires{' '}
           <span className="mx-1 inline-flex items-center bg-[#060a0e] px-2.5 py-0.5 text-xs font-black tracking-wide text-white ring-1 ring-white">
-            ₹400
+            ₹400 per person
           </span>{' '}
           registration fee
         </span>

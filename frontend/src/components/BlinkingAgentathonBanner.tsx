@@ -47,7 +47,7 @@ export const BlinkingAgentathonBanner: React.FC = () => {
         style={{ fontFamily: "'DM Sans', sans-serif" }}
       >
         Built for Thiran 2027 at Sri Eshwar College of Engineering, AI Agentathon challenges student
-        builders to engineer autonomous, tool-using AI agents — systems that reason across
+        builders to engineer autonomous, tool-using AI agents: systems that reason across
         multi-step workflows, coordinate memory and APIs, and ship verifiable software
         prototypes for real-world impact.
       </p>

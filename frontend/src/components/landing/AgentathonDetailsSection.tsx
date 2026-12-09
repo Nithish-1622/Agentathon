@@ -4,6 +4,7 @@ import ReadingMorphCard from '../ui/reading-morph-card';
 import BlinkingAgentathonBanner from '../BlinkingAgentathonBanner';
 // import { TravelCard } from '../ui/card-7';
 import { HackathonStepsCarousel } from './HackathonStepsCarousel';
+import { ParticleTextEffect, TEAM_PARTICLE_ITEMS } from '../ui/particle-text-effect';
 import { PrizePodiumCards } from '../ui/prize-podium-cards';
 import '../ui/prize-podium-cards.css';
 import { TiltedGridHero, type TiltedGridImage } from '../ui/tilted-grid-hero';
@@ -18,32 +19,32 @@ const sponsorPlaceholderImages: TiltedGridImage[] = Array.from({ length: 8 }, (_
 const teamFormationRules: React.ReactNode[] = [
   <>
     Every team must have <span className="font-semibold text-gold-300">3 to 5 members</span>. Solo entries and
-    teams of more than five are not accepted.
+    teams of more than five are not encouraged.
   </>,
   <>
     Teams may include students from{' '}
     <span className="font-semibold text-gold-300">different departments and academic years</span>. Each
-    participant may join <span className="font-semibold text-gold-300">one team only</span>.
+    participant must join <span className="font-semibold text-gold-300">one team only</span>.
   </>,
   <>
-    Nominate <span className="font-semibold text-gold-300">one team lead</span> as the organisers’ point of
-    contact for all official communication.
+    Nominate <span className="font-semibold text-gold-300">one team lead</span> as the Single Point Of Contact (SPOC) for all official communication.
+
   </>,
 ];
 
 const agenticGuidelines: React.ReactNode[] = [
   <>
-    <span className="font-semibold text-gold-300">Minimum 7 AI Agents:</span> Architectures must
-    orchestrate at least 7 distinct, autonomous agents collaborating with clear roles and handoffs.
+    <span className="font-semibold text-gold-300">Atleast 10 Agents:</span> Architectures must
+    orchestrate at least 10 distinct, autonomous agents collaborating with clear roles and handoffs.
   </>,
   <>
-    <span className="font-semibold text-gold-300">External APIs &amp; Open Tools:</span> Any external
-    APIs, LLM providers, open-source agent frameworks, MCP servers, and vector stores may be used
-    with proper attribution.
+    <span className="font-semibold text-gold-300">External APIs &amp; Open Tools:</span> All API keys,
+
+    LLM providers, open-source agent frameworks, MCP servers, and vector stores may be used with proper attribution. However, if any problem statement specifies required API keys, those must be used.
   </>,
   <>
     <span className="font-semibold text-gold-300">Verifiable Tool Execution:</span> Agents must
-    perform real reasoning, memory coordination, and live tool calls — no hardcoded or mocked
+    perform real reasoning, memory coordination, and live tool calls, with no hardcoded or mocked
     outputs.
   </>,
   <>
@@ -177,7 +178,7 @@ export const AgentathonDetailsSection: React.FC = () => {
             {
               eyebrow: 'ENTRY FEE',
               value: '₹400',
-              badge: 'PER TEAM',
+              badge: 'PER PERSON',
               sub: 'VIA TICKET9 PORTAL',
               detailTitle: 'REGISTRATION FLOW',
               details: [
@@ -202,7 +203,7 @@ export const AgentathonDetailsSection: React.FC = () => {
               eyebrow: 'TEAM SIZE',
               value: '3–5',
               badge: 'MEMBERS',
-              sub: 'INTERDISCIPLINARY OK',
+              sub: 'INTERDISCIPLINARY ENCOURAGED',
               detailTitle: 'TEAM RULES',
               details: [
                 ['Composition', 'Cross-dept & cross-year'],
@@ -282,7 +283,7 @@ export const AgentathonDetailsSection: React.FC = () => {
             height="490px"
             title="Yet to be revealed"
             author="AI Agentathon 2027"
-            synopsis="Yet to be revealed — Problem statements will be unveiled on release day."
+            synopsis="Yet to be revealed. Problem statements will be unveiled on release day."
             hideActionButton
             minimalScrim
             scenes={[{ src: '/images/locked-ps-gold.svg', alt: 'Yet to be revealed' }]}
@@ -428,6 +429,9 @@ export const AgentathonDetailsSection: React.FC = () => {
                 </li>
               ))}
             </ul>
+            <div className="relative mt-6 h-[220px] w-full overflow-hidden sm:h-[250px]">
+              <ParticleTextEffect items={TEAM_PARTICLE_ITEMS} contained />
+            </div>
           </div>
 
           {/* Right: Guidelines (out in the open, same font size as Team Formation Rules) */}
@@ -464,10 +468,10 @@ export const AgentathonDetailsSection: React.FC = () => {
     {/* 5. Prize Pool */}
     <section
       id="prizes"
-      className="relative isolate scroll-mt-24 overflow-hidden border-t border-white/10 px-5 py-20 sm:px-8"
+      className="relative isolate scroll-mt-24 overflow-hidden border-t border-white/10 bg-[#060a0e] px-5 py-20 text-white sm:px-8"
       style={{
-        backgroundColor: activePrizeDiffusion ? activePrizeDiffusion.bg : '#060a0e',
-        color: activePrizeDiffusion ? activePrizeDiffusion.fg : '#ffffff',
+        backgroundColor: activePrizeDiffusion?.bg,
+        color: activePrizeDiffusion?.fg,
         transition: 'background-color 1400ms ease-in-out, color 1400ms ease-in-out',
       }}
     >
@@ -525,14 +529,14 @@ export const AgentathonDetailsSection: React.FC = () => {
           className="mt-12 text-2xl font-extrabold uppercase tracking-wide sm:text-3xl"
           style={{ fontFamily: "'Outfit', sans-serif" }}
         >
-          35,000 RS PRIZE POOL
+          ₹35,000 PRIZE POOL
         </p>
 
         <p
           className="mt-4 text-sm leading-6 opacity-85 sm:text-base"
           style={{ fontFamily: "'DM Sans', sans-serif" }}
         >
-          Single-round on-campus hackathon — teams complete a <strong className="bg-gold-400 px-2 py-0.5 text-[#060a0e]">₹400</strong> registration fee via Ticket9.
+          Single-round on-campus hackathon where participants complete a <strong className="bg-gold-400 px-2 py-0.5 text-[#060a0e]">₹400 per person</strong> registration fee via Ticket9.
         </p>
 
         {/* Three Full-Fledged Dimensional Glossy Gold Cards: SPECIAL / AWARDS / SOON */}

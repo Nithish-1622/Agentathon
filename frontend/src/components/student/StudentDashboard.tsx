@@ -237,10 +237,10 @@ export const StudentDashboard: React.FC = () => {
                   Round 2 Finalist Step
                 </span>
                 <h3 className="mt-2 text-xl font-bold text-white sm:text-2xl">
-                  Ticket9 Payment (₹400) &amp; Final Confirmation
+                  Ticket9 Payment (₹400 per person) &amp; Final Confirmation
                 </h3>
                 <p className="mt-1 text-sm text-neutral-300">
-                  After completing your Round 1 submission, shortlisted Round 2 finalists pay ₹400 on Ticket9,
+                  After completing your Round 1 submission, shortlisted Round 2 finalists pay ₹400 per person on Ticket9,
                   upload the payment proof screenshot below, and unlock the official WhatsApp group link.
                 </p>
               </div>

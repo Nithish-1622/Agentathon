@@ -9,9 +9,9 @@ export interface PrizeCardItem {
 }
 
 const DEFAULT_PRIZES: PrizeCardItem[] = [
-  { rank: 2, prize: '₹10K', place: 'Second Prize', badge: '2' },
-  { rank: 1, prize: '₹20K', place: 'First Prize', badge: '1' },
-  { rank: 3, prize: '₹5K', place: 'Third Prize', badge: '3' },
+  { rank: 2, prize: '₹10,000', place: 'Second Prize', badge: '2' },
+  { rank: 1, prize: '₹20,000', place: 'First Prize', badge: '1' },
+  { rank: 3, prize: '₹5,000', place: 'Third Prize', badge: '3' },
 ];
 
 const CARD_THEMES: Record<
@@ -222,7 +222,7 @@ export const PrizePodiumCards: React.FC<PrizePodiumCardsProps> = ({
 
             <div
               className={cn(
-                'relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] p-6 text-left shadow-[0_20px_45px_rgba(0,0,0,0.6)] ring-1 ring-white/25 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3 group-hover:scale-[1.03] group-hover:ring-white/60',
+                'prize-podium-card relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] p-6 text-left shadow-[0_20px_45px_rgba(0,0,0,0.6)] ring-1 ring-white/25 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3 group-hover:scale-[1.03] group-hover:ring-white/60',
                 theme.heightClass,
               )}
               style={{ background: theme.bgGradient }}
@@ -233,8 +233,8 @@ export const PrizePodiumCards: React.FC<PrizePodiumCardsProps> = ({
                 aria-hidden="true"
               />
 
-              {/* Top-left: Cash Prize */}
-              <div className="relative z-10">
+              {/* Top-center: Cash Prize */}
+              <div className="relative z-10 text-center">
                 <p
                   className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/85"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
@@ -242,7 +242,7 @@ export const PrizePodiumCards: React.FC<PrizePodiumCardsProps> = ({
                   Cash Prize
                 </p>
                 <p
-                  className="mt-1 text-5xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.25)] sm:text-6xl"
+                  className="mt-1 text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.25)] sm:text-[2.65rem]"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
                 >
                   {item.prize}

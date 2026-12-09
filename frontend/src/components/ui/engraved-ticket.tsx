@@ -1340,8 +1340,9 @@ export default function EngravedTicket({
             <div
               ref={brandRef}
               aria-label="AI Agentathon"
-              className="absolute whitespace-nowrap text-center text-white"
+              className="absolute whitespace-nowrap text-center"
               style={{
+                color: "#ffffff",
                 left: px(360),
                 top: py(42),
                 width: px(480),

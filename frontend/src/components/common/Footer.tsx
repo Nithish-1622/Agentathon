@@ -56,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
               </p>
             </div>
             <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-xs">
-              Build original AI agents for real-world challenges in a single-round on-campus hackathon (₹400 team registration).
+              Build original AI agents for real-world challenges in a single-round on-campus hackathon (₹400 per person registration).
             </p>
           </div>
 
@@ -265,7 +265,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                 />
               </a>
               <p className="max-w-sm text-sm leading-6 text-neutral-400">
-                An international-level inter-college techno-cultural-sports fest hosted by Sri Eshwar College of Engineering, Coimbatore — three days of hackathons, workshops, contests and celebrity shows.
+                An international-level inter-college techno-cultural-sports fest hosted by Sri Eshwar College of Engineering, Coimbatore, featuring three days of hackathons, workshops, contests and celebrity shows.
               </p>
               <p className="text-sm font-semibold text-white">
                 Jan 28, 29 &amp; 30, 2027 <span className="text-gold-400">·</span> Coimbatore, Tamil Nadu

@@ -93,7 +93,7 @@ export const ContactSection: React.FC = () => {
 
       {/* For further communication + Email */}
       <div className="mx-auto mt-14 max-w-6xl px-5 sm:px-8" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-        <p className="crew-comm-label text-[11px] font-bold uppercase tracking-[0.22em]">
+        <p className="crew-comm-label text-lg font-bold uppercase tracking-[0.16em] sm:text-2xl">
           For further communication:
         </p>
         <a
@@ -101,7 +101,7 @@ export const ContactSection: React.FC = () => {
           className="crew-email-link group mt-3 flex items-center justify-between gap-4 border-b pb-6 transition-colors"
         >
           <span
-            className="truncate text-xl font-bold tracking-tight transition-opacity group-hover:opacity-80 sm:text-3xl"
+            className="truncate text-lg font-bold tracking-tight transition-opacity group-hover:opacity-80 sm:text-2xl"
             style={{ fontFamily: "'Outfit', sans-serif" }}
           >
             ai.agentathon@gmail.com
@@ -122,7 +122,6 @@ export const ContactSection: React.FC = () => {
               hideActionButton
               scenes={[{ src: person.photo, alt: person.name }]}
               stats={[
-                { value: person.email, label: 'Email' },
                 { value: person.contact, label: 'Contact' },
               ]}
             />

@@ -22,7 +22,7 @@ const faqItems: FAQItem[] = [
     id: 'q2',
     question: 'How many people can be on a team?',
     answer:
-      'Each team must have 3 to 5 members. Interdisciplinary teams across departments and academic years are welcome. Each person may join one team only, and each team must nominate a lead.',
+      'Each team must have 3 to 5 members. Interdisciplinary teams across departments and academic years are welcome. Each participant must join one team only, and each team must nominate a lead.',
   },
   {
     id: 'q3',
@@ -44,9 +44,9 @@ const faqItems: FAQItem[] = [
   },
   {
     id: 'q6',
-    question: 'What is the team entry fee?',
+    question: 'What is the entry fee?',
     answer:
-      'Teams complete a ₹400 registration via Ticket9 and upload their payment proof screenshot in the Team Portal to unlock the official WhatsApp group.',
+      'Participants complete a ₹400 per person registration via Ticket9 and upload their payment proof screenshot in the Team Portal to unlock the official WhatsApp group.',
   },
   {
     id: 'q7',
@@ -64,7 +64,7 @@ const faqItems: FAQItem[] = [
     id: 'q9',
     question: 'How do we unlock the official WhatsApp group?',
     answer:
-      'After teams complete the ₹400 Ticket9 registration and submit their payment proof screenshot in Team Portal, the official WhatsApp group join link unlocks immediately.',
+      'After teams complete the ₹400 per person Ticket9 registration and submit their payment proof screenshot in Team Portal, the official WhatsApp group join link unlocks immediately.',
   },
 ];
 
