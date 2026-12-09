@@ -7,6 +7,7 @@ import { HeroSection } from './components/landing/HeroSection';
 import { AgentathonDetailsSection } from './components/landing/AgentathonDetailsSection';
 import { FAQSection } from './components/landing/FAQSection';
 import { ContactSection } from './components/landing/ContactSection';
+import { Agentathon2026VideoSection } from './components/landing/Agentathon2026VideoSection';
 import { ParticipantPassSection } from './components/landing/ParticipantPassSection';
 import { TestimonialsSection } from './components/ui/testimonials-with-marquee';
 import { EdgeMechanicalSparks } from './components/ui/edge-mechanical-sparks';
@@ -242,6 +243,7 @@ const MainAppContent: React.FC = () => {
           <>
             <AgentathonDetailsSection />
             <ContactSection />
+            <Agentathon2026VideoSection />
             <ParticipantPassSection />
             <FAQSection setActiveTab={handleTabChange} />
             <TestimonialsSection
