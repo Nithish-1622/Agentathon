@@ -13,6 +13,11 @@ function mapDatabaseError(err) {
       { field: 'teamLeadEmail', message: 'This team leader email has already been used for registration' },
     ]);
   }
+  if (msg.includes('DUPLICATE_TEAM_NAME') || (code === '23505' && msg.includes('team_name'))) {
+    return new ApiError(409, 'A team with this name is already registered. Please choose another name.', [
+      { field: 'teamName', message: 'This team name is already taken. Please choose a different name.' },
+    ]);
+  }
   if (msg.includes('TERMINAL_STATUS_CONFLICT') || msg.includes('DUPLICATE_PAYMENT_DECISION')) {
     return new ApiError(409, msg.replace(/^[A-Z_]+:\s*/, ''));
   }

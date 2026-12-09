@@ -5,6 +5,8 @@ import { createPublicController } from '../src/controllers/public.controller.js'
 import { createSubmissionController } from '../src/controllers/submission.controller.js';
 import { createSubmissionService } from '../src/services/submission.service.js';
 import { createConfigService } from '../src/services/config.service.js';
+import { createTeamNameBloomService } from '../src/services/teamNameBloom.service.js';
+import { normalizeTeamName } from '../src/utils/bloomFilter.js';
 
 function pngBuffer(size = 128) {
   const buf = Buffer.alloc(size, 0x00);
@@ -22,6 +24,7 @@ function buildTestSubmissionApp(overrides = {}) {
   const state = {
     seq: 100,
     teamsByEmail: new Map(),
+    teamsByName: new Map(),
     teamsByIdempotency: new Map(),
     uploadedObjects: [],
     deletedObjects: [],
@@ -73,9 +76,26 @@ function buildTestSubmissionApp(overrides = {}) {
     async findByLeadEmail(eventId, email) {
       return state.teamsByEmail.get(`${eventId}:${email}`) || null;
     },
+    async listTeamNames(eventId) {
+      const prefix = `${eventId}:`;
+      const names = [];
+      for (const [key, rec] of state.teamsByName.entries()) {
+        if (key.startsWith(prefix)) names.push(rec.teamName);
+      }
+      return names;
+    },
+    async findByTeamName(eventId, rawTeamName) {
+      const rec = state.teamsByName.get(`${eventId}:${normalizeTeamName(rawTeamName)}`) || null;
+      return rec ? { id: rec.id, team_id: rec.teamId, team_name: rec.teamName } : null;
+    },
     async registerSubmissionTransactional(params) {
       if (overrides.failTransaction) {
         throw new Error('Simulated DB transaction failure');
+      }
+      const normName = normalizeTeamName(params.teamName);
+      if (state.teamsByName.has(`${params.eventId}:${normName}`)) {
+        const err = new Error('DUPLICATE_TEAM_NAME: Duplicate team name');
+        throw err;
       }
       if (state.teamsByEmail.has(`${params.eventId}:${params.teamLeadEmail}`)) {
         const err = new Error('DUPLICATE_EMAIL: Duplicate lead email');
@@ -94,6 +114,7 @@ function buildTestSubmissionApp(overrides = {}) {
         isIdempotentReplay: false,
       };
       state.teamsByEmail.set(`${params.eventId}:${params.teamLeadEmail}`, record);
+      state.teamsByName.set(`${params.eventId}:${normName}`, record);
       state.teamsByIdempotency.set(params.idempotencyKey, record);
       return record;
     },
@@ -136,16 +157,18 @@ function buildTestSubmissionApp(overrides = {}) {
   const worker = { triggerImmediatePoll() {} };
 
   const configSvc = createConfigService({ eventRepo, problemRepo });
+  const bloomSvc = createTeamNameBloomService({ eventRepo, teamRepo });
   const subSvc = createSubmissionService({
     eventRepo,
     problemRepo,
     teamRepo,
     storage,
     worker,
+    teamNameBloom: bloomSvc,
   });
 
   const app = createApp({
-    publicController: createPublicController({ service: configSvc }),
+    publicController: createPublicController({ service: configSvc, teamNameBloom: bloomSvc }),
     submissionController: createSubmissionController({ service: subSvc }),
   });
 
@@ -370,5 +393,44 @@ describe('Submission API integration', () => {
       3
     ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
     expect(invalidDemoRes.status).toBe(422);
+  });
+
+  it('prevents duplicate team names via Bloom filter check and submission endpoint (case/space insensitive)', async () => {
+    const { app } = buildTestSubmissionApp();
+
+    const firstRes = await attachMemberScreenshots(
+      attachValidSubmissionFields(request(app).post('/api/agentathon/register'), {
+        teamName: 'Cognitive Spark',
+        teamLeadEmail: 'spark1@example.com',
+        idempotencyKey: 'spark-key-0001',
+      }),
+      3
+    ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+    expect(firstRes.status).toBe(201);
+
+    // Public Bloom snapshot & availability endpoints
+    const bloomRes = await request(app).get('/api/agentathon/team-name/bloom');
+    expect(bloomRes.status).toBe(200);
+    expect(bloomRes.body.data.bitsBase64).toBeTruthy();
+
+    const takenCheck = await request(app).get('/api/agentathon/team-name/check?name=  cognitive   SPARK ');
+    expect(takenCheck.status).toBe(200);
+    expect(takenCheck.body.data.available).toBe(false);
+
+    const freeCheck = await request(app).get('/api/agentathon/team-name/check?name=Brand+New+Agents');
+    expect(freeCheck.status).toBe(200);
+    expect(freeCheck.body.data.available).toBe(true);
+
+    // Registering with same team name (different casing/spacing and email) -> 409
+    const dupNameRes = await attachMemberScreenshots(
+      attachValidSubmissionFields(request(app).post('/api/agentathon/register'), {
+        teamName: '  cognitive   SPARK ',
+        teamLeadEmail: 'spark2@example.com',
+        idempotencyKey: 'spark-key-0002',
+      }),
+      3
+    ).attach('projectPpt', pdfBuffer(), { filename: 'deck.pdf', contentType: 'application/pdf' });
+    expect(dupNameRes.status).toBe(409);
+    expect(dupNameRes.body.errors.some((e) => e.field === 'teamName')).toBe(true);
   });
 });

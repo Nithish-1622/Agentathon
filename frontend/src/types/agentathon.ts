@@ -244,3 +244,17 @@ export interface PublicAnnouncementResponse {
   subject: string;
   recipients: PublicAnnouncementRecipient[];
 }
+
+export interface TeamNameBloomSnapshot {
+  bitCount: number;
+  hashCount: number;
+  bitsBase64: string;
+  itemCount: number;
+  refreshedAt: string;
+}
+
+export interface TeamNameCheckResult {
+  available: boolean;
+  normalizedName: string;
+  checkedVia: 'validation' | 'bloom_filter' | 'database_confirmed' | 'bloom_false_positive_cleared';
+}

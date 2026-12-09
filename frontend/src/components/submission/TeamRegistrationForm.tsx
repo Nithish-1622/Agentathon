@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Info } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Info, Loader2 } from 'lucide-react';
 import type { EventConfig, SubmissionDraft } from '../../types/agentathon';
 import { TeamMemberFields } from './TeamMemberFields';
 import { PaymentSection } from './PaymentSection';
@@ -8,6 +8,7 @@ interface TeamRegistrationFormProps {
   config: EventConfig;
   draft: SubmissionDraft;
   errors: Record<string, string>;
+  teamNameStatus?: 'idle' | 'checking' | 'available' | 'taken';
   onUpdateField: <K extends keyof SubmissionDraft>(field: K, value: SubmissionDraft[K]) => void;
   onProceedToPayment: () => void;
   onNext: () => void;
@@ -17,6 +18,7 @@ export const TeamRegistrationForm: React.FC<TeamRegistrationFormProps> = ({
   config,
   draft,
   errors,
+  teamNameStatus = 'idle',
   onUpdateField,
   onProceedToPayment,
   onNext,
@@ -54,11 +56,21 @@ export const TeamRegistrationForm: React.FC<TeamRegistrationFormProps> = ({
             required
             className={inputClass(errors.teamName)}
           />
-          {errors.teamName && (
+          {errors.teamName ? (
             <p role="alert" className="mt-1 text-xs text-red-400">
               {errors.teamName}
             </p>
-          )}
+          ) : teamNameStatus === 'checking' ? (
+            <p className="mt-1 flex items-center gap-1.5 text-xs text-gold-300">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+              <span>Checking team name availability...</span>
+            </p>
+          ) : teamNameStatus === 'available' ? (
+            <p className="mt-1 flex items-center gap-1.5 text-xs text-emerald-400">
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Team name is available</span>
+            </p>
+          ) : null}
         </div>
 
         <div>

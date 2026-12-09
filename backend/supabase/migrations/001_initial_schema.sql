@@ -120,6 +120,9 @@ CREATE INDEX IF NOT EXISTS idx_teams_status_payment
 CREATE INDEX IF NOT EXISTS idx_teams_team_name_lower
   ON public.teams (LOWER(team_name));
 
+CREATE UNIQUE INDEX IF NOT EXISTS uq_teams_event_team_name_norm
+  ON public.teams (event_id, LOWER(REGEXP_REPLACE(TRIM(team_name), '\s+', ' ', 'g')));
+
 CREATE INDEX IF NOT EXISTS idx_teams_college_name_lower
   ON public.teams (LOWER(college_name));
 

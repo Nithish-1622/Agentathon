@@ -47,6 +47,7 @@ DECLARE
   v_event public.events%ROWTYPE;
   v_ps_active BOOLEAN;
   v_normalized_email TEXT;
+  v_normalized_team_name TEXT;
   v_team_size INTEGER;
   v_existing_team RECORD;
   v_generated_team_id TEXT;
@@ -117,7 +118,17 @@ BEGIN
     RAISE EXCEPTION 'INVALID_PROBLEM_STATEMENT: Selected problem statement is inactive or invalid' USING ERRCODE = 'P0001';
   END IF;
 
-  -- 5. Normalize email and check duplicate registration for this event
+  -- 5. Check duplicate normalized team name for this event
+  v_normalized_team_name := LOWER(REGEXP_REPLACE(TRIM(p_team_name), '\s+', ' ', 'g'));
+  IF EXISTS (
+    SELECT 1 FROM public.teams t
+    WHERE t.event_id = p_event_id
+      AND LOWER(REGEXP_REPLACE(TRIM(t.team_name), '\s+', ' ', 'g')) = v_normalized_team_name
+  ) THEN
+    RAISE EXCEPTION 'DUPLICATE_TEAM_NAME: A team with this name is already registered' USING ERRCODE = '23505';
+  END IF;
+
+  -- 6. Normalize email and check duplicate registration for this event
   v_normalized_email := LOWER(TRIM(p_team_lead_email));
   IF EXISTS (
     SELECT 1 FROM public.teams t

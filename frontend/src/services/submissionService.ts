@@ -5,6 +5,8 @@ import type {
   ProblemStatementItem,
   SubmissionDraft,
   SubmissionResult,
+  TeamNameBloomSnapshot,
+  TeamNameCheckResult,
 } from '../types/agentathon';
 
 export const submissionService = {
@@ -18,6 +20,18 @@ export const submissionService = {
       '/problem-statements'
     );
     return res.data.data.problemStatements;
+  },
+
+  async getTeamNameBloom(): Promise<TeamNameBloomSnapshot> {
+    const res = await agentathonApi.get<ApiResponse<TeamNameBloomSnapshot>>('/team-name/bloom');
+    return res.data.data;
+  },
+
+  async checkTeamNameAvailability(name: string): Promise<TeamNameCheckResult> {
+    const res = await agentathonApi.get<ApiResponse<TeamNameCheckResult>>('/team-name/check', {
+      params: { name },
+    });
+    return res.data.data;
   },
 
   async registerTeam(params: {

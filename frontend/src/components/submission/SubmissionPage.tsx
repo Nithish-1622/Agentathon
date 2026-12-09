@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, ArrowLeft, ExternalLink, X } from 'lucide-react';
 import { submissionService } from '../../services/submissionService';
@@ -9,6 +9,7 @@ import type {
   SubmissionDraft,
   SubmissionResult,
 } from '../../types/agentathon';
+import { BloomFilter, normalizeTeamName } from '../../utils/bloomFilter';
 import { validateStep1, validateStep2 } from '../../utils/submissionValidation';
 import { PencilLoader } from '../ui/loader-1';
 import { StepIndicator } from './StepIndicator';
@@ -82,16 +83,22 @@ export const SubmissionPage: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionResult, setSubmissionResult] = useState<SubmissionResult | null>(null);
   const [paymentPopupOpen, setPaymentPopupOpen] = useState(false);
+  const [teamNameStatus, setTeamNameStatus] = useState<'idle' | 'checking' | 'available' | 'taken'>('idle');
+  const bloomFilterRef = useRef<BloomFilter | null>(null);
 
   useEffect(() => {
     let active = true;
     async function loadInitial() {
       try {
-        const [cfg, ps] = await Promise.all([
+        const [cfg, ps, bloomSnapshot] = await Promise.all([
           submissionService.getConfig(),
           submissionService.getProblemStatements(),
+          submissionService.getTeamNameBloom().catch(() => null),
         ]);
         if (!active) return;
+        if (bloomSnapshot) {
+          bloomFilterRef.current = BloomFilter.fromSerialized(bloomSnapshot);
+        }
         setConfig(cfg);
         setProblems(ps);
         setDraft((prev) => {
@@ -132,8 +139,56 @@ export const SubmissionPage: React.FC = () => {
     }
   }, [draft, submissionResult]);
 
+  useEffect(() => {
+    const normalized = normalizeTeamName(draft.teamName);
+    let active = true;
+    const handle = setTimeout(async () => {
+      if (normalized.length < 2) {
+        if (active) setTeamNameStatus('idle');
+        return;
+      }
+
+      if (bloomFilterRef.current && !bloomFilterRef.current.mightContain(normalized)) {
+        if (!active) return;
+        setTeamNameStatus('available');
+        return;
+      }
+
+      try {
+        const res = await submissionService.checkTeamNameAvailability(draft.teamName);
+        if (!active) return;
+        if (res.available) {
+          setTeamNameStatus('available');
+        } else {
+          setTeamNameStatus('taken');
+          setErrors((prev) => ({
+            ...prev,
+            teamName: 'This team name is already taken. Please choose a different name.',
+          }));
+        }
+      } catch {
+        if (active) setTeamNameStatus('idle');
+      }
+    }, 280);
+
+    return () => {
+      active = false;
+      clearTimeout(handle);
+    };
+  }, [draft.teamName, loading]);
+
   const updateField = <K extends keyof SubmissionDraft>(field: K, value: SubmissionDraft[K]) => {
     setDraft((prev) => ({ ...prev, [field]: value }));
+    if (field === 'teamName') {
+      const normalized = normalizeTeamName(String(value));
+      if (normalized.length < 2) {
+        setTeamNameStatus('idle');
+      } else if (bloomFilterRef.current && !bloomFilterRef.current.mightContain(normalized)) {
+        setTeamNameStatus('available');
+      } else {
+        setTeamNameStatus('checking');
+      }
+    }
     if (field === 'teamMembers' && Array.isArray(value)) {
       const nextCount = 1 + value.length;
       setPaymentScreenshots((prev) => resizeScreenshotsList(prev, nextCount));
@@ -158,13 +213,49 @@ export const SubmissionPage: React.FC = () => {
     });
   };
 
-  const handleProceedToPayment = () => {
+  const verifyTeamNameBeforeAdvance = async (): Promise<boolean> => {
+    const normalized = normalizeTeamName(draft.teamName);
+    if (normalized.length < 2) return true;
+
+    if (teamNameStatus === 'taken') {
+      setErrors((prev) => ({
+        ...prev,
+        teamName: 'This team name is already taken. Please choose a different name.',
+      }));
+      return false;
+    }
+
+    if (bloomFilterRef.current && !bloomFilterRef.current.mightContain(normalized)) {
+      return true;
+    }
+
+    try {
+      setTeamNameStatus('checking');
+      const res = await submissionService.checkTeamNameAvailability(draft.teamName);
+      if (!res.available) {
+        setTeamNameStatus('taken');
+        setErrors((prev) => ({
+          ...prev,
+          teamName: 'This team name is already taken. Please choose a different name.',
+        }));
+        return false;
+      }
+      setTeamNameStatus('available');
+      return true;
+    } catch {
+      return true;
+    }
+  };
+
+  const handleProceedToPayment = async () => {
     if (!config) return;
     const step1Errors = validateStep1(draft, config.minTeamSize, config.maxTeamSize);
     if (Object.keys(step1Errors).length > 0) {
       setErrors(step1Errors);
       return;
     }
+    const available = await verifyTeamNameBeforeAdvance();
+    if (!available) return;
     setErrors({});
     try {
       sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
@@ -187,13 +278,15 @@ export const SubmissionPage: React.FC = () => {
     window.open(config.paymentGatewayUrl, '_blank', 'noopener,noreferrer');
   };
 
-  const handleNextStep = () => {
+  const handleNextStep = async () => {
     if (!config) return;
     const step1Errors = validateStep1(draft, config.minTeamSize, config.maxTeamSize);
     if (Object.keys(step1Errors).length > 0) {
       setErrors(step1Errors);
       return;
     }
+    const available = await verifyTeamNameBeforeAdvance();
+    if (!available) return;
     setErrors({});
     setStep(2);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -246,6 +339,7 @@ export const SubmissionPage: React.FC = () => {
         paymentScreenshots: paymentScreenshots as File[],
         projectPpt,
       });
+      bloomFilterRef.current?.add(draft.teamName);
       setSubmissionResult(result);
       sessionStorage.removeItem(DRAFT_STORAGE_KEY);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -348,9 +442,10 @@ export const SubmissionPage: React.FC = () => {
                   config={config}
                   draft={draft}
                   errors={errors}
+                  teamNameStatus={teamNameStatus}
                   onUpdateField={updateField}
-                  onProceedToPayment={handleProceedToPayment}
-                  onNext={handleNextStep}
+                  onProceedToPayment={() => void handleProceedToPayment()}
+                  onNext={() => void handleNextStep()}
                 />
               ) : (
                 <ProjectSubmissionForm

@@ -4,6 +4,7 @@ import { problemStatementRepository } from '../repositories/problemStatement.rep
 import { teamRepository } from '../repositories/team.repository.js';
 import { storageService, BUCKET_SCREENSHOTS, BUCKET_PRESENTATIONS } from './storage.service.js';
 import { emailWorker } from '../workers/email.worker.js';
+import { teamNameBloomService } from '../services/teamNameBloom.service.js';
 import { createRegistrationSchema } from '../validators/submission.validator.js';
 import { formatZodErrors } from '../middleware/validation.middleware.js';
 import {
@@ -18,6 +19,7 @@ export function createSubmissionService({
   teamRepo = teamRepository,
   storage = storageService,
   worker = emailWorker,
+  teamNameBloom = teamNameBloomService,
 } = {}) {
   return {
     async registerTeam({ body, files }) {
@@ -110,6 +112,17 @@ export function createSubmissionService({
         ]);
       }
 
+      // 7b. Bloom-filter-accelerated duplicate team name check (zero DB hit on guaranteed miss)
+      const nameCheck = await teamNameBloom.checkAvailability(data.teamName, event.id);
+      if (!nameCheck.available) {
+        throw new ApiError(409, 'A team with this name is already registered. Please choose another name.', [
+          {
+            field: 'teamName',
+            message: 'This team name is already taken. Please choose a different name.',
+          },
+        ]);
+      }
+
       // 8. Validate active problem statement
       const problemStatement = await problemRepo.findActiveById(data.problemStatementId, event.id);
       if (!problemStatement) {
@@ -169,7 +182,10 @@ export function createSubmissionService({
           idempotencyKey: data.idempotencyKey,
         });
 
-        // 11. Trigger asynchronous email worker without blocking response
+        // 11. Record team name in Bloom filter & trigger email worker
+        if (!result.isIdempotentReplay) {
+          teamNameBloom.recordTeamName(event.id, data.teamName);
+        }
         worker.triggerImmediatePoll();
 
         return result;

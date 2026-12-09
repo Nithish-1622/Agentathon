@@ -1,5 +1,6 @@
 import { getSupabaseAdmin } from '../config/supabase.js';
 import { ApiError } from '../utils/ApiError.js';
+import { normalizeTeamName } from '../utils/bloomFilter.js';
 
 export function createTeamRepository({ getClient = getSupabaseAdmin } = {}) {
   return {
@@ -16,6 +17,51 @@ export function createTeamRepository({ getClient = getSupabaseAdmin } = {}) {
         throw new ApiError(500, 'Failed to check existing registrations');
       }
       return data;
+    },
+
+    async listTeamNames(eventId) {
+      const supabase = getClient();
+      const pageSize = 1000;
+      const names = [];
+      let from = 0;
+
+      while (true) {
+        const { data, error } = await supabase
+          .from('teams')
+          .select('team_name')
+          .eq('event_id', eventId)
+          .range(from, from + pageSize - 1);
+
+        if (error) {
+          throw new ApiError(500, 'Failed to load registered team names');
+        }
+        const batch = data || [];
+        for (const row of batch) {
+          if (row.team_name) names.push(row.team_name);
+        }
+        if (batch.length < pageSize) break;
+        from += pageSize;
+      }
+
+      return names;
+    },
+
+    async findByTeamName(eventId, rawTeamName) {
+      const normalized = normalizeTeamName(rawTeamName);
+      if (!normalized) return null;
+      const supabase = getClient();
+      const pattern = normalized.replace(/[\\%_]/g, '\\$&').replace(/\s+/g, '%');
+      const { data, error } = await supabase
+        .from('teams')
+        .select('id, team_id, team_name')
+        .eq('event_id', eventId)
+        .ilike('team_name', pattern)
+        .limit(50);
+
+      if (error) {
+        throw new ApiError(500, 'Failed to check team name availability');
+      }
+      return (data || []).find((row) => normalizeTeamName(row.team_name) === normalized) || null;
     },
 
     async findByIdempotencyKey(idempotencyKey) {
