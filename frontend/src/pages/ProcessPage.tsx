@@ -8,7 +8,7 @@ interface ProcessPageProps {
   onOpenAuthModal?: (mode: 'login' | 'register') => void;
 }
 
-export const ProcessPage: React.FC<ProcessPageProps> = ({ setActiveTab, onOpenAuthModal }) => {
+export const ProcessPage: React.FC<ProcessPageProps> = ({ setActiveTab, onOpenAuthModal: _onOpenAuthModal }) => {
   const [pageData, setPageData] = useState<any>(null);
 
   useEffect(() => {
@@ -180,14 +180,9 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ setActiveTab, onOpenAu
                   <span>Select Problem Statement</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
-                {onOpenAuthModal && (
-                  <button
-                    onClick={() => onOpenAuthModal('register')}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none bg-[#111111] hover:bg-slate-800 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
-                  >
-                    <span>Register Team</span>
-                  </button>
-                )}
+                <div role="status" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none bg-[#111111] text-gold-300 font-bold text-xs border border-gold-500/40 uppercase tracking-wider shadow-md">
+                  <span>REGISTRATION OPEN SOON</span>
+                </div>
               </div>
             </div>
 

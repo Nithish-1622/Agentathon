@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Bell, BellOff, Menu, Moon, Sun, X } from 'lucide-react';
+import { Bell, BellOff, Menu, Moon, Sun, X } from 'lucide-react';
 import './Navbar.css';
 
 interface NavbarProps {
@@ -97,9 +97,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               {lightMode ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
               <span className="sg-nav-utility-label">{lightMode ? 'Dark mode' : 'Light mode'}</span>
             </button>
-            <button type="button" className="sg-register-action" onClick={() => selectTab('pass')}>
-              Register <ArrowUpRight aria-hidden="true" />
-            </button>
+            <div className="sg-register-action sg-register-soon" role="status">
+              REGISTRATION OPEN SOON
+            </div>
             <button
               type="button"
               className="sg-mobile-menu-toggle"

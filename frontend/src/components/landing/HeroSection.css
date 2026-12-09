@@ -66,6 +66,48 @@
   margin-top: clamp(1.3rem, 4.3svh, 3rem);
   gap: .65rem;
 }
+.orb-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: clamp(1.2rem, 3svh, 2rem);
+}
+.orb-hero__status-box,
+.orb-hero__explore-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.2rem;
+  border-radius: 0.5rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.orb-hero__status-box {
+  border: 1px solid rgba(255, 207, 103, 0.55);
+  background: rgba(220, 174, 38, 0.14);
+  color: #ffcf67;
+  cursor: default;
+}
+.orb-hero__explore-btn {
+  border: 1px solid #dcae26;
+  background: #dcae26;
+  color: #060a0e;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.orb-hero__explore-btn:hover {
+  background: #efc444;
+  border-color: #efc444;
+  transform: translateY(-1px);
+}
 .orb-hero__bottom { width: 100%; }
 .orb-hero__dept-credit {
   margin-bottom: 0.7rem;
@@ -116,6 +158,7 @@
     letter-spacing: 0.05em !important;
   }
   .orb-hero__thiran { margin-inline: auto; object-position: center; }
+  .orb-hero__actions { justify-content: center; }
   .orb-hero__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem .5rem; }
   .orb-hero__facts > span { border-left: none; }
 }
@@ -138,6 +181,20 @@
   color: #060a0e;
 }
 .theme-light .orb-hero__facts { border-color: rgba(6, 10, 14, 0.24); }
+.theme-light .orb-hero__status-box {
+  border-color: rgba(184, 134, 11, 0.55);
+  background: rgba(220, 174, 38, 0.14);
+  color: #7a5800;
+}
+.theme-light .orb-hero__explore-btn {
+  border-color: #060a0e;
+  background: #060a0e;
+  color: #ffffff;
+}
+.theme-light .orb-hero__explore-btn:hover {
+  border-color: #b8860b;
+  background: #b8860b;
+}
 .theme-light .orb-hero__facts > span { border-color: rgba(6, 10, 14, 0.24); }
 
 @media (max-width: 680px) and (orientation: portrait) {

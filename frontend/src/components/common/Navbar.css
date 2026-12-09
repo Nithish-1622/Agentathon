@@ -165,6 +165,17 @@
   background: #b8860b;
 }
 
+.sg-register-action.sg-register-soon {
+  border-radius: 0.45rem;
+  cursor: default;
+  letter-spacing: 0.04em;
+}
+
+.sg-register-action.sg-register-soon:hover {
+  transform: none;
+  background: #dcae26;
+}
+
 .sg-register-action svg {
   width: 0.95rem;
   height: 0.95rem;
@@ -712,6 +723,17 @@
 
 .sg-register-action:hover {
   background: linear-gradient(135deg, #fde68a, #dcae26);
+}
+
+.sg-register-action.sg-register-soon {
+  border-radius: 0.45rem;
+  cursor: default;
+  letter-spacing: 0.04em;
+}
+
+.sg-register-action.sg-register-soon:hover {
+  transform: none;
+  background: #dcae26;
 }
 
 .sg-register-action svg {

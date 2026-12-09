@@ -1,4 +1,5 @@
 import { ScrambleText } from "@/components/ui/motion-scramble-text";
+import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { ParticleTitle } from '@/components/ui/particle-title';
 import { CountdownTimer } from '../common/CountdownTimer';
@@ -68,6 +69,21 @@ export function HeroSection({ navigation, lightMode }: { navigation: ReactNode; 
           />
         </p>
         <CountdownTimer className="orb-hero__countdown" revealHeading lightMode={lightMode} />
+        <div className="orb-hero__actions">
+          <div className="orb-hero__status-box" role="status">
+            REGISTRATION OPEN SOON
+          </div>
+          <a
+            href="#problems-section"
+            className="orb-hero__explore-btn"
+            onClick={(event) => {
+              event.preventDefault();
+              document.getElementById('problems-section')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+          >
+            Explore Problem Statements <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+          </a>
+        </div>
       </div>
       <footer className="orb-hero__facts">
         <time dateTime="2027-01-28"><ScrambleText text="28 Jan 2027" /></time>
