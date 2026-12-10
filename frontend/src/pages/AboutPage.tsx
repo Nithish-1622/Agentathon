@@ -8,7 +8,7 @@ interface AboutPageProps {
   onOpenAuthModal?: (mode: 'login' | 'register') => void;
 }
 
-export const AboutPage: React.FC<AboutPageProps> = ({ setActiveTab, onOpenAuthModal }) => {
+export const AboutPage: React.FC<AboutPageProps> = ({ setActiveTab, onOpenAuthModal: _onOpenAuthModal }) => {
   const [pageData, setPageData] = useState<any>(null);
 
   useEffect(() => {
@@ -140,14 +140,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ setActiveTab, onOpenAuthMo
                     <span>View Problem Statements</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
-                  {onOpenAuthModal && (
-                    <button
-                      onClick={() => onOpenAuthModal('register')}
-                      className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-none bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-700 transition-all cursor-pointer"
-                    >
-                      <span>Register Team</span>
-                    </button>
-                  )}
+                  <div role="status" className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-none bg-slate-800/90 text-gold-300 font-bold text-xs border border-gold-500/40 uppercase tracking-wider">
+                    <span>REGISTRATION OPEN SOON</span>
+                  </div>
                 </div>
               </div>
             </div>
