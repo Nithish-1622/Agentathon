@@ -38,6 +38,7 @@ export interface ProblemStatementItem {
   description: string;
   is_active: boolean;
   display_order: number;
+  registeredCount?: number;
 }
 
 export interface SubmissionDraft {

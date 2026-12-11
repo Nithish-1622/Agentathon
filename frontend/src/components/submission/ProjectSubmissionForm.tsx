@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, CheckCircle2, Info, Loader2, Send } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ExternalLink, FileText, Info, Loader2, Send } from 'lucide-react';
 import type {
   OptionalFieldsConfig,
   ProblemStatementItem,
@@ -146,16 +146,45 @@ export const ProjectSubmissionForm: React.FC<ProjectSubmissionFormProps> = ({
         </div>
       </div>
 
-      <FileUpload
-        label="Project PPT (PDF)"
-        required
-        accept=".pdf,application/pdf"
-        helperText="Compress your presentation into PDF format before uploading. File size must be strictly less than 2 MB (2,097,152 bytes)."
-        file={projectPpt}
-        error={errors.projectPpt}
-        mode="pdf"
-        onFileSelect={onPptChange}
-      />
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border border-gold-500/40 bg-[#0b1118]/90 px-5 py-4">
+          <div className="flex items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-gold-500/40 bg-gold-500/15 text-gold-400">
+              <FileText className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div>
+              <div className="text-xs font-bold uppercase tracking-[0.16em] text-gold-400">
+                Official PPT Template
+              </div>
+              <p className="mt-0.5 text-xs text-neutral-300">
+                Prepare your presentation using the official Agentathon template, then export and upload it
+                below as a PDF (&lt; 2 MB).
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="https://docs.google.com/presentation/d/1PQWwG0YWz7xlqOrB6XQBSxAHmReMqGy6fi1ufbFRnmw/edit?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 border border-gold-500/60 bg-gold-500/15 px-4 py-2 text-xs font-bold uppercase tracking-wider text-gold-300 transition-colors hover:bg-gold-500 hover:text-[#060a0e]"
+          >
+            <span>Open PPT Template</span>
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
+
+        <FileUpload
+          label="Project PPT (PDF)"
+          required
+          accept=".pdf,application/pdf"
+          helperText="Compress your presentation into PDF format before uploading. File size must be strictly less than 2 MB (2,097,152 bytes)."
+          file={projectPpt}
+          error={errors.projectPpt}
+          mode="pdf"
+          onFileSelect={onPptChange}
+        />
+      </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-7">
         <div className="space-y-2">

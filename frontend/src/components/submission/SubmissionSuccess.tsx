@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, CheckCircle2, Copy, Home } from 'lucide-react';
+import { Check, CheckCircle2, Copy, ExternalLink, Home, MessageCircle } from 'lucide-react';
 import type { SubmissionResult } from '../../types/agentathon';
 
 interface SubmissionSuccessProps {
@@ -101,6 +101,36 @@ export const SubmissionSuccess: React.FC<SubmissionSuccessProps> = ({ result }) 
           </div>
         </div>
       </dl>
+
+      <div className="mt-6 flex flex-col justify-between gap-4 border border-emerald-500/60 bg-gradient-to-r from-emerald-950/60 via-[#0b1118] to-[#0b1118] p-5 sm:flex-row sm:items-center">
+        <div className="flex items-start gap-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-emerald-400/50 bg-emerald-500/20 text-emerald-300">
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-400">
+              Important Next Step &mdash; Join Official Community
+            </p>
+            <h3 className="mt-0.5 font-heading text-base font-bold text-white">
+              Join the Official AI Agentathon WhatsApp Community
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-neutral-300">
+              All shortlisted teams and registered participants must join the official WhatsApp community for
+              important schedule updates, reporting instructions, and organizer announcements.
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="https://chat.whatsapp.com/FeugduuksiY3UaXA7Z2Iar"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex shrink-0 items-center justify-center gap-2 bg-emerald-500 px-5 py-3 text-xs font-black uppercase tracking-wider text-[#060a0e] shadow-[0_10px_28px_rgba(16,185,129,0.28)] transition hover:bg-emerald-400"
+        >
+          <span>Join WhatsApp Community</span>
+          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
 
       <div className="mt-6 flex justify-end">
         <Link

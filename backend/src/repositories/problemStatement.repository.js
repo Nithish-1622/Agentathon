@@ -19,7 +19,28 @@ export function createProblemStatementRepository({ getClient = getSupabaseAdmin 
       if (error) {
         throw new ApiError(500, 'Failed to fetch problem statements');
       }
-      return data || [];
+
+      const items = data || [];
+      if (items.length === 0) return [];
+
+      const counts = await Promise.all(
+        items.map(async (ps) => {
+          const { count, error: countErr } = await supabase
+            .from('project_submissions')
+            .select('id', { count: 'exact', head: true })
+            .eq('problem_statement_id', ps.id);
+
+          if (countErr) {
+            throw new ApiError(500, 'Failed to count registered teams for problem statements');
+          }
+          return Number(count || 0);
+        })
+      );
+
+      return items.map((ps, idx) => ({
+        ...ps,
+        registeredCount: counts[idx],
+      }));
     },
 
     async findActiveById(problemStatementId, eventId) {

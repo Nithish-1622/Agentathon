@@ -44,48 +44,48 @@ BEGIN
     (
       '21111111-1111-4111-8111-111111111101',
       v_event_id,
-      'AIASW1: AI-Based Smart Allocation Engine for Internship & Skill Schemes',
-      'Build an autonomous multi-agent matching engine that evaluates student skill graphs, academic transcripts, regional preferences, and role requirements to recommend optimal internship placements at scale while preventing bias and capacity bottlenecks.',
+      'PS-01: ClaimX – The Autonomous Healthcare Claims Intelligence Network',
+      'Check hospital claims against policy terms, flag missing evidence and draft appeals for rejected claims.',
       TRUE,
       1
     ),
     (
       '21111111-1111-4111-8111-111111111102',
       v_event_id,
-      'AIASW2: Dual-Coding Clinical Interoperability API for EHR Systems',
-      'Develop FHIR-compliant microservices and an AI semantic mapping agent that bridges standardized traditional morbidity terminologies with ICD-11 clinical codes inside Electronic Health Record workflows.',
+      'PS-02: FinShield – The AI-Powered Financial Crime Investigation Network',
+      'Trace suspicious transfers across linked accounts and prepare a case file for a compliance officer.',
       TRUE,
       2
     ),
     (
       '21111111-1111-4111-8111-111111111103',
       v_event_id,
-      'AIASW3: Automated Attribution & Risk Intelligence for Crypto Wallets',
-      'Design an agentic blockchain forensics pipeline that clusters pseudonymous addresses, traces cross-chain bridge hops, correlates threat feeds, and generates court-ready attribution graphs for cybercrime investigators.',
+      'PS-03: SupplyStorm – The Intelligent Supply Chain Command Centre',
+      'Predict which products a disruption will affect and compare backup suppliers and shipping routes.',
       TRUE,
       3
     ),
     (
       '21111111-1111-4111-8111-111111111104',
       v_event_id,
-      'AIASW4: Edge-Ready Vision & Agentic Breed Classification for Livestock',
-      'Create a lightweight computer-vision and advisory agent capable of identifying indigenous cattle and buffalo breeds from field photos in low-connectivity rural areas, providing instant lineage, nutrition, and vaccination guidance.',
+      'PS-04: ReguLens – The Autonomous Regulatory Intelligence Network',
+      'Turn regulatory changes into a list of policy gaps, assigned tasks and deadlines.',
       TRUE,
       4
     ),
     (
       '21111111-1111-4111-8111-111111111105',
       v_event_id,
-      'AIAHW1: Edge-AI Smart Farming Assistant for Pest & Micro-Irrigation',
-      'Engineer a solar-assisted, ruggedized embedded node with multispectral/RGB camera, soil-moisture sensors, and an on-device tinyML + agent controller that detects early-stage crop pests and autonomously actuates drip-irrigation valves.',
+      'PS-05: AgriVoice – The Multilingual Autonomous Farming Ecosystem',
+      'Help farmers get crop advice, apply for benefits and file insurance claims by voice in Indian languages.',
       TRUE,
       5
     ),
     (
       '21111111-1111-4111-8111-111111111106',
       v_event_id,
-      'AIAHW2: Privacy-Preserving Wearable Health Companion for Heatwaves',
-      'Build a low-power wearable sensor band (skin temperature, HRV, SpO2, ambient heat-index) paired with an on-device anomaly-detection agent that warns outdoor workers and vulnerable citizens of impending heatstroke without streaming raw biometrics to the cloud.',
+      'PS-06: GreenLedger – The Autonomous ESG and Carbon Intelligence Network',
+      'Calculate emissions from bills and invoices and trace each reported figure to its source.',
       TRUE,
       6
     )

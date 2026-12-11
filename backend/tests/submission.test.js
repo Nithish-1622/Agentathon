@@ -46,7 +46,7 @@ function buildTestSubmissionApp(overrides = {}) {
       {
         id: '21111111-1111-4111-8111-111111111101',
         event_id: '11111111-1111-4111-8111-111111111111',
-        title: 'AIASW1: Smart Allocation',
+        title: 'PS-01: ClaimX – The Autonomous Healthcare Claims Intelligence Network',
         description: 'Description',
         is_active: true,
         display_order: 1,
@@ -62,7 +62,16 @@ function buildTestSubmissionApp(overrides = {}) {
 
   const problemRepo = {
     async listActive() {
-      return state.problems;
+      const counts = new Map();
+      for (const team of state.teamsByName.values()) {
+        if (team.problemStatementId) {
+          counts.set(team.problemStatementId, (counts.get(team.problemStatementId) || 0) + 1);
+        }
+      }
+      return state.problems.map((p) => ({
+        ...p,
+        registeredCount: counts.get(p.id) || 0,
+      }));
     },
     async findActiveById(id, eventId) {
       return state.problems.find((p) => p.id === id && p.event_id === eventId && p.is_active) || null;
@@ -110,6 +119,7 @@ function buildTestSubmissionApp(overrides = {}) {
         paymentStatus: 'PENDING_VERIFICATION',
         teamName: params.teamName,
         projectName: params.projectName,
+        problemStatementId: params.problemStatementId,
         teamLeadEmail: params.teamLeadEmail,
         isIdempotentReplay: false,
       };
@@ -220,6 +230,7 @@ describe('Submission API integration', () => {
     const psRes = await request(app).get('/api/agentathon/problem-statements');
     expect(psRes.status).toBe(200);
     expect(psRes.body.data.problemStatements).toHaveLength(1);
+    expect(psRes.body.data.problemStatements[0].registeredCount).toBe(0);
   });
 
   it('registers a team, generates AG101, enforces idempotency and duplicate email rejection', async () => {
@@ -235,6 +246,10 @@ describe('Submission API integration', () => {
     expect(res1.body.data.teamId).toBe('AG101');
     expect(res1.body.data.status).toBe('PENDING');
     expect(res1.body.data.paymentStatus).toBe('PENDING_VERIFICATION');
+
+    const psAfterRes = await request(app).get('/api/agentathon/problem-statements');
+    expect(psAfterRes.status).toBe(200);
+    expect(psAfterRes.body.data.problemStatements[0].registeredCount).toBe(1);
 
     // Idempotent retry with same idempotencyKey
     const replayRes = await attachMemberScreenshots(
