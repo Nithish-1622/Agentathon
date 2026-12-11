@@ -89,11 +89,46 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
+@keyframes orb-register-blink {
+  0%, 100% {
+    border-color: rgba(255, 207, 103, 0.48);
+    background: rgba(220, 174, 38, 0.12);
+    box-shadow: 0 0 10px rgba(255, 207, 103, 0.2), inset 0 0 8px rgba(220, 174, 38, 0.1);
+  }
+  50% {
+    border-color: rgba(255, 224, 130, 0.98);
+    background: rgba(220, 174, 38, 0.32);
+    box-shadow: 0 0 26px rgba(255, 207, 103, 0.72), 0 0 8px rgba(255, 224, 130, 0.55), inset 0 0 14px rgba(255, 207, 103, 0.3);
+  }
+}
+@keyframes orb-register-blink-light {
+  0%, 100% {
+    border-color: rgba(184, 134, 11, 0.5);
+    background: rgba(220, 174, 38, 0.12);
+    box-shadow: 0 0 8px rgba(220, 174, 38, 0.22);
+  }
+  50% {
+    border-color: rgba(184, 134, 11, 0.95);
+    background: rgba(220, 174, 38, 0.32);
+    box-shadow: 0 0 22px rgba(220, 174, 38, 0.62), inset 0 0 10px rgba(220, 174, 38, 0.25);
+  }
+}
 .orb-hero__status-box {
   border: 1px solid rgba(255, 207, 103, 0.55);
   background: rgba(220, 174, 38, 0.14);
   color: #ffcf67;
+  text-decoration: none;
   cursor: pointer;
+  box-shadow: 0 0 14px rgba(255, 207, 103, 0.28), inset 0 0 10px rgba(220, 174, 38, 0.14);
+  animation: orb-register-blink 1.4s ease-in-out infinite;
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.orb-hero__status-box:hover {
+  animation-play-state: paused;
+  border-color: rgba(255, 224, 130, 0.98);
+  background: rgba(220, 174, 38, 0.32);
+  box-shadow: 0 0 26px rgba(255, 207, 103, 0.72), inset 0 0 14px rgba(255, 207, 103, 0.3);
+  transform: translateY(-1px);
 }
 .orb-hero__explore-btn {
   border: 1px solid #dcae26;
@@ -185,6 +220,14 @@
   border-color: rgba(184, 134, 11, 0.55);
   background: rgba(220, 174, 38, 0.14);
   color: #7a5800;
+  box-shadow: 0 0 12px rgba(220, 174, 38, 0.28);
+  animation: orb-register-blink-light 1.4s ease-in-out infinite;
+}
+.theme-light .orb-hero__status-box:hover {
+  animation-play-state: paused;
+  border-color: rgba(184, 134, 11, 0.95);
+  background: rgba(220, 174, 38, 0.32);
+  box-shadow: 0 0 22px rgba(220, 174, 38, 0.62);
 }
 .theme-light .orb-hero__explore-btn {
   border-color: #060a0e;
@@ -200,5 +243,12 @@
 @media (max-width: 680px) and (orientation: portrait) {
   .theme-light .orb-hero::before {
     background: linear-gradient(0deg, #fff 3%, transparent 22%, transparent 47%, #fff 59%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-hero__status-box,
+  .theme-light .orb-hero__status-box {
+    animation: none;
   }
 }

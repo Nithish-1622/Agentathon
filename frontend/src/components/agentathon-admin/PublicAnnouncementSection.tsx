@@ -236,12 +236,12 @@ export const PublicAnnouncementSection: React.FC<PublicAnnouncementSectionProps>
 
         {showPreview && (
           <div className="overflow-hidden border border-[#27272a] bg-[#111114] text-sm text-[#e4e4e7]">
-            <div className="border-b-[3px] border-[#dc2626] bg-black px-6 py-4">
-              <div className="text-[10px] font-bold uppercase tracking-[2px] text-[#f87171]">
+            <div className="border-b-[3px] border-[#dcae26] bg-black px-6 py-4">
+              <div className="text-[10px] font-bold uppercase tracking-[2px] text-[#fbbf24]">
                 OFFICIAL ANNOUNCEMENT
               </div>
               <div className="mt-1 text-base font-extrabold uppercase tracking-wide text-white">
-                AI <span className="text-[#dc2626]">AGENTATHON</span> 2027
+                AI <span className="text-[#dcae26]">AGENTATHON</span> 2027
               </div>
             </div>
             <div className="space-y-3 px-6 py-5 text-[13px]">

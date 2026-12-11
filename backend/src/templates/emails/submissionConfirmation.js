@@ -18,7 +18,7 @@ export function buildSubmissionConfirmationEmail(payload, config) {
       <tr>
         <td style="padding:14px 18px;border-bottom:1px solid #27272a;">
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#a1a1aa;">Team ID</div>
-          <div style="font-size:24px;font-weight:800;color:#f87171;margin-top:2px;">${escapeHtml(teamId)}</div>
+          <div style="font-size:24px;font-weight:800;color:#fbbf24;margin-top:2px;">${escapeHtml(teamId)}</div>
         </td>
       </tr>
       <tr>

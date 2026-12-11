@@ -252,12 +252,12 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({ onEmailSen
             </div>
 
             <div className="mt-4 overflow-hidden border border-[#27272a] bg-[#111114] text-sm text-[#e4e4e7]">
-              <div className="border-b-[3px] border-[#dc2626] bg-black px-6 py-5">
-                <div className="text-[10px] font-bold uppercase tracking-[2px] text-[#f87171]">
+              <div className="border-b-[3px] border-[#dcae26] bg-black px-6 py-5">
+                <div className="text-[10px] font-bold uppercase tracking-[2px] text-[#fbbf24]">
                   EVALUATION UPDATE
                 </div>
                 <div className="mt-1 text-lg font-extrabold uppercase tracking-wide text-white">
-                  AI <span className="text-[#dc2626]">AGENTATHON</span> 2027
+                  AI <span className="text-[#dcae26]">AGENTATHON</span> 2027
                 </div>
                 <div className="mt-0.5 text-[11px] text-[#a1a1aa]">
                   Department of AI &amp; DS &bull; Sri Eshwar College of Engineering
