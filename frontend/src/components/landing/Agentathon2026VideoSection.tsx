@@ -3,7 +3,7 @@ import React from 'react';
 const REPEATED_2026 = Array.from({ length: 18 }, () => '2026').join('   ');
 const BG_ROWS = [0, 1, 2, 3, 4, 5, 6] as const;
 
-const AIA_2026_PHOTOS = Array.from({ length: 11 }, (_, idx) => {
+const AIA_2026_PHOTOS = Array.from({ length: 13 }, (_, idx) => {
   const num = String(idx + 1).padStart(2, '0');
   return {
     src: `/images/aia-2026/aia-2026-${num}.jpg`,
@@ -11,12 +11,12 @@ const AIA_2026_PHOTOS = Array.from({ length: 11 }, (_, idx) => {
   };
 });
 
-// Distribute the 11 photos across 4 rows (3 per row so each track is balanced)
+// Distribute all 13 photos across 4 rows
 const PHOTO_ROWS = [
-  [AIA_2026_PHOTOS[0], AIA_2026_PHOTOS[1], AIA_2026_PHOTOS[2]],
+  [AIA_2026_PHOTOS[0], AIA_2026_PHOTOS[1], AIA_2026_PHOTOS[2], AIA_2026_PHOTOS[12]],
   [AIA_2026_PHOTOS[3], AIA_2026_PHOTOS[4], AIA_2026_PHOTOS[5]],
   [AIA_2026_PHOTOS[6], AIA_2026_PHOTOS[7], AIA_2026_PHOTOS[8]],
-  [AIA_2026_PHOTOS[9], AIA_2026_PHOTOS[10], AIA_2026_PHOTOS[0]],
+  [AIA_2026_PHOTOS[9], AIA_2026_PHOTOS[10], AIA_2026_PHOTOS[11]],
 ] as const;
 
 export const Agentathon2026VideoSection: React.FC = () => {
