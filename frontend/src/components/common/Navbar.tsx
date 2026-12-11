@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Bell, Menu, Moon, Sun, X } from 'lucide-react';
 import { GlowDialog } from '../ui/glow-dialog';
 import { ANNOUNCEMENTS, AnnouncementTicker } from './AnnouncementTicker';
@@ -103,7 +104,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               {lightMode ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
               <span className="sg-nav-utility-label">{lightMode ? 'Dark mode' : 'Light mode'}</span>
             </button>
-            <a className="sg-register-action" href="#student-portal">REGISTER NOW</a>
+            <Link
+              className="sg-register-action"
+              to="/submission"
+              onClick={() => setMenuOpen(false)}
+            >
+              REGISTER NOW
+            </Link>
             <button
               type="button"
               className="sg-mobile-menu-toggle"

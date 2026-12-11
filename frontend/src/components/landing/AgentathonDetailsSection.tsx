@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import { ExternalLink, FileText } from 'lucide-react';
 import ReadingMorphCard from '../ui/reading-morph-card';
+import { submissionService } from '../../services/submissionService';
 import { TiltCard } from '../ui/be-ui-tilt-card';
 import { GlowDialog } from '../ui/glow-dialog';
 import briefs from '../../data/problem-briefs.json';
@@ -131,6 +133,32 @@ export const AgentathonDetailsSection: React.FC = () => {
     : null;
 
   const [brief, setBrief] = useState<(typeof briefs)[number] | null>(null);
+  const [registeredCounts, setRegisteredCounts] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    let active = true;
+    submissionService
+      .getProblemStatements()
+      .then((items) => {
+        if (!active) return;
+        const counts: Record<string, number> = {};
+        items.forEach((ps) => {
+          const matchedBrief =
+            briefs.find((b) => ps.title.toUpperCase().startsWith(b.id.toUpperCase())) ||
+            briefs[ps.display_order - 1];
+          if (matchedBrief) {
+            counts[matchedBrief.id] = Number(ps.registeredCount || 0);
+          }
+        });
+        setRegisteredCounts(counts);
+      })
+      .catch(() => {
+        // Keep default 0 counts if API is unreachable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
   <div className="bg-[#060a0e] text-white">
@@ -269,13 +297,47 @@ export const AgentathonDetailsSection: React.FC = () => {
             stats={[
               { value: problem.id, label: 'PS Code' },
               { value: problem.domain, label: 'Domain' },
-              { value: '0', label: 'Registered' },
+              { value: String(registeredCounts[problem.id] ?? 0), label: 'Registered' },
               { value: 'LIVE', label: 'Status' },
             ]}
             hideActionButton
             onResume={() => setBrief(problem)}
           />
         ))}
+      </div>
+      <div
+        className="mx-auto mt-10 max-w-6xl px-5 sm:px-8"
+        style={{ fontFamily: "'DM Sans', sans-serif" }}
+      >
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-gold-500/45 bg-[#0b1118] px-6 py-5 shadow-[0_14px_40px_rgba(0,0,0,0.45)] sm:flex-row sm:items-center">
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold-500/40 bg-gold-500/15 text-gold-400">
+              <FileText className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-400">
+                Submission Resource &bull; Official Format
+              </p>
+              <h3 className="mt-0.5 text-base font-bold text-white sm:text-lg">
+                PPT TEMPLATE
+              </h3>
+              <p className="mt-0.5 text-xs text-neutral-300 sm:text-sm">
+                Use the official Agentathon presentation template before converting to PDF for your
+                registration submission.
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="https://docs.google.com/presentation/d/1PQWwG0YWz7xlqOrB6XQBSxAHmReMqGy6fi1ufbFRnmw/edit?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-gold-500 to-gold-400 px-5 py-3 text-xs font-black uppercase tracking-wider text-[#060a0e] shadow-[0_10px_28px_rgba(220,174,38,0.22)] transition hover:from-gold-400 hover:to-gold-300"
+          >
+            <span>Open PPT Template</span>
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
       {brief && (
         <GlowDialog title={brief.title} onClose={() => setBrief(null)}>
@@ -289,7 +351,8 @@ export const AgentathonDetailsSection: React.FC = () => {
           <h3>Data and tools</h3>
           <p>{brief.data}</p>
         </GlowDialog>
-      )}
+      )}
+
     </section>
 
     {/* 3. Rules & Guidelines + 5-Step Carousel */}
@@ -372,7 +435,7 @@ export const AgentathonDetailsSection: React.FC = () => {
         transition: 'background-color 1400ms ease-in-out, color 1400ms ease-in-out',
       }}
     >
-      {/* Giant Milker Background Text on Prize Card Hover */}
+      {/* Giant BBH Bartle Background Text on Prize Card Hover */}
       {hoveredPrizeRank && (
         <div
           aria-hidden="true"
@@ -446,7 +509,7 @@ export const AgentathonDetailsSection: React.FC = () => {
               <h4 className="font-['Outfit'] text-xl leading-tight font-black uppercase">
                 {award.title} <span className="block">Award</span>
               </h4>
-              <img src="/images/special-award-trophy.png" alt="" width={980} height={980}
+              <img src="/images/special-award-trophy.webp" alt="" width={980} height={980}
                 className="my-5 w-48 max-w-full mix-blend-multiply" loading="lazy" />
               <p className="text-base font-bold">{award.category}</p>
               <p className="mt-4 text-sm leading-relaxed">{award.description}</p>
