@@ -1,0 +1,119 @@
+[
+  {
+    "id": "PS-01",
+    "name": "ClaimX",
+    "title": "ClaimX – The Autonomous Healthcare Claims Intelligence Network",
+    "domain": "Healthcare & Insurance",
+    "image": "/images/problems/claimx.png",
+    "summary": "Check hospital claims against policy terms, flag missing evidence and draft appeals for rejected claims.",
+    "industry": "Hospitals, health insurers, TPAs (third-party administrators)",
+    "problem": "Hospital billing teams spend hours collecting discharge summaries, lab reports and bills, matching them to each insurer's policy rules, and filling cashless pre-authorization and claim forms. Missing documents and coding mistakes cause rejections, delayed payments and unhappy patients. Appeals are written by hand.",
+    "build": "A multi-agent system that:",
+    "tasks": [
+      "Reads unstructured clinical documents (PDFs, scanned reports) and extracts diagnosis, procedures and costs",
+      "Checks them against the patient's policy wording (room-rent caps, waiting periods, exclusions)",
+      "Predicts the denial risk before submission and lists what is missing",
+      "Fills the claim or pre-auth package automatically",
+      "When a claim is rejected, drafts an appeal letter citing the exact policy clause and clinical evidence",
+      "Sends anything uncertain to a human reviewer with a clear explanation"
+    ],
+    "data": "Synthetic patient records (for example Synthea), sample policy wordings from public insurer websites, team-made mock claim forms."
+  },
+  {
+    "id": "PS-02",
+    "name": "FinShield",
+    "title": "FinShield – The AI-Powered Financial Crime Investigation Network",
+    "domain": "Banking & FinTech",
+    "image": "/images/problems/finshield.png",
+    "summary": "Trace suspicious transfers across linked accounts and prepare a case file for a compliance officer.",
+    "industry": "Banks, NBFCs, payment companies",
+    "problem": "Transaction-monitoring systems raise thousands of anti-money-laundering alerts, and most turn out to be false positives. Each one needs an analyst to pull the customer's KYC, transaction history and linked accounts, then write a case note or a Suspicious Transaction Report. Analyst teams are overloaded and quality is inconsistent.",
+    "build": "An investigator agent that:",
+    "tasks": [
+      "Picks up an alert and builds an investigation plan",
+      "Queries transaction data, KYC records and a mock adverse-media/sanctions source",
+      "Builds a money-flow graph to spot layering, round-tripping and mule patterns",
+      "Decides: close as false positive, escalate, or draft an STR narrative",
+      "Writes every step into an auditable case file that a compliance officer approves"
+    ],
+    "data": "Public synthetic AML datasets (for example IBM's synthetic AML transactions on Kaggle), mock KYC database, mock sanctions list."
+  },
+  {
+    "id": "PS-03",
+    "name": "SupplyStorm",
+    "title": "SupplyStorm – The Intelligent Supply Chain Command Centre",
+    "domain": "Manufacturing & Supply Chain",
+    "image": "/images/problems/supplystorm.png",
+    "summary": "Predict which products a disruption will affect and compare backup suppliers and shipping routes.",
+    "industry": "Automotive, electronics, FMCG, pharma manufacturers",
+    "problem": "A port strike, flood, supplier fire or sudden tariff can halt a production line. Planners usually learn about it late and then spend days in spreadsheets working out which parts, products and customers are affected and what the alternatives are.",
+    "build": "A supply-chain agent that:",
+    "tasks": [
+      "Continuously watches news, weather and logistics feeds for events near suppliers, ports and routes",
+      "Maps each event to the company's bill of materials and supplier network to estimate impact (which SKUs, how many days, what revenue)",
+      "Runs what-if scenarios: alternate supplier, air vs sea freight, safety-stock draw-down",
+      "Sends RFQ emails to alternate suppliers (simulated) and compares the replies",
+      "Presents a ranked mitigation plan to the planner for approval and updates the plan once approved"
+    ],
+    "data": "Team-built synthetic BOM and supplier network, public news/RSS and weather APIs, simulated supplier inboxes."
+  },
+  {
+    "id": "PS-04",
+    "name": "ReguLens",
+    "title": "ReguLens – The Autonomous Regulatory Intelligence Network",
+    "domain": "Legal & Compliance",
+    "image": "/images/problems/regulens.png",
+    "summary": "Turn regulatory changes into a list of policy gaps, assigned tasks and deadlines.",
+    "industry": "BFSI, insurance, pharma, fintech (any regulated sector)",
+    "problem": "Regulators such as RBI, SEBI, IRDAI and CDSCO issue new circulars and amendments frequently. Compliance teams must read each one, work out what changed, find which internal policies, processes and systems are affected, and assign tasks. This is slow and error-prone.",
+    "build": "A compliance agent that:",
+    "tasks": [
+      "Monitors regulator websites for new circulars and downloads them",
+      "Produces a \"regulatory diff\": what is new, what changed, effective dates and penalties",
+      "Maps each obligation to the company's internal policy documents and control library",
+      "Generates a gap analysis and creates tasks (in a mock Jira/Trello) with owners and deadlines",
+      "Answers auditor questions with citations to the exact clause"
+    ],
+    "data": "Public RBI/SEBI circulars, a team-written set of mock internal policies and controls."
+  },
+  {
+    "id": "PS-05",
+    "name": "AgriVoice",
+    "title": "AgriVoice – The Multilingual Autonomous Farming Ecosystem",
+    "domain": "Agriculture & Rural FinTech",
+    "image": "/images/problems/agrivoice.png",
+    "summary": "Help farmers get crop advice, apply for benefits and file insurance claims by voice in Indian languages.",
+    "industry": "Agri-tech, rural banks, crop insurers, government digital services",
+    "problem": "Farmers often cannot use text-heavy apps or English websites. They miss out on government schemes, crop insurance claims and timely advice on pests, weather and market prices. Field officers cannot reach everyone.",
+    "build": "A voice-based agent (works over a phone call or WhatsApp-style voice notes) that:",
+    "tasks": [
+      "Talks in at least two Indian languages",
+      "Diagnoses crop issues from a photo plus conversation and gives advice",
+      "Checks eligibility for schemes and helps fill applications step by step",
+      "Helps file a crop-insurance loss claim (collects photos, location, dates)",
+      "Gives mandi price and weather-based sell/hold or irrigation suggestions",
+      "Remembers each farmer's land, crops and past conversations"
+    ],
+    "data": "Open speech/translation APIs (for example Bhashini or open-source ASR/TTS), public crop disease image datasets, public mandi price and weather data, mock scheme rules."
+  },
+  {
+    "id": "PS-06",
+    "name": "GreenLedger",
+    "title": "GreenLedger – The Autonomous ESG and Carbon Intelligence Network",
+    "domain": "Energy & Sustainability",
+    "image": "/images/problems/greenledger.png",
+    "summary": "Calculate emissions from bills and invoices and trace each reported figure to its source.",
+    "industry": "Listed companies, manufacturers, ESG consultancies, auditors",
+    "problem": "Large Indian listed companies must publish a Business Responsibility and Sustainability Report (BRSR), and global customers increasingly ask suppliers for carbon data. The raw data sits in electricity bills, fuel invoices, travel bookings, purchase orders and spreadsheets. Teams compile it by hand, and the numbers are hard to audit.",
+    "build": "An ESG agent that:",
+    "tasks": [
+      "Ingests invoices, utility bills and expense data (PDF, image, Excel)",
+      "Classifies each item into Scope 1, 2 or 3 and applies the right emission factors",
+      "Flags anomalies and missing data and chases data owners by email (simulated)",
+      "Generates a draft BRSR-style disclosure and a dashboard",
+      "Keeps a full evidence trail from every reported number back to its source document",
+      "Suggests reduction actions with estimated impact"
+    ],
+    "data": "Team-generated sample bills and invoices, public emission factor tables (for example India's CEA grid emission factor, GHG Protocol references)."
+  }
+]

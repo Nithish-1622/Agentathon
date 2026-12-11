@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/common/Navbar';
-import { AnnouncementTicker } from './components/common/AnnouncementTicker';
 import { Footer } from './components/common/Footer';
 import { HeroSection } from './components/landing/HeroSection';
 import { AgentathonDetailsSection } from './components/landing/AgentathonDetailsSection';
@@ -9,7 +8,7 @@ import { FAQSection } from './components/landing/FAQSection';
 import { ContactSection } from './components/landing/ContactSection';
 import { Agentathon2026VideoSection } from './components/landing/Agentathon2026VideoSection';
 import { ParticipantPassSection } from './components/landing/ParticipantPassSection';
-import { TestimonialsSection } from './components/ui/testimonials-with-marquee';
+// import { TestimonialsSection } from './components/ui/testimonials-with-marquee';
 import { EdgeMechanicalSparks } from './components/ui/edge-mechanical-sparks';
 import { useAuth } from './context/AuthContext';
 import { PencilLoader } from './components/ui/loader-1';
@@ -19,6 +18,7 @@ const StudentDashboard = React.lazy(() => import('./components/student/StudentDa
 const EvaluatorDashboard = React.lazy(() => import('./components/evaluator/EvaluatorDashboard').then(m => ({ default: m.EvaluatorDashboard })));
 const AdminDashboard = React.lazy(() => import('./components/admin/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
 
+/*
 const PARTICIPANT_TESTIMONIALS = [
   {
     author: {
@@ -53,11 +53,11 @@ const PARTICIPANT_TESTIMONIALS = [
     text: 'Having both software and hardware agent tracks let our robotics squad collaborate directly with LLM engineers for the first time.',
   },
 ];
+*/
 
 const MainAppContent: React.FC = () => {
   const { isLoading: isAuthLoading } = useAuth();
   const [activeTab, setActiveTab] = useState<string>('home');
-  const [showImportantBanner, setShowImportantBanner] = useState(false);
   const [lightMode, setLightMode] = useState(false);
 
   // Synchronize state with browser URL hash
@@ -246,11 +246,11 @@ const MainAppContent: React.FC = () => {
             <Agentathon2026VideoSection />
             <ParticipantPassSection />
             <FAQSection setActiveTab={handleTabChange} />
-            <TestimonialsSection
+            {/* <TestimonialsSection
               title="WORDS FROM PARTICIPANTS"
               description="Reflections from builders, researchers, and finalists who shipped autonomous systems at Agentathon."
               testimonials={PARTICIPANT_TESTIMONIALS}
-            />
+            /> */}
             <EdgeMechanicalSparks />
           </>
         );
@@ -271,12 +271,9 @@ const MainAppContent: React.FC = () => {
 
   const siteNavigation = (
     <>
-      {showImportantBanner && <AnnouncementTicker />}
       <Navbar
         activeTab={activeTab}
         setActiveTab={handleTabChange}
-        showImportantBanner={showImportantBanner}
-        onToggleImportantBanner={() => setShowImportantBanner((visible) => !visible)}
         lightMode={lightMode}
         onToggleTheme={() => setLightMode((enabled) => !enabled)}
       />

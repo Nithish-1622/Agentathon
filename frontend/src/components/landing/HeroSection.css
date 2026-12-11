@@ -93,7 +93,7 @@
   border: 1px solid rgba(255, 207, 103, 0.55);
   background: rgba(220, 174, 38, 0.14);
   color: #ffcf67;
-  cursor: default;
+  cursor: pointer;
 }
 .orb-hero__explore-btn {
   border: 1px solid #dcae26;

@@ -70,9 +70,7 @@ export function HeroSection({ navigation, lightMode }: { navigation: ReactNode; 
         </p>
         <CountdownTimer className="orb-hero__countdown" revealHeading lightMode={lightMode} />
         <div className="orb-hero__actions">
-          <div className="orb-hero__status-box" role="status">
-            REGISTRATION OPEN SOON
-          </div>
+          <a className="orb-hero__status-box" href="#student-portal">REGISTER NOW</a>
           <a
             href="#problems-section"
             className="orb-hero__explore-btn"

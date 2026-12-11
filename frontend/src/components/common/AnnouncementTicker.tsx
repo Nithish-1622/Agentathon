@@ -1,87 +1,62 @@
-import React, { useEffect, useState } from 'react';
 import { Flame } from 'lucide-react';
-import { apiClient } from '../../api/client';
-import type { Announcement } from '../../types';
+import { useLayoutEffect, useRef, useState } from 'react';
+import './AnnouncementTicker.css';
 
-export const AnnouncementTicker: React.FC = () => {
-  const [announcements, setAnnouncements] = useState<Announcement[]>([]);
+export const ANNOUNCEMENTS = [
+  { text: 'Problem statements are', emphasis: 'live' },
+  { text: 'Registrations', emphasis: 'open now' },
+  { text: 'Additional Prizes Revealed', emphasis: null },
+] as const;
 
-  useEffect(() => {
-    apiClient
-      .get('/public/announcements')
-      .then((res) => {
-        if (res.data.success && Array.isArray(res.data.announcements)) {
-          setAnnouncements(res.data.announcements);
-        }
-      })
-      .catch(() => {});
+export function AnnouncementTicker() {
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const firstSequenceRef = useRef<HTMLUListElement>(null);
+  const [copies, setCopies] = useState(1);
+
+  useLayoutEffect(() => {
+    const viewport = viewportRef.current;
+    const firstSequence = firstSequenceRef.current;
+    if (!viewport || !firstSequence) return;
+    const fillTicker = () => {
+      const sequenceWidth = firstSequence.offsetWidth;
+      if (sequenceWidth > 0) setCopies(Math.max(1, Math.ceil(viewport.clientWidth / sequenceWidth)));
+    };
+    fillTicker();
+    const observer = new ResizeObserver(fillTicker);
+    observer.observe(viewport);
+    observer.observe(firstSequence);
+    return () => observer.disconnect();
   }, []);
 
-  const renderTickerItems = (prefix: string) => (
-    <>
-      <span className="inline-flex items-center gap-2.5 font-semibold">
-        <span className="bg-[#060a0e] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
-          REGISTRATION
-        </span>
-        <span className="text-white font-bold">
-          Single-round{' '}
-          <span className="bg-white px-2 py-0.5 text-xs font-black uppercase text-black">
-            ON-CAMPUS
-          </span>{' '}
-          hackathon
-        </span>
-        <span className="text-black font-black">•</span>
-        <span className="text-white font-semibold">
-          Team registration requires{' '}
-          <span className="mx-1 inline-flex items-center bg-[#060a0e] px-2.5 py-0.5 text-xs font-black tracking-wide text-white ring-1 ring-white">
-            ₹400 per person
-          </span>{' '}
-          registration fee
-        </span>
-      </span>
-
-      <span className="inline-flex items-center gap-2 font-semibold">
-        <span className="bg-[#060a0e] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
-          AI AGENTATHON 2027
-        </span>
-        <span className="text-white font-bold">6 Software Problem Statements</span>
-        <span className="text-black font-black">|</span>
-        <span className="text-white">Single-round finale at Collab Space, AI Block</span>
-      </span>
-
-      {announcements.map((ann) => (
-        <span key={`${prefix}-${ann.id}`} className="inline-flex items-center gap-2 font-semibold">
-          <span className="bg-[#060a0e] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
-            {ann.category}
-          </span>
-          <span className="text-white font-bold">{ann.title.replace(/vyugam\s*ai/gi, 'AI Agentathon').replace(/vyugam/gi, 'AI Agentathon')}</span>
-          <span className="text-white/95 font-medium">| {ann.message.replace(/vyugam\s*ai/gi, 'AI Agentathon').replace(/vyugam/gi, 'AI Agentathon')}</span>
-        </span>
-      ))}
-    </>
-  );
-
   return (
-    <div className="relative z-20 flex items-center overflow-hidden border-b-2 border-black bg-[#dcae26] px-3 py-2.5 text-xs text-white shadow-md select-none sm:px-5 sm:py-3 md:text-sm">
-      <div className="flex shrink-0 items-center gap-1.5 border border-white/25 bg-[#060a0e] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white sm:px-3.5 sm:text-xs">
-        <Flame className="h-3.5 w-3.5 animate-pulse text-[#dcae26]" />
-        <span>IMPORTANT</span>
+    <aside aria-label="Announcements" className="flex items-start gap-3 overflow-hidden border-b-2 border-black bg-[#dcae26] px-3 py-2.5 text-xs text-[#060a0e] shadow-md sm:items-center sm:px-5 sm:text-sm">
+      <span className="inline-flex shrink-0 items-center gap-1.5 bg-[#060a0e] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#fff8e2]">
+        <Flame aria-hidden="true" className="size-3.5 text-[#dcae26]" />
+        Important
+      </span>
+      <div ref={viewportRef} className="announcement-ticker flex min-w-0 flex-1 overflow-hidden">
+        {[false, true].map(duplicate => (
+          <div
+            key={String(duplicate)}
+            aria-hidden={duplicate || undefined}
+            className="announcement-ticker__track"
+            style={{ animationDuration: `${copies * 9}s` }}
+          >
+            {Array.from({ length: copies }, (_, index) => (
+              <ul
+                key={index}
+                ref={!duplicate && index === 0 ? firstSequenceRef : undefined}
+                aria-hidden={index > 0 || undefined}
+                className="announcement-ticker__items font-bold"
+              >
+                {ANNOUNCEMENTS.map(({ text, emphasis }) => (
+                  <li key={text}>{text}{emphasis && <> <strong>{emphasis}</strong>.</>}</li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        ))}
       </div>
-
-      <div
-        className="group relative ml-3 flex w-full cursor-default overflow-hidden sm:ml-5"
-        title="Hover cursor to pause announcement scrolling"
-      >
-        <div className="flex shrink-0 animate-marquee items-center gap-12 whitespace-nowrap pr-12 text-xs text-white group-hover:[animation-play-state:paused] sm:text-sm">
-          {renderTickerItems('t1')}
-        </div>
-        <div
-          className="flex shrink-0 animate-marquee items-center gap-12 whitespace-nowrap pr-12 text-xs text-white group-hover:[animation-play-state:paused] sm:text-sm"
-          aria-hidden="true"
-        >
-          {renderTickerItems('t2')}
-        </div>
-      </div>
-    </div>
+    </aside>
   );
-};
+}
