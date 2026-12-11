@@ -18,7 +18,7 @@ const CREW_NAMES = [
   'Samyukta R',
   'Kungumapriyaa M',
   'Deepak',
-  'Jeyanth J',
+  'DEEPALAKSHMI S',
   'Kamalesh Kumar',
 ] as const;
 
@@ -35,9 +35,8 @@ const CREW_CONTACTS = [
     contact: '+91 93611 37378',
   },
   {
-    name: 'Jeyanth J',
-    email: 'jeyanth.j@sece.ac.in',
-    contact: '+91 96266 93000',
+    name: 'DEEPALAKSHMI S',
+    contact: '+91 90435 69280',
   },
   {
     name: 'Kamalesh Kumar',
