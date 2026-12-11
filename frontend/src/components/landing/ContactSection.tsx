@@ -5,27 +5,28 @@ import ReadingMorphCard from '../ui/reading-morph-card';
 
 const CREW_AVATAR = '/images/crew-avatar.png';
 
-const CREW_NAMES = [
-  'Deepak',
-  'Deepalakshmi S',
-  'Jayanth',
-  'Jayanth Pravin',
-  'Kamalesh Kumar',
-  'Kungumapriyaa M',
-  'Nithish S',
-  'Pramod',
-  'Pranika',
-  'Rahul',
-  'Saadhana',
-  'Samyukta R',
-  'Shamil S J',
-  'Vijai Roshan',
-] as const;
+const CREW_MEMBERS: readonly { name: string; src: string }[] = [
+  { name: 'Deepak', src: '/images/crew/deepak.jpg' },
+  { name: 'Deepalakshmi S', src: '/images/crew/deepalakshmi.jpg' },
+  { name: 'Jayanth', src: CREW_AVATAR },
+  { name: 'Jayanth Pravin', src: CREW_AVATAR },
+  { name: 'Kamalesh Kumar', src: '/images/crew/kamalesh.jpg' },
+  { name: 'Kungumapriyaa M', src: CREW_AVATAR },
+  { name: 'Nithish S', src: '/images/crew/nithish.jpg' },
+  { name: 'Pavithran', src: '/images/crew/pavithran.jpg' },
+  { name: 'Pramod', src: '/images/crew/pramod.jpg' },
+  { name: 'Pranika', src: '/images/crew/pranika.jpg' },
+  { name: 'Rahul', src: '/images/crew/rahul.jpg' },
+  { name: 'Saadhana', src: '/images/crew/saadhana.jpg' },
+  { name: 'Samyukta R', src: CREW_AVATAR },
+  { name: 'Shamil S J', src: '/images/crew/shamil.jpg' },
+  { name: 'Vijai Roshan', src: '/images/crew/vijai-roshan.jpg' },
+];
 
-const CREW_REEL_ITEMS: CrewCarouselItem[] = CREW_NAMES.map((name) => ({
-  src: CREW_AVATAR,
-  alt: name,
-  title: name,
+const CREW_REEL_ITEMS: CrewCarouselItem[] = CREW_MEMBERS.map((member) => ({
+  src: member.src,
+  alt: member.name,
+  title: member.name,
 }));
 
 const CREW_CONTACTS = [
@@ -33,15 +34,18 @@ const CREW_CONTACTS = [
     name: 'Deepak',
     email: 'deepak@sece.ac.in',
     contact: '+91 93611 37378',
+    src: '/images/crew/deepak.jpg',
   },
   {
     name: 'Deepalakshmi S',
     contact: '+91 90435 69280',
+    src: '/images/crew/deepalakshmi.jpg',
   },
   {
     name: 'Kamalesh Kumar',
     email: 'kamalesh@sece.ac.in',
     contact: '+91 63835 25774',
+    src: '/images/crew/kamalesh.jpg',
   },
 ] as const;
 
@@ -101,7 +105,7 @@ export const ContactSection: React.FC = () => {
               author=""
               open={false}
               hideActionButton
-              scenes={[{ src: CREW_AVATAR, alt: person.name }]}
+              scenes={[{ src: person.src, alt: person.name }]}
               stats={[
                 { value: person.contact, label: 'Contact' },
               ]}

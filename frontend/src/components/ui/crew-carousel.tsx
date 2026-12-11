@@ -83,7 +83,7 @@ export const CrewCarousel: React.FC<CrewCarouselProps> = ({ items, speed = 48 })
                 alt={item.alt}
                 loading="lazy"
                 draggable={false}
-                className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                className="h-full w-full object-cover object-[50%_20%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
               />
 
               {/* Subtle bottom gradient for crisp readability */}

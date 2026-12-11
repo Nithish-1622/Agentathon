@@ -275,7 +275,7 @@ export const AgentathonDetailsSection: React.FC = () => {
           PROBLEM STATEMENTS
         </h2>
         <p
-          className="mt-5 text-sm leading-relaxed text-neutral-300 sm:text-base"
+          className="mt-5 text-justify text-sm leading-relaxed text-neutral-300 sm:text-base"
           style={{ fontFamily: "'DM Sans', sans-serif" }}
         >
           Every challenge must be solved using autonomous, tool-using AI agents that can reason,
@@ -381,11 +381,11 @@ export const AgentathonDetailsSection: React.FC = () => {
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               {teamFormationRules.map((rule, idx) => (
-                <li key={idx} className="flex items-start gap-4 text-lg leading-relaxed text-neutral-100 sm:text-xl">
+                <li key={idx} className="flex items-start gap-4 text-justify text-lg leading-relaxed text-neutral-100 sm:text-xl">
                   <span className="mt-1 font-mono text-sm font-bold text-gold-400">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <span>{rule}</span>
+                  <span className="flex-1 text-justify">{rule}</span>
                 </li>
               ))}
             </ul>
@@ -407,11 +407,11 @@ export const AgentathonDetailsSection: React.FC = () => {
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               {agenticGuidelines.map((guideline, idx) => (
-                <li key={idx} className="flex items-start gap-4 text-lg leading-relaxed text-neutral-100 sm:text-xl">
+                <li key={idx} className="flex items-start gap-4 text-justify text-lg leading-relaxed text-neutral-100 sm:text-xl">
                   <span className="mt-1 font-mono text-sm font-bold text-gold-400">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <span>{guideline}</span>
+                  <span className="flex-1 text-justify">{guideline}</span>
                 </li>
               ))}
             </ul>
@@ -512,7 +512,7 @@ export const AgentathonDetailsSection: React.FC = () => {
               <img src="/images/special-award-trophy.webp" alt="" width={980} height={980}
                 className="my-5 w-48 max-w-full mix-blend-multiply" loading="lazy" />
               <p className="text-base font-bold">{award.category}</p>
-              <p className="mt-4 text-sm leading-relaxed">{award.description}</p>
+              <p className="mt-4 text-justify text-sm leading-relaxed">{award.description}</p>
             </TiltCard>
           ))}
         </div>

@@ -125,11 +125,14 @@ export function HeroSection({
             className="orb-hero__logo"
           />
         </h1>
-        <p className="orb-hero__tagline">
+        <p className="orb-hero__tagline flex flex-col items-center gap-0.5">
           {/* <ParticleTitle key={lightMode ? 'light' : 'dark'} text="Build Agents, Create Impact" /> */}
+          <span className="text-[0.65em] font-medium uppercase tracking-[0.2em] opacity-85">
+            Powered by
+          </span>
           <ParticleTitle
             key={lightMode ? 'light' : 'dark'}
-            text="From the Department of Artificial Intelligence and Data Science"
+            text="Department of Artificial Intelligence & Data Science"
           />
         </p>
         <CountdownTimer className="orb-hero__countdown" revealHeading lightMode={lightMode} />

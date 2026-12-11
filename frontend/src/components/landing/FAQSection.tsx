@@ -160,7 +160,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
                       }`}
                     >
                       <div className="min-h-0 overflow-hidden">
-                        <p className="px-4 pb-4 pl-[3.25rem] text-sm leading-6 text-neutral-400 sm:px-5 sm:pb-5 sm:pl-[3.75rem]">
+                        <p className="px-4 pb-4 pl-[3.25rem] text-justify text-sm leading-6 text-neutral-400 sm:px-5 sm:pb-5 sm:pl-[3.75rem]">
                           {item.answer}
                         </p>
                       </div>
