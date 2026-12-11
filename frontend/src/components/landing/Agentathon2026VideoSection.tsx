@@ -1,12 +1,64 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 
 const REPEATED_2026 = Array.from({ length: 18 }, () => '2026').join('   ');
 const BG_ROWS = [0, 1, 2, 3, 4, 5, 6] as const;
 
 export const Agentathon2026VideoSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(true);
+  const [shouldLoad, setShouldLoad] = useState(
+    () => typeof IntersectionObserver === 'undefined',
+  );
+
+  // Defer video network download until user approaches the section
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || shouldLoad || typeof IntersectionObserver === 'undefined') return;
+
+    const loadObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          loadObserver.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' },
+    );
+
+    loadObserver.observe(section);
+    return () => loadObserver.disconnect();
+  }, [shouldLoad]);
+
+  // Play when visible in viewport and pause when scrolled away
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !shouldLoad) return;
+
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (typeof IntersectionObserver === 'undefined') {
+      if (!motion.matches) {
+        void video.play().catch(() => {});
+      }
+      return;
+    }
+
+    const playObserver = new IntersectionObserver(
+      (entries) => {
+        const isVisible = entries.some((entry) => entry.isIntersecting);
+        if (isVisible && !motion.matches) {
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.15 },
+    );
+
+    playObserver.observe(video);
+    return () => playObserver.disconnect();
+  }, [shouldLoad]);
 
   const toggleMute = () => {
     const next = !isMuted;
@@ -18,6 +70,7 @@ export const Agentathon2026VideoSection: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="agentathon-2026"
       className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/10 bg-[#060a0e] px-5 py-16 text-white sm:px-8 sm:py-20"
     >
@@ -65,16 +118,15 @@ export const Agentathon2026VideoSection: React.FC = () => {
         </h2>
 
         {/* Centered Video Container — sized to fit cleanly in one glance */}
-        <div className="relative mx-auto mt-10 w-full max-w-5xl overflow-hidden rounded-2xl border border-gold-500/35 bg-black shadow-[0_28px_80px_rgba(0,0,0,0.75)]">
+        <div className="relative mx-auto mt-10 min-h-[260px] w-full max-w-5xl overflow-hidden rounded-2xl border border-gold-500/35 bg-black shadow-[0_28px_80px_rgba(0,0,0,0.75)] sm:min-h-[420px]">
           <video
             ref={videoRef}
-            src="/videos/agentathon-2026.mp4"
-            autoPlay
+            src={shouldLoad ? '/videos/agentathon-2026.mp4' : undefined}
             loop
             muted={isMuted}
             playsInline
-            preload="metadata"
-            className="mx-auto block max-h-[72svh] w-full object-contain"
+            preload={shouldLoad ? 'metadata' : 'none'}
+            className="mx-auto block max-h-[72svh] min-h-[260px] w-full object-contain sm:min-h-[420px]"
           />
 
           {/* Bottom-right Mute / Unmute Button */}

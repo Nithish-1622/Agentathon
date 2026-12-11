@@ -6,32 +6,93 @@ import { ParticleTitle } from '@/components/ui/particle-title';
 import { CountdownTimer } from '../common/CountdownTimer';
 import './HeroSection.css';
 
-export function HeroSection({ navigation, lightMode }: { navigation: ReactNode; lightMode: boolean }) {
+export interface HeroSectionProps {
+  navigation: ReactNode;
+  lightMode: boolean;
+  onVideoProgress?: (ratio: number) => void;
+  onVideoReady?: () => void;
+}
+
+export function HeroSection({
+  navigation,
+  lightMode,
+  onVideoProgress,
+  onVideoReady,
+}: HeroSectionProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const progressCbRef = useRef(onVideoProgress);
+  const readyCbRef = useRef(onVideoReady);
+
+  useEffect(() => {
+    progressCbRef.current = onVideoProgress;
+    readyCbRef.current = onVideoReady;
+  }, [onVideoProgress, onVideoReady]);
+
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
     const source = lightMode ? '/hero/agentathon-background-light-hd.mp4' : '/hero/agentathon-background.mp4';
     const position = video.currentTime;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let reportedReady = false;
+
+    const markReady = () => {
+      if (reportedReady) return;
+      reportedReady = true;
+      progressCbRef.current?.(1);
+      readyCbRef.current?.();
+    };
+
+    const reportBuffered = () => {
+      if (reportedReady) return;
+      if (video.readyState >= 3) {
+        markReady();
+        return;
+      }
+      if (Number.isFinite(video.duration) && video.duration > 0 && video.buffered.length > 0) {
+        const bufferedEnd = video.buffered.end(video.buffered.length - 1);
+        const bufferedRatio = Math.min(1, bufferedEnd / video.duration);
+        progressCbRef.current?.(Math.min(0.95, bufferedRatio / 0.35));
+      }
+    };
+
     const sync = () => {
       if (motion.matches || document.hidden) video.pause();
       else void video.play().catch(() => { /* Keep the poster when autoplay is blocked. */ });
     };
     const resume = () => {
       if (position > 0 && Number.isFinite(video.duration)) video.currentTime = position % video.duration;
+      reportBuffered();
       sync();
     };
+
+    video.addEventListener('progress', reportBuffered);
+    video.addEventListener('loadeddata', reportBuffered);
+    video.addEventListener('canplay', markReady);
+    video.addEventListener('canplaythrough', markReady);
+    video.addEventListener('error', markReady);
+
+    if (motion.matches) {
+      markReady();
+    }
+
     if (video.getAttribute('src') === source) {
       sync();
+      reportBuffered();
     } else {
       video.addEventListener('loadedmetadata', resume, { once: true });
       video.src = source;
     }
+
     motion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     return () => {
       video.pause();
+      video.removeEventListener('progress', reportBuffered);
+      video.removeEventListener('loadeddata', reportBuffered);
+      video.removeEventListener('canplay', markReady);
+      video.removeEventListener('canplaythrough', markReady);
+      video.removeEventListener('error', markReady);
       video.removeEventListener('loadedmetadata', resume);
       motion.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);
@@ -46,8 +107,9 @@ export function HeroSection({ navigation, lightMode }: { navigation: ReactNode; 
       <div className="orb-hero__navigation">{navigation}</div>
       <div className="orb-hero__copy">
         <img
-          src="/images/thiran-2027-logo.png"
+          src="/images/thiran-2027-logo.webp"
           alt="Sri Eshwar Thiran 2027 — Confluence of Talents"
+          decoding="async"
           className="orb-hero__thiran"
         />
         <h1 id="orb-title" aria-label="AI AGENTATHON">

@@ -351,7 +351,8 @@ export const AgentathonDetailsSection: React.FC = () => {
           <h3>Data and tools</h3>
           <p>{brief.data}</p>
         </GlowDialog>
-      )}
+      )}
+
     </section>
 
     {/* 3. Rules & Guidelines + 5-Step Carousel */}
@@ -508,7 +509,7 @@ export const AgentathonDetailsSection: React.FC = () => {
               <h4 className="font-['Outfit'] text-xl leading-tight font-black uppercase">
                 {award.title} <span className="block">Award</span>
               </h4>
-              <img src="/images/special-award-trophy.png" alt="" width={980} height={980}
+              <img src="/images/special-award-trophy.webp" alt="" width={980} height={980}
                 className="my-5 w-48 max-w-full mix-blend-multiply" loading="lazy" />
               <p className="text-base font-bold">{award.category}</p>
               <p className="mt-4 text-sm leading-relaxed">{award.description}</p>

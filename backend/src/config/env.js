@@ -57,6 +57,38 @@ export function normalizeSupabaseUrl(url) {
   return url.trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
 }
 
+export function normalizeOrigin(origin) {
+  if (typeof origin !== 'string') return '';
+  return origin.trim().replace(/\/+$/, '');
+}
+
+export function isOriginAllowed(origin, allowedOrigins = []) {
+  const normalizedOrigin = normalizeOrigin(origin);
+  if (!normalizedOrigin) return false;
+
+  for (const entry of allowedOrigins) {
+    const pattern = normalizeOrigin(entry);
+    if (!pattern) continue;
+
+    if (pattern === normalizedOrigin) {
+      return true;
+    }
+
+    if (pattern.includes('*')) {
+      const escaped = pattern
+        .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
+        .replace(/\*/g, '[^/]+');
+      if (new RegExp(`^${escaped}$`, 'i').test(normalizedOrigin)) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+const DEFAULT_PRODUCTION_ORIGINS = ['https://agentathon-27.vercel.app'];
+
 export function loadEnv(rawEnv = process.env) {
   const isTest = (rawEnv.NODE_ENV || process.env.NODE_ENV) === 'test';
   const rawSupabaseUrl = rawEnv.SUPABASE_URL
@@ -83,12 +115,23 @@ export function loadEnv(rawEnv = process.env) {
     throw new Error('Invalid environment configuration: MAX_TEAM_SIZE must be >= MIN_TEAM_SIZE');
   }
 
-  const allowedOrigins = data.ALLOWED_ORIGINS.split(',')
-    .map((origin) => origin.trim())
-    .filter(Boolean);
+  const frontendUrl = normalizeOrigin(data.FRONTEND_URL);
+  const backendUrl = normalizeOrigin(data.BACKEND_URL);
+
+  const allowedOrigins = Array.from(
+    new Set(
+      [
+        ...data.ALLOWED_ORIGINS.split(',').map((origin) => normalizeOrigin(origin)),
+        frontendUrl,
+        ...DEFAULT_PRODUCTION_ORIGINS,
+      ].filter(Boolean)
+    )
+  );
 
   return {
     ...data,
+    FRONTEND_URL: frontendUrl,
+    BACKEND_URL: backendUrl,
     allowedOrigins,
     isProduction: data.NODE_ENV === 'production',
     isTest: data.NODE_ENV === 'test',

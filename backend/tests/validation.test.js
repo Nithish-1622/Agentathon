@@ -16,6 +16,7 @@ import {
   isValidPhoneNumber,
 } from '../src/validators/submission.validator.js';
 import { escapeHtml } from '../src/utils/sanitize.js';
+import { isOriginAllowed, loadEnv, normalizeOrigin } from '../src/config/env.js';
 
 function makePngBuffer(size = 64) {
   const buf = Buffer.alloc(size, 0x00);
@@ -160,5 +161,33 @@ describe('Unit validations: word count, URLs, phones, CSV, HTML escaping, and fi
     expect(escapeHtml('<script>alert("xss")</script>')).toBe(
       '&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;'
     );
+  });
+
+  it('normalizes origins, auto-includes FRONTEND_URL and Vercel production origin, and validates wildcards', () => {
+    expect(normalizeOrigin(' https://agentathon-27.vercel.app/// ')).toBe(
+      'https://agentathon-27.vercel.app'
+    );
+
+    const loaded = loadEnv({
+      NODE_ENV: 'production',
+      SUPABASE_URL: 'https://test-project.supabase.co/rest/v1/',
+      SUPABASE_ANON_KEY: 'test-anon-key-placeholder',
+      SUPABASE_SERVICE_ROLE_KEY: 'test-service-role-key-placeholder',
+      FRONTEND_URL: 'https://custom-frontend.vercel.app/',
+      BACKEND_URL: 'https://agentathon-pzqc.onrender.com/',
+      ALLOWED_ORIGINS: 'http://localhost:3000/',
+    });
+
+    expect(loaded.FRONTEND_URL).toBe('https://custom-frontend.vercel.app');
+    expect(loaded.BACKEND_URL).toBe('https://agentathon-pzqc.onrender.com');
+    expect(loaded.allowedOrigins).toContain('http://localhost:3000');
+    expect(loaded.allowedOrigins).toContain('https://custom-frontend.vercel.app');
+    expect(loaded.allowedOrigins).toContain('https://agentathon-27.vercel.app');
+
+    expect(isOriginAllowed('https://agentathon-27.vercel.app', loaded.allowedOrigins)).toBe(true);
+    expect(isOriginAllowed('https://agentathon-27.vercel.app/', loaded.allowedOrigins)).toBe(true);
+    expect(isOriginAllowed('https://preview-123.vercel.app', ['https://*.vercel.app'])).toBe(true);
+    expect(isOriginAllowed('https://evil.example.com', loaded.allowedOrigins)).toBe(false);
+    expect(isOriginAllowed('https://evil.example.com', ['https://*.vercel.app'])).toBe(false);
   });
 });
