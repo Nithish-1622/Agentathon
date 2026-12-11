@@ -53,27 +53,29 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   state.info = renderer.info;
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.14, 0.25, 0.92);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.56, 0.45, 0.55);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
   /* ---------- textures ---------- */
-  const shojiTex = canvasTex(256, 384, drawShoji);
+  const drawWallPanel = (context, width, height) => drawShoji(context, width, height, true);
+  const shojiTex = canvasTex(256, 384, drawWallPanel);
   const shaftBays = 20;
-  const shaftPaper = canvasTex(256, 384, drawShoji, [2, shaftBays]);
+  const shaftPaper = canvasTex(256, 384, drawWallPanel, [2, shaftBays]);
   const woodTex = canvasTex(256, 256, drawWood, [1, 8]);
   const tatamiTex = canvasTex(128, 256, drawTatami);
 
   /* ---------- materials ---------- */
   // Lambert keeps per-pixel cost low; everything static is merged below into a few draw calls
   const M = {
-    shoji: new THREE.MeshLambertMaterial({ color: "#b89b4a", map: shojiTex, emissive: new THREE.Color("#e6b22e"), emissiveMap: shojiTex, emissiveIntensity: 0.15, side: THREE.DoubleSide }),
-    shaftWall: new THREE.MeshLambertMaterial({ color: "#b89b4a", map: shaftPaper, emissive: "#e6b22e", emissiveMap: shaftPaper, emissiveIntensity: 0.18 }),
+    // Keep the flat gold under the bloom threshold so the paper stays crisp.
+    shoji: new THREE.MeshBasicMaterial({ map: shojiTex, side: THREE.DoubleSide }),
+    shaftWall: new THREE.MeshBasicMaterial({ map: shaftPaper }),
     wood: new THREE.MeshLambertMaterial({ map: woodTex }),
     beam: new THREE.MeshLambertMaterial({ color: "#1d1808" }),
     gold: new THREE.MeshLambertMaterial({ color: "#8e6d0a", emissive: new THREE.Color("#3a2c00") }),
     tatami: new THREE.MeshLambertMaterial({ map: tatamiTex }),
-    lantern: new THREE.MeshLambertMaterial({ color: "#d99b38", emissive: new THREE.Color("#e09f1f"), emissiveIntensity: 0.75 }),
+    lantern: new THREE.MeshLambertMaterial({ color: "#d99b38", emissive: new THREE.Color("#e09f1f"), emissiveIntensity: 2.15 }),
   };
   // floating rooms/stairs (instanced only) dissolve as they near the lens, so a tumbling block never fills the view
   [M.shoji, M.wood, M.tatami, M.beam, M.gold].forEach((mat) => {
@@ -129,12 +131,6 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
       lin2.position.set(0, fy + 5.5, z);
       world.add(lin2);
       for (const side of [-1, 1]) {
-        for (let k = 0; k < 2; k++) {
-          const s = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 5.4), M.shoji);
-          s.position.set(side * 3.05, fy + 2.75, z - 2.2 - k * 2.6);
-          s.rotation.y = (-side * Math.PI) / 2;
-          world.add(s);
-        }
         lantern(-side * 2.4, fy + 4.8, z - 5, world);
       }
     }
@@ -149,6 +145,32 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
     const bottom = -222;
     const length = top - bottom;
     const middle = (top + bottom) / 2;
+    const addCorridorPanel = (side: number, startZ: number, endZ: number) => {
+      const panelLength = startZ - endZ;
+      const panelGeometry = new THREE.PlaneGeometry(5.4, panelLength);
+      const uv = panelGeometry.attributes.uv;
+      for (let i = 0; i < uv.count; i++) {
+        uv.setY(i, uv.getY(i) * panelLength / length);
+      }
+      panelGeometry.rotateZ(-Math.PI / 2);
+      panelGeometry.rotateY(-side * Math.PI / 2);
+      const panel = new THREE.Mesh(panelGeometry, M.shaftWall);
+      panel.position.set(side * 3.1, CASTLE_FLOOR_A + 2.75, (startZ + endZ) / 2);
+      world.add(panel);
+    };
+
+    // Stagger the entrance panels from left to right until the second date marker.
+    const secondGateZ = NIGHT_GATES[1].z;
+    const panelSpacing = 14;
+    const panelDepth = 9;
+    for (let z = 10, side = -1; z > secondGateZ; z -= panelSpacing, side *= -1) {
+      addCorridorPanel(side, z, Math.max(secondGateZ, z - panelDepth));
+    }
+
+    for (const side of [-1, 1]) {
+      addCorridorPanel(side, secondGateZ, lip);
+    }
+
     const wall = new THREE.PlaneGeometry(width, length);
     wall.rotateX(-Math.PI / 2);
     wall.translate(0, -half, 0);
@@ -409,7 +431,16 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 6.2), new THREE.MeshBasicMaterial({ color: "#ffc310", fog: false, toneMapped: false }));
   glow.position.z = -0.6;
   doorway.add(glow);
-  const doorL = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 6), M.shoji);
+  const doorPaper = canvasTex(256, 384, drawShoji);
+  const doorMaterial = new THREE.MeshLambertMaterial({
+    color: "#b89b4a",
+    map: doorPaper,
+    emissive: "#e6b22e",
+    emissiveMap: doorPaper,
+    emissiveIntensity: 0.58,
+    side: THREE.DoubleSide,
+  });
+  const doorL = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 6), doorMaterial);
   doorL.position.x = -1.6;
   doorway.add(doorL);
   const doorR = doorL.clone();
@@ -694,8 +725,8 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
     tickerUpdates.forEach((ticker) => {
       if (ticker.animated) ticker.draw(t);
     });
-    M.lantern.emissiveIntensity = 0.72 + Math.sin(t * 9) * 0.1 + Math.sin(t * 23) * 0.06 + lv * 0.45;
-    M.shoji.emissiveIntensity = 0.14 + lv * 0.1 + shiftKick * 0.06;
+    M.lantern.emissiveIntensity = 2.05 + Math.sin(t * 9) * 0.1 + Math.sin(t * 23) * 0.06 + lv * 0.45;
+    doorMaterial.emissiveIntensity = 0.57 + lv * 0.16 + shiftKick * 0.08;
     dustMat.size = 0.08 + lv * 0.12;
 
     // Leave the next board unobstructed before showing its event text.
@@ -723,7 +754,7 @@ export function startCastle(host: HTMLCanvasElement): (() => void) | undefined {
     doorR.position.x = 1.6 + open * 3.4;
     scene.fog.density = 0.026 - open * 0.012;
 
-    bloom.strength = 0.12 + lv * 0.15 + shiftKick * 0.08 + open * 0.12;
+    bloom.strength = 0.55 + lv * 0.18 + shiftKick * 0.1 + open * 0.14;
     renderer.toneMappingExposure = 1 + shiftKick * 0.05;
     composer.render();
   };

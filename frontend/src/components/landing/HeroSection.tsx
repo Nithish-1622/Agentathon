@@ -1,6 +1,7 @@
 import { ScrambleText } from "@/components/ui/motion-scramble-text";
 import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { ParticleTitle } from '@/components/ui/particle-title';
 import { CountdownTimer } from '../common/CountdownTimer';
 import './HeroSection.css';
@@ -70,9 +71,7 @@ export function HeroSection({ navigation, lightMode }: { navigation: ReactNode; 
         </p>
         <CountdownTimer className="orb-hero__countdown" revealHeading lightMode={lightMode} />
         <div className="orb-hero__actions">
-          <div className="orb-hero__status-box" role="status">
-            REGISTRATION OPEN SOON
-          </div>
+          <Link className="orb-hero__status-box" to="/submission">REGISTER NOW</Link>
           <a
             href="#problems-section"
             className="orb-hero__explore-btn"
