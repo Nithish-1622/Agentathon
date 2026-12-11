@@ -18,7 +18,7 @@ const CREW_MEMBERS: readonly { name: string; src: string }[] = [
   { name: 'Pranika', src: '/images/crew/pranika.jpg' },
   { name: 'Rahul', src: '/images/crew/rahul.jpg' },
   { name: 'Saadhana', src: '/images/crew/saadhana.jpg' },
-  { name: 'Samyukta R', src: CREW_AVATAR },
+  { name: 'Samyukta R', src: '/images/crew/samyukta.jpg' },
   { name: 'Shamil S J', src: '/images/crew/shamil.jpg' },
   { name: 'Vijai Roshan', src: '/images/crew/vijai-roshan.jpg' },
 ];
