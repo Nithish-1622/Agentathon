@@ -259,7 +259,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                 title="Thiran 2027 Official Website"
               >
                 <img
-                  src="/images/thiran-2027-logo.png"
+                  src="/images/thiran-2027-logo.webp"
                   alt="Sri Eshwar Thiran 2027 — Confluence of Talents"
                   className="h-14 w-auto max-w-[190px] object-contain object-left mix-blend-screen"
                 />

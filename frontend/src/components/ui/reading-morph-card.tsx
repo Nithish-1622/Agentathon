@@ -33,6 +33,7 @@ export interface ReadingMorphCardProps {
   height?: string
   /** Google Fonts stylesheet, or null to bring your own. */
   fontHref?: string | null
+  imageLoading?: "eager" | "lazy"
   className?: string
 }
 
@@ -192,6 +193,7 @@ export default function ReadingMorphCard({
   width = "460px",
   height = "544px",
   fontHref = FONT_HREF,
+  imageLoading = "lazy",
   className,
 }: ReadingMorphCardProps) {
   const cardRef = React.useRef<HTMLDivElement>(null)
@@ -546,7 +548,7 @@ export default function ReadingMorphCard({
             aria-hidden={j === current ? undefined : true}
             width={1536}
             height={1024}
-            loading="eager"
+            loading={imageLoading}
             decoding="async"
             draggable={false}
             style={{ maxWidth: "none", width: "100%", height: "100%" }}

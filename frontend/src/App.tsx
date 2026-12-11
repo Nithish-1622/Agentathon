@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useState, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { AdminAuthProvider } from './components/agentathon-admin/AdminAuthContext';
 import { AdminProtectedRoute } from './components/agentathon-admin/AdminProtectedRoute';
 import { Navbar } from './components/common/Navbar';
+import { LandingPreloader } from './components/common/LandingPreloader';
 import { Footer } from './components/common/Footer';
 import { HeroSection } from './components/landing/HeroSection';
 import { AgentathonDetailsSection } from './components/landing/AgentathonDetailsSection';
@@ -66,6 +67,17 @@ const MainAppContent: React.FC = () => {
   const { isLoading: isAuthLoading } = useAuth();
   const [activeTab, setActiveTab] = useState<string>('home');
   const [lightMode, setLightMode] = useState(false);
+  const [heroVideoProgress, setHeroVideoProgress] = useState(0);
+  const [heroVideoReady, setHeroVideoReady] = useState(false);
+
+  const handleHeroVideoProgress = useCallback((ratio: number) => {
+    setHeroVideoProgress((prev) => Math.max(prev, ratio));
+  }, []);
+
+  const handleHeroVideoReady = useCallback(() => {
+    setHeroVideoProgress(1);
+    setHeroVideoReady(true);
+  }, []);
 
   // Synchronize state with browser URL hash
   useEffect(() => {
@@ -286,13 +298,27 @@ const MainAppContent: React.FC = () => {
 
   return (
     <div className={`min-h-screen flex flex-col bg-[#060a0e] text-white font-sans selection:bg-[#dcae26] selection:text-[#060a0e] relative${lightMode ? ' theme-light' : ''}`}>
+      <LandingPreloader
+        heroVideoProgress={heroVideoProgress}
+        heroVideoReady={heroVideoReady}
+      />
+
       {/* Static Black + gold Gold Atmospheric Background */}
       <div
         aria-hidden="true"
         className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_80%_60%_at_15%_15%,rgba(220, 174, 38, 0.12),transparent_65%),radial-gradient(ellipse_75%_60%_at_85%_85%,rgba(185, 146, 28, 0.1),transparent_65%)]"
       />
 
-      {activeTab.endsWith('-portal') ? siteNavigation : <HeroSection navigation={siteNavigation} lightMode={lightMode} />}
+      {activeTab.endsWith('-portal') ? (
+        siteNavigation
+      ) : (
+        <HeroSection
+          navigation={siteNavigation}
+          lightMode={lightMode}
+          onVideoProgress={handleHeroVideoProgress}
+          onVideoReady={handleHeroVideoReady}
+        />
+      )}
 
       <main className="flex-grow relative z-10">
         <React.Suspense
