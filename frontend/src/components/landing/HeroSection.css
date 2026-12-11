@@ -57,6 +57,14 @@
   filter: url(#orb-wordmark-transparency) brightness(0) invert(1);
 }
 .orb-hero__tagline { font: 400 clamp(0.95rem, 1.35vw, 1.4rem) 'Space Grotesk', sans-serif; letter-spacing: 0.01em; }
+.orb-hero__dept-wave {
+  font-family: 'Milker', sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.88rem, 1.18vw, 1.24rem);
+  line-height: 1.35;
+  letter-spacing: 0.035em;
+  text-align: center;
+}
 .orb-hero__countdown {
   --countdown-size: clamp(1.25rem, 3.65vw, 3.15rem);
   --countdown-gap: clamp(.35rem, 1vw, .9rem);

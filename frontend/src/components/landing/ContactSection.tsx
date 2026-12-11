@@ -5,44 +5,49 @@ import ReadingMorphCard from '../ui/reading-morph-card';
 
 const CREW_AVATAR = '/images/crew-avatar.png';
 
-const CREW_MEMBERS: readonly { name: string; src: string }[] = [
-  { name: 'Deepak', src: '/images/crew/deepak.jpg' },
-  { name: 'Deepalakshmi S', src: '/images/crew/deepalakshmi.jpg' },
-  { name: 'Jayanth', src: CREW_AVATAR },
-  { name: 'Jayanth Pravin', src: CREW_AVATAR },
-  { name: 'Kamalesh Kumar', src: '/images/crew/kamalesh.jpg' },
-  { name: 'Kungumapriyaa M', src: CREW_AVATAR },
-  { name: 'Nithish S', src: '/images/crew/nithish.jpg' },
-  { name: 'Pavithran', src: '/images/crew/pavithran.jpg' },
-  { name: 'Pramod', src: '/images/crew/pramod.jpg' },
-  { name: 'Pranika', src: '/images/crew/pranika.jpg' },
-  { name: 'Rahul', src: '/images/crew/rahul.jpg' },
-  { name: 'Saadhana', src: '/images/crew/saadhana.jpg' },
-  { name: 'Samyukta R', src: '/images/crew/samyukta.jpg' },
-  { name: 'Shamil S J', src: '/images/crew/shamil.jpg' },
-  { name: 'Vijai Roshan', src: '/images/crew/vijai-roshan.jpg' },
+// Ordered: IIIrd year (III AI&DS) alphabetically first, then IInd year (II AI&DS) alphabetically
+const CREW_MEMBERS: readonly { name: string; role: string; src: string }[] = [
+  { name: 'Jayanth E', role: 'III AI&DS', src: CREW_AVATAR },
+  { name: 'Jayanth Pravin R P', role: 'III AI&DS', src: CREW_AVATAR },
+  { name: 'Kungumapriyaa M', role: 'III AI&DS', src: CREW_AVATAR },
+  { name: 'Nithish S', role: 'III AI&DS', src: '/images/crew/nithish.jpg' },
+  { name: 'Pramod K', role: 'III AI&DS', src: '/images/crew/pramod.jpg' },
+  { name: 'Rahul R', role: 'III AI&DS', src: '/images/crew/rahul.jpg' },
+  { name: 'Deepak M S', role: 'II AI&DS', src: '/images/crew/deepak.jpg' },
+  { name: 'Deepalakshmi S', role: 'II AI&DS', src: '/images/crew/deepalakshmi.jpg' },
+  { name: 'Kamalesh Kumar R', role: 'II AI&DS', src: '/images/crew/kamalesh.jpg' },
+  { name: 'Pavithran P N', role: 'II AI&DS', src: '/images/crew/pavithran.jpg' },
+  { name: 'Pranika R', role: 'II AI&DS', src: '/images/crew/pranika.jpg' },
+  { name: 'Saadhana S', role: 'II AI&DS', src: '/images/crew/saadhana.jpg' },
+  { name: 'Samyukta R', role: 'II AI&DS', src: '/images/crew/samyukta.jpg' },
+  { name: 'Shamil S J', role: 'II AI&DS', src: '/images/crew/shamil.jpg' },
+  { name: 'Vijai Roshan J P', role: 'II AI&DS', src: '/images/crew/vijai-roshan.jpg' },
 ];
 
 const CREW_REEL_ITEMS: CrewCarouselItem[] = CREW_MEMBERS.map((member) => ({
   src: member.src,
   alt: member.name,
   title: member.name,
+  role: member.role,
 }));
 
 const CREW_CONTACTS = [
   {
-    name: 'Deepak',
+    name: 'Deepak M S',
+    role: 'II AI&DS',
     email: 'deepak@sece.ac.in',
     contact: '+91 93611 37378',
     src: '/images/crew/deepak.jpg',
   },
   {
     name: 'Deepalakshmi S',
+    role: 'II AI&DS',
     contact: '+91 90435 69280',
     src: '/images/crew/deepalakshmi.jpg',
   },
   {
-    name: 'Kamalesh Kumar',
+    name: 'Kamalesh Kumar R',
+    role: 'II AI&DS',
     email: 'kamalesh@sece.ac.in',
     contact: '+91 63835 25774',
     src: '/images/crew/kamalesh.jpg',
@@ -100,11 +105,12 @@ export const ContactSection: React.FC = () => {
             <ReadingMorphCard
               key={person.name}
               width="100%"
-              height="290px"
+              height="360px"
               title={person.name}
-              author=""
+              author={person.role}
               open={false}
               hideActionButton
+              minimalScrim
               scenes={[{ src: person.src, alt: person.name }]}
               stats={[
                 { value: person.contact, label: 'Contact' },

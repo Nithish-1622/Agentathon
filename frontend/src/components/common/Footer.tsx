@@ -7,12 +7,12 @@ interface FooterProps {
 }
 
 const EXPLORE_LINKS = [
-  'Hackathons',
-  'Tech Fest',
-  'Spotlight Events',
-  'Cultural Contests',
-  'Sports',
-  'Celebrity Shows',
+  { label: 'Hackathons', href: 'https://thiran.sece.ac.in/hackathons' },
+  { label: 'Tech Fest', href: 'https://thiran.sece.ac.in/tech-fest' },
+  { label: 'Spotlight Events', href: 'https://thiran.sece.ac.in/spotlight-events' },
+  { label: 'Cultural Contests', href: 'https://thiran.sece.ac.in/cultural-contests' },
+  { label: 'Sports', href: 'https://thiran.sece.ac.in/sports' },
+  { label: 'Celebrity Shows', href: 'https://thiran.sece.ac.in/celebrity-shows' },
 ] as const;
 
 const REGISTRATION_CONTACTS = [
@@ -275,15 +275,16 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
             <nav aria-label="Explore Thiran">
               <h4 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">Explore</h4>
               <ul className="space-y-3 text-sm text-neutral-300">
-                {EXPLORE_LINKS.map((label) => (
+                {EXPLORE_LINKS.map(({ label, href }) => (
                   <li key={label}>
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('event-details')}
-                      className="flex min-h-11 min-w-11 items-center cursor-pointer transition-colors hover:text-gold-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400"
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-11 min-w-11 items-center transition-colors hover:text-gold-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400"
                     >
                       {label}
-                    </button>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -330,7 +331,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
               </ul>
               <p className="mb-2 mt-6 text-xs font-bold uppercase tracking-wide text-gold-400">Venue</p>
               <a
-                href="https://www.google.com/maps/place/Sri+Eshwar+College+of+Engineering,+Coimbatore/@10.8279133,77.0579419,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba84ee37569ae7f:0x3c5b1824b6e79192!8m2!3d10.827908!4d77.0605168!16s%2Fg%2F1tdyp6pq?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+                href="https://maps.app.goo.gl/D6kpxKsRWvSc6cPr6"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center text-sm leading-6 text-neutral-300 transition-colors hover:text-gold-200"
@@ -340,8 +341,24 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
             </div>
           </div>
 
-          <div className="mt-10 border-t border-white/10 pt-5 text-center text-xs tracking-wide text-neutral-500">
-            THIRAN 2027 <span className="px-1 text-gold-500">·</span> CONFLUENCE OF TALENTS
+          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 text-center text-xs tracking-wide text-neutral-500 sm:flex-row">
+            <span>
+              THIRAN 2027 <span className="px-1 text-gold-500">·</span> CONFLUENCE OF TALENTS
+            </span>
+            <div className="flex flex-wrap items-center justify-center gap-5 text-neutral-400">
+              <a href="https://www.instagram.com/srieshwar_cbe/" target="_blank" rel="noopener noreferrer" className="hover:text-gold-300 transition-colors">
+                Instagram
+              </a>
+              <a href="https://www.linkedin.com/school/srieshwar/posts/" target="_blank" rel="noopener noreferrer" className="hover:text-gold-300 transition-colors">
+                LinkedIn
+              </a>
+              <a href="https://www.youtube.com/@srieshwar" target="_blank" rel="noopener noreferrer" className="hover:text-gold-300 transition-colors">
+                YouTube
+              </a>
+              <a href="https://x.com/srieshwar_cbe" target="_blank" rel="noopener noreferrer" className="hover:text-gold-300 transition-colors">
+                X
+              </a>
+            </div>
           </div>
         </div>
       </footer>
