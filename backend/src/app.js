@@ -4,7 +4,7 @@ import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import compression from 'compression';
 import swaggerUi from 'swagger-ui-express';
-import { env } from './config/env.js';
+import { env, isOriginAllowed } from './config/env.js';
 import { loadOpenApiSpec } from './config/swagger.js';
 import { createPublicRoutes } from './routes/public.routes.js';
 import { createSubmissionRoutes } from './routes/submission.routes.js';
@@ -27,7 +27,7 @@ export function createApp(deps = {}) {
     cors({
       origin(origin, callback) {
         if (!origin) return callback(null, true);
-        if (env.allowedOrigins.includes(origin)) {
+        if (isOriginAllowed(origin, env.allowedOrigins)) {
           return callback(null, true);
         }
         return callback(new Error('Not allowed by CORS'));

@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { env } from '../config/env.js';
+import { env, isOriginAllowed } from '../config/env.js';
 import { ApiError } from '../utils/ApiError.js';
 import { CSRF_COOKIE_NAME } from './auth.middleware.js';
 
@@ -25,7 +25,7 @@ export function createCsrfProtection(allowedOrigins = env.allowedOrigins) {
     }
 
     const origin = req.headers.origin;
-    if (origin && !allowedOrigins.includes(origin)) {
+    if (origin && !isOriginAllowed(origin, allowedOrigins)) {
       return next(new ApiError(403, 'Forbidden: Cross-origin request blocked'));
     }
 
