@@ -52,15 +52,15 @@ export const ContactSection: React.FC = () => {
       className="crew-section relative isolate scroll-mt-20 overflow-hidden border-t border-black/15 py-20 sm:py-24"
     >
       <div className="w-full px-5 sm:px-8">
-        {/* Heading in BBH Bartle */}
+        {/* Heading in Milker */}
         <h2
-          className="crew-heading text-left text-[clamp(32px,5.2vw,68px)] uppercase leading-[0.94] tracking-tight"
-          style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
+          className="crew-heading text-center text-[clamp(32px,5.2vw,68px)] uppercase leading-[0.94] tracking-tight"
+          style={{ fontFamily: "'Milker', sans-serif", fontWeight: 400 }}
         >
           MEET OUR{' '}
           <span
             className="crew-heading-accent"
-            style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
+            style={{ fontFamily: "'Milker', sans-serif", fontWeight: 400 }}
           >
             CREW
           </span>

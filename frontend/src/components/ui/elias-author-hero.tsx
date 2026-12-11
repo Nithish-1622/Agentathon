@@ -1488,7 +1488,7 @@ const BLOCK_CSS = `
   --color-ea-muted: #a3a3a3;
   --color-ea-paper: #0a0a0b;
 
-  --font-ea-display: 'BBH Bartle', 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-ea-display: 'Milker', 'Outfit', ui-sans-serif, system-ui, sans-serif;
   --font-ea-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   --font-ea-mono: 'Space Grotesk', ui-monospace, monospace;
 }
@@ -1512,7 +1512,7 @@ const BLOCK_CSS = `
   .ea-hero .ea-name *,
   .ea-splash-name,
   .ea-splash-name * {
-    font-family: 'BBH Bartle', sans-serif !important;
+    font-family: 'Milker', sans-serif !important;
     font-weight: 400 !important;
   }
   .font-ea-sans { font-family: var(--font-ea-sans); }

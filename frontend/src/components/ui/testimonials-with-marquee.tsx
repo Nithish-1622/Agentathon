@@ -30,7 +30,7 @@ export function TestimonialsSection({
         <div className="flex w-full flex-col items-center gap-4 px-5">
           <h2
             className="max-w-full text-[clamp(18px,5.5vw,56px)] uppercase leading-[0.95] tracking-tight text-white"
-            style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
+            style={{ fontFamily: "'Milker', sans-serif", fontWeight: 400 }}
           >
             {title}
           </h2>

@@ -96,7 +96,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ setActiveTab }) => {
           </p>
           <h2
             className="flex items-center justify-center gap-1 text-5xl font-normal uppercase leading-none tracking-[-0.02em] sm:text-6xl"
-            style={{ fontFamily: "'BBH Bartle', sans-serif" }}
+            style={{ fontFamily: "'Milker', sans-serif" }}
           >
             <span>F</span>
             <img

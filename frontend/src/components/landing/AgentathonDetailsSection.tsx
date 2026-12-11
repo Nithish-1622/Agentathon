@@ -242,7 +242,7 @@ export const AgentathonDetailsSection: React.FC = () => {
       <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
         <h2
           className="text-center text-[clamp(1.25rem,6.5vw,3rem)] uppercase tracking-wide text-white sm:text-5xl"
-          style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
+          style={{ fontFamily: "'Milker', sans-serif", fontWeight: 400 }}
         >
           PROBLEM STATEMENTS
         </h2>
@@ -298,7 +298,7 @@ export const AgentathonDetailsSection: React.FC = () => {
         <div className="text-left">
           <h2
             className="text-3xl uppercase tracking-wide text-white sm:text-5xl"
-            style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
+            style={{ fontFamily: "'Milker', sans-serif", fontWeight: 400 }}
           >
             RULES &amp; GUIDELINES
           </h2>
@@ -372,13 +372,13 @@ export const AgentathonDetailsSection: React.FC = () => {
         transition: 'background-color 1400ms ease-in-out, color 1400ms ease-in-out',
       }}
     >
-      {/* Giant BBH Bartle Background Text on Prize Card Hover */}
+      {/* Giant Milker Background Text on Prize Card Hover */}
       {hoveredPrizeRank && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 flex w-full select-none items-center justify-center overflow-hidden text-center uppercase leading-none opacity-[0.18]"
           style={{
-            fontFamily: "'BBH Bartle', sans-serif",
+            fontFamily: "'Milker', sans-serif",
             fontWeight: 400,
             fontSize: 'clamp(2.5rem, 10.2vw, 12.5rem)',
             letterSpacing: '0.06em',
@@ -413,7 +413,7 @@ export const AgentathonDetailsSection: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-4xl text-center">
         <h2
           className="text-center text-3xl uppercase tracking-wide sm:text-5xl"
-          style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
+          style={{ fontFamily: "'Milker', sans-serif", fontWeight: 400 }}
         >
           PRIZE POOL
         </h2>
@@ -461,7 +461,7 @@ export const AgentathonDetailsSection: React.FC = () => {
       <div className="mx-auto max-w-6xl text-center">
         <h2
           className="text-[clamp(1.25rem,8vw,3.75rem)] uppercase leading-none tracking-wide text-white sm:text-6xl"
-          style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
+          style={{ fontFamily: "'Milker', sans-serif", fontWeight: 400 }}
         >
           Our Sponsors
         </h2>

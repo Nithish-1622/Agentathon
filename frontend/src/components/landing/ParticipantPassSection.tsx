@@ -61,7 +61,7 @@ export const ParticipantPassSection = () => {
           </p>
           <h2
             className="text-3xl font-normal uppercase leading-tight tracking-[0.03em] text-white sm:text-5xl"
-            style={{ fontFamily: "'BBH Bartle', sans-serif" }}
+            style={{ fontFamily: "'Milker', sans-serif" }}
           >
             Make the invite official
           </h2>
