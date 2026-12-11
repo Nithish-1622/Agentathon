@@ -6,20 +6,20 @@ import ReadingMorphCard from '../ui/reading-morph-card';
 const CREW_AVATAR = '/images/crew-avatar.png';
 
 const CREW_NAMES = [
+  'Deepak',
+  'Deepalakshmi S',
+  'Jayanth',
+  'Jayanth Pravin',
+  'Kamalesh Kumar',
+  'Kungumapriyaa M',
   'Nithish S',
+  'Pramod',
+  'Pranika',
+  'Rahul',
+  'Saadhana',
+  'Samyukta R',
   'Shamil S J',
   'Vijai Roshan',
-  'Rahul',
-  'Jayanth Pravin',
-  'Jayanth',
-  'Pramod',
-  'Saadhana',
-  'Pranika',
-  'Samyukta R',
-  'Kungumapriyaa M',
-  'Deepak',
-  'DEEPALAKSHMI S',
-  'Kamalesh Kumar',
 ] as const;
 
 const CREW_REEL_ITEMS: CrewCarouselItem[] = CREW_NAMES.map((name) => ({
@@ -35,7 +35,7 @@ const CREW_CONTACTS = [
     contact: '+91 93611 37378',
   },
   {
-    name: 'DEEPALAKSHMI S',
+    name: 'Deepalakshmi S',
     contact: '+91 90435 69280',
   },
   {
