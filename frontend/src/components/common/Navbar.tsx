@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Bell, BellOff, Menu, Moon, Sun, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Bell, Menu, Moon, Sun, X } from 'lucide-react';
+import { GlowDialog } from '../ui/glow-dialog';
+import { ANNOUNCEMENTS, AnnouncementTicker } from './AnnouncementTicker';
 import './Navbar.css';
 
 interface NavbarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
-  showImportantBanner: boolean;
-  onToggleImportantBanner: () => void;
   lightMode: boolean;
   onToggleTheme: () => void;
 }
@@ -27,13 +27,11 @@ const NAV_ITEMS = [
 export const Navbar: React.FC<NavbarProps> = ({
   activeTab,
   setActiveTab,
-  showImportantBanner,
-  onToggleImportantBanner,
   lightMode,
   onToggleTheme,
 }) => {
+  const [announcementsOpen, setAnnouncementsOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const navigate = useNavigate();
 
   const selectTab = (tabId: string) => {
     setActiveTab(tabId);
@@ -58,6 +56,15 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <div className="sg-navigation">
+      {announcementsOpen && (
+        <GlowDialog title="Announcement" onClose={() => setAnnouncementsOpen(false)}>
+          <ul className="announcement-list">
+            {ANNOUNCEMENTS.map(({ text, emphasis }) => (
+              <li key={text}>{text}{emphasis && <> <strong>{emphasis}</strong>.</>}</li>
+            ))}
+          </ul>
+        </GlowDialog>
+      )}
       <header className="sg-site-header">
         <div className="sg-nav-shell">
           <button
@@ -78,15 +85,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               className="sg-nav-utility-action"
-              aria-label={showImportantBanner ? 'Hide important banner' : 'Show important banner'}
-              aria-pressed={showImportantBanner}
-              title={showImportantBanner ? 'Hide important banner' : 'Show important banner'}
-              onClick={onToggleImportantBanner}
+              aria-label="Announcement"
+              aria-haspopup="dialog"
+              title="Announcement"
+              onClick={() => setAnnouncementsOpen(true)}
             >
-              {showImportantBanner ? <BellOff aria-hidden="true" /> : <Bell aria-hidden="true" />}
-              <span className="sg-nav-utility-label">
-                {showImportantBanner ? 'Hide Important' : 'Show Important'}
-              </span>
+              <Bell aria-hidden="true" />
+              <span className="sg-nav-utility-label">Announcement</span>
             </button>
             <button
               type="button"
@@ -99,16 +104,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               {lightMode ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
               <span className="sg-nav-utility-label">{lightMode ? 'Dark mode' : 'Light mode'}</span>
             </button>
-            <button
-              type="button"
+            <Link
               className="sg-register-action"
-              onClick={() => {
-                setMenuOpen(false);
-                navigate('/submission');
-              }}
+              to="/submission"
+              onClick={() => setMenuOpen(false)}
             >
-              Register <ArrowUpRight aria-hidden="true" />
-            </button>
+              REGISTER NOW
+            </Link>
             <button
               type="button"
               className="sg-mobile-menu-toggle"
@@ -122,6 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
         {menuOpen && renderLinks('sg-mobile-nav-links')}
       </header>
+      <AnnouncementTicker />
     </div>
   );
 };

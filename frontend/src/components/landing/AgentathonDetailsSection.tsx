@@ -1,15 +1,33 @@
 import React, { useEffect, useState } from 'react';
 import ReadingMorphCard from '../ui/reading-morph-card';
-// Uncomment when releasing Problem Statements:
+import { TiltCard } from '../ui/be-ui-tilt-card';
+import { GlowDialog } from '../ui/glow-dialog';
+import briefs from '../../data/problem-briefs.json';
 import BlinkingAgentathonBanner from '../BlinkingAgentathonBanner';
-// import { TravelCard } from '../ui/card-7';
 import { HackathonStepsCarousel } from './HackathonStepsCarousel';
 import { ParticleTextEffect, TEAM_PARTICLE_ITEMS } from '../ui/particle-text-effect';
 import { PrizePodiumCards } from '../ui/prize-podium-cards';
 import '../ui/prize-podium-cards.css';
 import { TiltedGridHero, type TiltedGridImage } from '../ui/tilted-grid-hero';
 import { TimelineCastle } from './TimelineCastle';
-// import { AGENTATHON_PROBLEMS, type AgentathonProblem } from '../../data/problems';
+
+const specialAwards = [
+  {
+    title: 'Agentic Frontier',
+    category: 'Best Innovation',
+    description: 'Recognises the team presenting the most creative, original, and impactful solution through innovative thinking, technical excellence, intelligent agent capabilities, and practical real-world applications.',
+  },
+  {
+    title: 'Synergy Supreme',
+    category: 'Best Teamwork',
+    description: 'Recognises the team demonstrating exceptional collaboration, coordination, effective role distribution, and seamless integration of multiple agents to achieve a common objective.',
+  },
+  {
+    title: 'Venture Catalyst',
+    category: 'Best Startup Pitch',
+    description: 'Recognises the team presenting the strongest entrepreneurial vision through business model viability, market potential, scalability, customer value, and startup readiness.',
+  },
+] as const;
 
 const sponsorPlaceholderImages: TiltedGridImage[] = Array.from({ length: 8 }, (_, index) => ({
   src: '/images/sponsor-placeholder.svg',
@@ -112,43 +130,7 @@ export const AgentathonDetailsSection: React.FC = () => {
     ? PRIZE_DIFFUSION[hoveredPrizeRank].states[prizeDiffusionStep]
     : null;
 
-  const LOCKED_PLACEHOLDER_PROBLEMS = [
-    'PS-01',
-    'PS-02',
-    'PS-03',
-    'PS-04',
-    'PS-05',
-    'PS-06',
-  ];
-
-  /* Uncomment when releasing Problem Statements:
-  const [selectedProblem, setSelectedProblem] = useState<AgentathonProblem | null>(null);
-  const [lockedPsId, setLockedPsId] = useState<string | null>(() => {
-    try {
-      const saved = localStorage.getItem('vyugam_selected_ps');
-      return saved ? JSON.parse(saved)?.id || null : null;
-    } catch {
-      return null;
-    }
-  });
-
-  const filteredProblems =
-    psTrackFilter === 'All'
-      ? AGENTATHON_PROBLEMS
-      : AGENTATHON_PROBLEMS.filter((p) => p.domain_bucket === psTrackFilter);
-
-  const handleLockProblem = (ps: AgentathonProblem) => {
-    setLockedPsId(ps.id);
-    localStorage.setItem(
-      'vyugam_selected_ps',
-      JSON.stringify({
-        id: ps.id,
-        title: ps.title,
-        category: ps.domain_bucket,
-      }),
-    );
-  };
-  */
+  const [brief, setBrief] = useState<(typeof briefs)[number] | null>(null);
 
   return (
   <div className="bg-[#060a0e] text-white">
@@ -256,7 +238,6 @@ export const AgentathonDetailsSection: React.FC = () => {
       </div>
     </section>
 
-    {/* 2. Problem Statements — Golden glossy cards until release (uncomment original section below when releasing) */}
     <section id="problems-section" className="scroll-mt-24 border-t border-white/10 bg-[#060a0e] py-20">
       <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
         <h2
@@ -274,126 +255,42 @@ export const AgentathonDetailsSection: React.FC = () => {
         </p>
       </div>
 
-      {/* Golden Glossy Mystery Cards Grid (No Lock Option) */}
-      <div className="mx-auto mt-10 grid max-w-6xl grid-cols-1 gap-7 px-5 md:grid-cols-2 xl:grid-cols-3 sm:px-8">
-        {LOCKED_PLACEHOLDER_PROBLEMS.map((psId) => (
+      <div className="mx-auto mt-10 grid max-w-6xl grid-cols-1 gap-7 px-5 sm:px-8 md:grid-cols-2 xl:grid-cols-3">
+        {briefs.map(problem => (
           <ReadingMorphCard
-            key={psId}
+            key={problem.id}
             width="100%"
             height="490px"
-            title="Yet to be revealed"
-            author="AI Agentathon 2027"
-            synopsis="Yet to be revealed. Problem statements will be unveiled on release day."
-            hideActionButton
-            minimalScrim
-            scenes={[{ src: '/images/locked-ps-gold.svg', alt: 'Yet to be revealed' }]}
+            className="rmc-card--gold"
+            title={problem.name}
+            author={problem.domain}
+            synopsis={problem.summary}
+            scenes={[{ src: problem.image, alt: '' }]}
             stats={[
-              { value: psId, label: 'PS Code' },
-              { value: 'Software', label: 'Domain' },
+              { value: problem.id, label: 'PS Code' },
+              { value: problem.domain, label: 'Domain' },
               { value: '0', label: 'Registered' },
-              { value: 'Locked', label: 'Status', restOnly: true },
+              { value: 'LIVE', label: 'Status' },
             ]}
+            hideActionButton
+            onResume={() => setBrief(problem)}
           />
         ))}
       </div>
-    </section>
-
-    {/* COMMENTED OUT UNTIL RELEASE — Original Problem Statements Division:
-    {-- 2. Problem Statements (4 Software, 2 Hardware) --}
-    <section id="problems-section" className="scroll-mt-24 border-t border-white/10 bg-[#060a0e] py-20">
-      <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
-        <h2
-          className="text-center text-[clamp(1.25rem,6.5vw,3rem)] uppercase tracking-wide text-white sm:text-5xl"
-          style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
-        >
-          PROBLEM STATEMENTS
-        </h2>
-        <p
-          className="mt-5 text-sm leading-relaxed text-neutral-300 sm:text-base"
-          style={{ fontFamily: "'DM Sans', sans-serif" }}
-        >
-          Every challenge must be solved using autonomous, tool-using AI agents that can reason,
-          collaborate, and execute real-world workflows with measurable impact.
-        </p>
-      </div>
-
-      {-- Track Filter Pills --}
-      <div className="problem-track-filters mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-center gap-2 px-5 sm:px-8">
-        {(['All', 'Software', 'Hardware'] as const).map((track) => {
-          const active = psTrackFilter === track;
-          const count =
-            track === 'All'
-              ? AGENTATHON_PROBLEMS.length
-              : AGENTATHON_PROBLEMS.filter((p) => p.domain_bucket === track).length;
-          return (
-            <button
-              key={track}
-              type="button"
-              onClick={() => setPsTrackFilter(track)}
-              className={`problem-track-filter border px-4 py-1.5 text-xs font-bold uppercase tracking-widest transition-colors ${
-                active
-                  ? 'border-gold-400 bg-gold-400 text-[#060a0e]'
-                  : 'border-white/15 bg-white/5 text-neutral-300 hover:border-gold-500/60 hover:text-white'
-              }`}
-            >
-              {track} ({count})
-            </button>
-          );
-        })}
-      </div>
-
-      {-- Problem Statements Morph Cards Grid --}
-      <div className="mx-auto mt-10 grid max-w-6xl grid-cols-1 gap-7 px-5 md:grid-cols-2 xl:grid-cols-3 sm:px-8">
-        {filteredProblems.map((ps) => {
-          const isLocked = lockedPsId === ps.id;
-          return (
-            <ReadingMorphCard
-              key={ps.id}
-              width="100%"
-              height="490px"
-              title={ps.title}
-              author={ps.organization}
-              synopsis={ps.description}
-              resumeLabel={isLocked ? 'Locked ✓' : 'Lock PS'}
-              onResume={() => setSelectedProblem(ps)}
-              scenes={[{ src: ps.image, alt: ps.title }]}
-              stats={[
-                { value: ps.id, label: 'PS Code' },
-                { value: ps.domain_bucket, label: 'Track' },
-                { value: `${ps.submissions_count}`, label: 'Registered' },
-                { value: ps.complexity, label: 'Level', restOnly: true },
-              ]}
-            />
-          );
-        })}
-      </div>
-
-      {-- Blurred Card-7 Modal View on Click --}
-      {selectedProblem && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#060a0e]/75 p-4 backdrop-blur-md"
-          onClick={() => setSelectedProblem(null)}
-        >
-          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-lg">
-            <TravelCard
-              imageUrl={selectedProblem.image}
-              imageAlt={selectedProblem.title}
-              problemId={selectedProblem.id}
-              category={selectedProblem.domain_bucket}
-              title={selectedProblem.title}
-              subtitle={selectedProblem.organization}
-              overview={selectedProblem.description}
-              outcome={selectedProblem.desired_outcome}
-              complexity={selectedProblem.complexity}
-              isLocked={lockedPsId === selectedProblem.id}
-              onLockProblem={() => handleLockProblem(selectedProblem)}
-              onClose={() => setSelectedProblem(null)}
-            />
-          </div>
-        </div>
+      {brief && (
+        <GlowDialog title={brief.title} onClose={() => setBrief(null)}>
+          <p className="font-semibold text-[#ffcf67]">{brief.id} · {brief.domain}</p>
+          <p>{brief.industry}</p>
+          <h3>Problem</h3>
+          <p>{brief.problem}</p>
+          <h3>What to build</h3>
+          <p>{brief.build}</p>
+          <ul>{brief.tasks.map(task => <li key={task}>{task}</li>)}</ul>
+          <h3>Data and tools</h3>
+          <p>{brief.data}</p>
+        </GlowDialog>
       )}
     </section>
-    */}
 
     {/* 3. Rules & Guidelines + 5-Step Carousel */}
     <section id="rules" className="relative scroll-mt-24 overflow-hidden border-t border-white/10 bg-[#060a0e] px-5 py-20 text-white sm:px-8">
@@ -539,28 +436,21 @@ export const AgentathonDetailsSection: React.FC = () => {
           Single-round on-campus hackathon where participants complete a <strong className="bg-gold-400 px-2 py-0.5 text-[#060a0e]">₹400 per person</strong> registration fee via Ticket9.
         </p>
 
-        {/* Three Full-Fledged Dimensional Glossy Gold Cards: SPECIAL / AWARDS / SOON */}
-        <div className="mx-auto mt-10 grid w-full max-w-4xl grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
-          {(['SPECIAL', 'AWARDS', 'SOON'] as const).map((word) => (
-            <div
-              key={word}
-              className="group relative flex min-h-[120px] items-center justify-center overflow-hidden rounded-[1.5rem] border border-[#fff5c4]/85 bg-gradient-to-br from-[#fff5b8] via-[#e2b93b] to-[#a6780c] px-6 py-8 shadow-[0_18px_40px_rgba(220,174,38,0.28),0_6px_0_#7d5908,inset_0_2px_0_rgba(255,255,255,0.8)] transition-all duration-300 hover:-translate-y-1.5 sm:min-h-[145px]"
+        <h3 id="special-awards-title" className="mt-12 font-['Outfit'] text-2xl font-extrabold tracking-wide sm:text-3xl">SPECIAL AWARDS</h3>
+        <div role="group" aria-labelledby="special-awards-title" className="mx-auto mt-6 grid w-full max-w-5xl grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
+          {specialAwards.map(award => (
+            <TiltCard
+              key={award.title}
+              className="group isolate flex flex-col items-center rounded-[1.5rem] border border-[#fff5c4]/85 bg-gradient-to-br from-[#fff5c8] via-[#e4c364] to-[#ba9134] px-6 py-8 text-center text-[#211605] shadow-[0_18px_40px_rgba(220,174,38,0.28),0_6px_0_#7d5908,inset_0_2px_0_rgba(255,255,255,0.8)] [--tilt-glare-color:#fff]"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/55 to-transparent"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[200%]"
-              />
-              <span
-                className="relative z-10 text-2xl font-black uppercase tracking-[0.18em] text-[#060a0e] sm:text-3xl"
-                style={{ fontFamily: "'Outfit', sans-serif" }}
-              >
-                {word}
-              </span>
-            </div>
+              <h4 className="font-['Outfit'] text-xl leading-tight font-black uppercase">
+                {award.title} <span className="block">Award</span>
+              </h4>
+              <img src="/images/special-award-trophy.png" alt="" width={980} height={980}
+                className="my-5 w-48 max-w-full mix-blend-multiply" loading="lazy" />
+              <p className="text-base font-bold">{award.category}</p>
+              <p className="mt-4 text-sm leading-relaxed">{award.description}</p>
+            </TiltCard>
           ))}
         </div>
       </div>

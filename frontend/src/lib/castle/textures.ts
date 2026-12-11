@@ -24,12 +24,16 @@ export function canvasTex(
   return t;
 }
 
-export const drawShoji: CanvasDrawer = (g, w, h) => {
-  const grd = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, h * 0.7);
-  grd.addColorStop(0, "#fff8e4");
-  grd.addColorStop(0.5, "#dcae26");
-  grd.addColorStop(1, "#45360a");
-  g.fillStyle = grd;
+export function drawShoji(g: CanvasRenderingContext2D, w: number, h: number, goldPanel = false) {
+  if (goldPanel) {
+    g.fillStyle = "#eabb42";
+  } else {
+    const gradient = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, h * 0.7);
+    gradient.addColorStop(0, "#fff8e4");
+    gradient.addColorStop(0.5, "#dcae26");
+    gradient.addColorStop(1, "#45360a");
+    g.fillStyle = gradient;
+  }
   g.fillRect(0, 0, w, h);
   g.strokeStyle = "#0a0507";
   g.lineWidth = 6;
@@ -47,7 +51,7 @@ export const drawShoji: CanvasDrawer = (g, w, h) => {
   }
   g.lineWidth = 18;
   g.strokeRect(0, 0, w, h);
-};
+}
 
 export const drawWood: CanvasDrawer = (g, w, h) => {
   const palette = ["#141418", "#1a1814", "#101014", "#1f1c15"];

@@ -101,6 +101,13 @@ const css =
   ".rmc-card{position:relative;flex:none;max-width:100%;overflow:hidden;border-radius:22px;contain:layout paint;isolation:isolate;background:#fff;font-family:Geist,'DM Sans','Inter',ui-sans-serif,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;outline:none;box-shadow:0 28px 60px -24px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12)}" +
   ".rmc-card *,.rmc-card *::before,.rmc-card *::after{box-sizing:border-box}" +
   ".rmc-card img{max-width:none}" +
+  ".rmc-card.rmc-card--gold{background:linear-gradient(145deg,#ffdf88,#dcae26);container-type:inline-size}" +
+  ".rmc-card--gold .rmc-syn,.rmc-card--gold .rmc-inkd .rmc-sl{color:#45300b}" +
+  ".rmc-card--gold .rmc-ghost .rmc-gstats{display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1.1fr) minmax(0,.8fr);gap:0}" +
+  ".rmc-card--gold .rmc-ghost .rmc-gstat{padding:0 5px 0 7px}" +
+  ".rmc-card--gold .rmc-ghost .rmc-gs{display:block}" +
+  ".rmc-card--gold .rmc-sv{white-space:normal;overflow-wrap:anywhere;font-size:clamp(11px,3.8cqw,15.5px)}" +
+  ".rmc-card--gold .rmc-sl{font-size:clamp(9px,3cqw,11.5px)}" +
   ".rmc-card:focus-visible{box-shadow:0 28px 60px -24px rgba(0,0,0,.45),0 0 0 2px #dcae26}" +
   ".rmc-ghost{position:absolute;inset:0;visibility:hidden;pointer-events:none;display:flex;flex-direction:column}" +
   ".rmc-ghost-a{padding:22px 24px 22px;container-type:inline-size}" +
@@ -204,6 +211,7 @@ export default function ReadingMorphCard({
   const [index, setIndex] = React.useState(0)
   const isOpen = open ?? (hovered || focusOpen || tapped)
   const n = Math.max(scenes.length, 1)
+  const cardAction = hideActionButton && n === 1 ? onResume : undefined
   const shownStats = stats.filter((s) => !s.restOnly)
 
   const draw = React.useCallback(() => {
@@ -289,6 +297,7 @@ export default function ReadingMorphCard({
       if (!el) return
       const r = at(p, m)
       place(el, r)
+      el.style.width = r.w + "px"
       el.style.opacity = String(stats[i] && stats[i].restOnly ? 1 - seg(m, 0, 0.25) : 1)
       ink(el, r, fb)
     })
@@ -447,7 +456,7 @@ export default function ReadingMorphCard({
       ref={cardRef}
       className={"rmc-card" + (className ? " " + className : "")}
       style={{ width, height }}
-      tabIndex={0}
+      tabIndex={cardAction ? undefined : 0}
       role="group"
       aria-roledescription="problem statement card"
       aria-label={title + ", " + author}
@@ -475,6 +484,15 @@ export default function ReadingMorphCard({
       }}
     >
       <style>{css}</style>
+      {cardAction && (
+        <button
+          type="button"
+          className="absolute inset-0 z-10 cursor-pointer rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold-400"
+          aria-label={title + ", " + author + ", view problem statement"}
+          aria-haspopup="dialog"
+          onClick={cardAction}
+        />
+      )}
       {fontHref ? <link rel="stylesheet" href={fontHref} /> : null}
 
       <div ref={ghostA} className="rmc-ghost rmc-ghost-a" aria-hidden="true">
