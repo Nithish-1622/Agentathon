@@ -5,8 +5,8 @@ import { motion } from 'motion/react';
 const HACKATHON_STEPS = [
   'Forge a team',
   'Choose a challenge',
-  'Register',
   'Build & Commit',
+  'Register',
   'Submit before deadline',
 ] as const;
 
