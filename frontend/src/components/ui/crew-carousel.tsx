@@ -86,10 +86,10 @@ export const CrewCarousel: React.FC<CrewCarouselProps> = ({ items, speed = 48 })
                 className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
               />
 
-              {/* Subtle bottom gradient for crisp readability */}
+              {/* Minimal bottom gradient behind nameplate only (no dark dim over portrait) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent transition-opacity duration-500"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/65 to-transparent"
               />
 
               {/* Nameplate */}
@@ -101,7 +101,10 @@ export const CrewCarousel: React.FC<CrewCarouselProps> = ({ items, speed = 48 })
                   {item.title}
                 </h3>
                 {item.role && (
-                  <p className="mt-0.5 text-xs font-medium uppercase tracking-[0.16em] text-gold-300">
+                  <p
+                    className="mt-0.5 text-xs font-medium uppercase tracking-[0.14em] text-gold-300"
+                    style={{ fontFamily: "'DM Sans', sans-serif" }}
+                  >
                     {item.role}
                   </p>
                 )}

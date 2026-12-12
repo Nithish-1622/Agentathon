@@ -59,7 +59,7 @@ export const Agentathon2026VideoSection: React.FC = () => {
           className="text-center text-[clamp(24px,4.2vw,56px)] uppercase leading-[0.98] tracking-tight text-white"
           style={{ fontFamily: "'Milker', sans-serif", fontWeight: 400 }}
         >
-          GLIMPSE OF AI AGENTATHON{' '}
+          GLIMPSES OF AI AGENTATHON{' '}
           <span
             className="text-[#dcae26]"
             style={{ fontFamily: "'Milker', sans-serif", fontWeight: 400 }}

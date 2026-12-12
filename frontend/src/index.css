@@ -35,6 +35,16 @@
   --radius-xl: 0px;
   --radius-2xl: 0px;
   --radius-3xl: 0px;
+  --animate-wave-text: wave-text 3.75s ease-in-out;
+}
+
+@keyframes wave-text {
+  from {
+    --wave-text-offset: -25;
+  }
+  to {
+    --wave-text-offset: 200;
+  }
 }
 
 :root {

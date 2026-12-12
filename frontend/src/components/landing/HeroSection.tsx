@@ -2,7 +2,7 @@ import { ScrambleText } from "@/components/ui/motion-scramble-text";
 import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ParticleTitle } from '@/components/ui/particle-title';
+import { WaveText } from '@/components/ui/wave-text';
 import { CountdownTimer } from '../common/CountdownTimer';
 import './HeroSection.css';
 
@@ -125,12 +125,24 @@ export function HeroSection({
             className="orb-hero__logo"
           />
         </h1>
-        <p className="orb-hero__tagline">
+        <p className="orb-hero__tagline flex flex-col items-center gap-0.5">
           {/* <ParticleTitle key={lightMode ? 'light' : 'dark'} text="Build Agents, Create Impact" /> */}
-          <ParticleTitle
-            key={lightMode ? 'light' : 'dark'}
-            text="From the Department of Artificial Intelligence and Data Science"
-          />
+          <span className="text-[0.65em] font-medium uppercase tracking-[0.2em] opacity-85">
+            Powered by
+          </span>
+          <WaveText
+            as="span"
+            repeat
+            base={lightMode ? '#060a0e' : '#f8f6ed'}
+            colors={
+              lightMode
+                ? ['#b8860b', '#dcae26', '#8a6400', '#e5b82e', '#9c6f00', '#d4af37']
+                : ['#ffcf67', '#dcae26', '#fff3c4', '#b8860b', '#ffe082', '#f59e0b']
+            }
+            className="orb-hero__dept-wave"
+          >
+            Department of Artificial Intelligence &amp; Data Science
+          </WaveText>
         </p>
         <CountdownTimer className="orb-hero__countdown" revealHeading lightMode={lightMode} />
         <div className="orb-hero__actions">

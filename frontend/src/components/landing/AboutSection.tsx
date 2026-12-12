@@ -25,12 +25,12 @@ export const AboutSection: React.FC = () => {
         <ScrollReveal direction="up" distance={24} delay={100} duration={750} className="space-y-6 text-slate-800 text-sm sm:text-base leading-relaxed max-w-4xl mx-auto">
           <p
             style={{ fontFamily: '"Space Grotesk", sans-serif' }}
-            className="text-base sm:text-lg text-slate-900 leading-relaxed font-normal"
+            className="text-justify text-base sm:text-lg text-slate-900 leading-relaxed font-normal"
           >
             VyugamAI is our premier internal innovation hackathon, organized exclusively for the students of Sri Eshwar College of Engineering by the Department of Artificial Intelligence &amp; Data Science. Conceived to cultivate an active culture of campus innovation and hands-on problem-solving, VyugamAI offers our students a dedicated platform to engineer breakthrough solutions for real-world and campus challenges. By encouraging critical inquiry and collaborative creativity, the hackathon bridges classroom theory with industry-grade software, hardware, and AI development.
           </p>
 
-          <p className="text-slate-600 leading-relaxed">
+          <p className="text-justify text-slate-600 leading-relaxed">
             Open to students across all engineering branches and academic years, VyugamAI empowers participants to form interdisciplinary teams, ideate boldly, and build functional prototypes under direct faculty and industry mentorship. The initiative serves as a launchpad for practical skills, portfolio enhancement, and project incubation right here at Sri Eshwar, preparing our students to lead and excel in modern technology ecosystems.
           </p>
         </ScrollReveal>
