@@ -113,15 +113,16 @@ export function HeroSection({
           className="orb-hero__thiran"
         />
         <h1 id="orb-title" aria-label="AI AGENTATHON">
+          <svg width="0" height="0" aria-hidden="true" className="absolute">
+            <filter id="orb-wordmark-transparency" colorInterpolationFilters="sRGB">
+              {/* Derive transparency from the red channel to drop the JPEG's black background. */}
+              <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.55 0 0 0 -0.06" />
+            </filter>
+          </svg>
           <img
-            src="/images/agentathon-white-logo.jpeg"
+            src="/images/agentathon-hero-wordmark.jpg"
             alt=""
-            className="orb-hero__logo orb-hero__logo--light"
-          />
-          <img
-            src="/images/agentathon-gold-logo.png"
-            alt=""
-            className="orb-hero__logo orb-hero__logo--gold"
+            className="orb-hero__logo"
           />
         </h1>
         <p className="orb-hero__tagline">

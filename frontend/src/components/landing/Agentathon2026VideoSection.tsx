@@ -1,78 +1,29 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
+import React from 'react';
 
 const REPEATED_2026 = Array.from({ length: 18 }, () => '2026').join('   ');
 const BG_ROWS = [0, 1, 2, 3, 4, 5, 6] as const;
 
-export const Agentathon2026VideoSection: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isMuted, setIsMuted] = useState(true);
-  const [shouldLoad, setShouldLoad] = useState(
-    () => typeof IntersectionObserver === 'undefined',
-  );
-
-  // Defer video network download until user approaches the section
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || shouldLoad || typeof IntersectionObserver === 'undefined') return;
-
-    const loadObserver = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setShouldLoad(true);
-          loadObserver.disconnect();
-        }
-      },
-      { rootMargin: '600px 0px' },
-    );
-
-    loadObserver.observe(section);
-    return () => loadObserver.disconnect();
-  }, [shouldLoad]);
-
-  // Play when visible in viewport and pause when scrolled away
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !shouldLoad) return;
-
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (typeof IntersectionObserver === 'undefined') {
-      if (!motion.matches) {
-        void video.play().catch(() => {});
-      }
-      return;
-    }
-
-    const playObserver = new IntersectionObserver(
-      (entries) => {
-        const isVisible = entries.some((entry) => entry.isIntersecting);
-        if (isVisible && !motion.matches) {
-          void video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      },
-      { threshold: 0.15 },
-    );
-
-    playObserver.observe(video);
-    return () => playObserver.disconnect();
-  }, [shouldLoad]);
-
-  const toggleMute = () => {
-    const next = !isMuted;
-    setIsMuted(next);
-    if (videoRef.current) {
-      videoRef.current.muted = next;
-    }
+const AIA_2026_PHOTOS = Array.from({ length: 13 }, (_, idx) => {
+  const num = String(idx + 1).padStart(2, '0');
+  return {
+    src: `/images/aia-2026/aia-2026-${num}.jpg`,
+    alt: `AI Agentathon 2026 moment ${num}`,
   };
+});
 
+// Distribute all 13 photos across 4 rows
+const PHOTO_ROWS = [
+  [AIA_2026_PHOTOS[0], AIA_2026_PHOTOS[1], AIA_2026_PHOTOS[2], AIA_2026_PHOTOS[12]],
+  [AIA_2026_PHOTOS[3], AIA_2026_PHOTOS[4], AIA_2026_PHOTOS[5]],
+  [AIA_2026_PHOTOS[6], AIA_2026_PHOTOS[7], AIA_2026_PHOTOS[8]],
+  [AIA_2026_PHOTOS[9], AIA_2026_PHOTOS[10], AIA_2026_PHOTOS[11]],
+] as const;
+
+export const Agentathon2026VideoSection: React.FC = () => {
   return (
     <section
-      ref={sectionRef}
       id="agentathon-2026"
-      className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/10 bg-[#060a0e] px-5 py-16 text-white sm:px-8 sm:py-20"
+      className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/10 bg-[#060a0e] py-16 text-white sm:py-20"
     >
       {/* Animated alternating 2026 background lines */}
       <div
@@ -103,43 +54,71 @@ export const Agentathon2026VideoSection: React.FC = () => {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_50%,transparent_25%,rgba(6,10,14,0.85)_90%)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="relative z-10 mx-auto w-full px-5 sm:px-8">
         <h2
-          className="text-center text-[clamp(28px,5vw,64px)] uppercase leading-[0.95] tracking-tight text-white"
-          style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
+          className="text-center text-[clamp(24px,4.2vw,56px)] uppercase leading-[0.98] tracking-tight text-white"
+          style={{ fontFamily: "'Milker', sans-serif", fontWeight: 400 }}
         >
-          AI AGENTATHON{' '}
+          GLIMPSE OF AI AGENTATHON{' '}
           <span
             className="text-[#dcae26]"
-            style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
+            style={{ fontFamily: "'Milker', sans-serif", fontWeight: 400 }}
           >
             2026
           </span>
         </h2>
+      </div>
 
-        {/* Centered Video Container — sized to fit cleanly in one glance */}
-        <div className="relative mx-auto mt-10 min-h-[260px] w-full max-w-5xl overflow-hidden rounded-2xl border border-gold-500/35 bg-black shadow-[0_28px_80px_rgba(0,0,0,0.75)] sm:min-h-[420px]">
-          <video
-            ref={videoRef}
-            src={shouldLoad ? '/videos/agentathon-2026.mp4' : undefined}
-            loop
-            muted={isMuted}
-            playsInline
-            preload={shouldLoad ? 'metadata' : 'none'}
-            className="mx-auto block max-h-[72svh] min-h-[260px] w-full object-contain sm:min-h-[420px]"
-          />
+      {/* 4-Row Alternating Photo Marquee (Row 1: L->R, Row 2: R->L, Row 3: L->R, Row 4: R->L) */}
+      <div className="relative z-10 mt-10 space-y-4 overflow-hidden select-none">
+        {/* Soft left/right edge fade */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#060a0e] to-transparent sm:w-20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#060a0e] to-transparent sm:w-20"
+        />
 
-          {/* Bottom-right Mute / Unmute Button */}
-          <button
-            type="button"
-            onClick={toggleMute}
-            aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-            title={isMuted ? 'Unmute' : 'Mute'}
-            className="absolute bottom-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-gold-400/60 bg-[#060a0e]/85 text-gold-300 shadow-lg backdrop-blur-md transition hover:scale-105 hover:border-gold-300 hover:bg-gold-400 hover:text-[#060a0e]"
-          >
-            {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
-          </button>
-        </div>
+        {PHOTO_ROWS.map((rowPhotos, rowIdx) => {
+          const leftToRight = rowIdx % 2 === 0;
+          // Repeat twice per half-track so the strip easily spans ultra-wide viewports seamlessly
+          const halfTrack = [...rowPhotos, ...rowPhotos];
+          return (
+            <div key={rowIdx} className="group flex w-full overflow-hidden">
+              <div
+                className={`flex w-max shrink-0 items-center will-change-transform ${
+                  leftToRight ? 'glimpse-row-ltr' : 'glimpse-row-rtl'
+                } group-hover:[animation-play-state:paused]`}
+              >
+                {[0, 1].map((copy) => (
+                  <div
+                    key={copy}
+                    aria-hidden={copy === 1}
+                    className="flex shrink-0 items-center gap-4 pr-4"
+                  >
+                    {halfTrack.map((photo, photoIdx) => (
+                      <div
+                        key={`${rowIdx}-${copy}-${photoIdx}`}
+                        className="w-[240px] shrink-0 overflow-hidden rounded-xl border border-gold-500/25 bg-[#0b1118] shadow-[0_12px_32px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:scale-[1.03] hover:border-gold-400/60 sm:w-[320px] lg:w-[380px]"
+                      >
+                        <img
+                          src={photo.src}
+                          alt={copy === 0 ? photo.alt : ''}
+                          loading="lazy"
+                          decoding="async"
+                          draggable={false}
+                          className="aspect-video w-full object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       <style>{`
@@ -157,9 +136,17 @@ export const Agentathon2026VideoSection: React.FC = () => {
         .marquee-2026-right {
           animation: scroll-2026-right 72s linear infinite;
         }
+        .glimpse-row-ltr {
+          animation: scroll-2026-right 34s linear infinite;
+        }
+        .glimpse-row-rtl {
+          animation: scroll-2026-left 34s linear infinite;
+        }
         @media (prefers-reduced-motion: reduce) {
           .marquee-2026-left,
-          .marquee-2026-right {
+          .marquee-2026-right,
+          .glimpse-row-ltr,
+          .glimpse-row-rtl {
             animation: none;
           }
         }

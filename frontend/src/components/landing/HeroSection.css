@@ -53,10 +53,9 @@
   width: 100%;
   aspect-ratio: 6.1 / 1;
   object-fit: cover;
-  object-position: center;
+  object-position: center 37%;
+  filter: url(#orb-wordmark-transparency) brightness(0) invert(1);
 }
-.orb-hero__logo--light { width: 102.8%; margin-left: -2.8%; mix-blend-mode: screen; }
-.orb-hero__logo--gold { display: none; width: 100.72%; margin-left: -0.72%; }
 .orb-hero__tagline { font: 400 clamp(0.95rem, 1.35vw, 1.4rem) 'Space Grotesk', sans-serif; letter-spacing: 0.01em; }
 .orb-hero__countdown {
   --countdown-size: clamp(1.25rem, 3.65vw, 3.15rem);
@@ -205,8 +204,7 @@
 .theme-light .orb-hero::before {
   background: linear-gradient(90deg, #fff 0%, #fff 27%, #fffffff2 35%, #ffffff59 40%, transparent 44%);
 }
-.theme-light .orb-hero__logo--light { display: none; }
-.theme-light .orb-hero__logo--gold { display: block; }
+.theme-light .orb-hero__logo { filter: url(#orb-wordmark-transparency); }
 .theme-light .orb-hero__thiran { filter: brightness(0.15) contrast(1.2); }
 .theme-light .orb-hero__dept,
 .theme-light .orb-hero__dept-credit,

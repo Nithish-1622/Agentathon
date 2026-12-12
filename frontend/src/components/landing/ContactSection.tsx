@@ -6,20 +6,20 @@ import ReadingMorphCard from '../ui/reading-morph-card';
 const CREW_AVATAR = '/images/crew-avatar.png';
 
 const CREW_NAMES = [
+  'Deepak',
+  'Deepalakshmi S',
+  'Jayanth',
+  'Jayanth Pravin',
+  'Kamalesh Kumar',
+  'Kungumapriyaa M',
   'Nithish S',
+  'Pramod',
+  'Pranika',
+  'Rahul',
+  'Saadhana',
+  'Samyukta R',
   'Shamil S J',
   'Vijai Roshan',
-  'Rahul',
-  'Jayanth Pravin',
-  'Jayanth',
-  'Pramod',
-  'Saadhana',
-  'Pranika',
-  'Samyukta R',
-  'Kungumapriyaa M',
-  'Deepak',
-  'Jeyanth J',
-  'Kamalesh Kumar',
 ] as const;
 
 const CREW_REEL_ITEMS: CrewCarouselItem[] = CREW_NAMES.map((name) => ({
@@ -35,9 +35,8 @@ const CREW_CONTACTS = [
     contact: '+91 93611 37378',
   },
   {
-    name: 'Jeyanth J',
-    email: 'jeyanth.j@sece.ac.in',
-    contact: '+91 96266 93000',
+    name: 'Deepalakshmi S',
+    contact: '+91 90435 69280',
   },
   {
     name: 'Kamalesh Kumar',
@@ -53,15 +52,15 @@ export const ContactSection: React.FC = () => {
       className="crew-section relative isolate scroll-mt-20 overflow-hidden border-t border-black/15 py-20 sm:py-24"
     >
       <div className="w-full px-5 sm:px-8">
-        {/* Heading in BBH Bartle */}
+        {/* Heading in Milker */}
         <h2
-          className="crew-heading text-left text-[clamp(32px,5.2vw,68px)] uppercase leading-[0.94] tracking-tight"
-          style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
+          className="crew-heading text-center text-[clamp(32px,5.2vw,68px)] uppercase leading-[0.94] tracking-tight"
+          style={{ fontFamily: "'Milker', sans-serif", fontWeight: 400 }}
         >
           MEET OUR{' '}
           <span
             className="crew-heading-accent"
-            style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
+            style={{ fontFamily: "'Milker', sans-serif", fontWeight: 400 }}
           >
             CREW
           </span>

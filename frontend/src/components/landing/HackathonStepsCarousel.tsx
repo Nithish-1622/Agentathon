@@ -63,7 +63,7 @@ export const HackathonStepsCarousel: React.FC = () => {
     <div className="mt-14 pt-4">
       <h3
         className="mb-7 text-2xl uppercase tracking-wide text-white sm:text-3xl"
-        style={{ fontFamily: "'BBH Bartle', sans-serif", fontWeight: 400 }}
+        style={{ fontFamily: "'Milker', sans-serif", fontWeight: 400 }}
       >
         HACKATHON STEPS
       </h3>

@@ -1346,7 +1346,7 @@ export default function EngravedTicket({
                 left: px(360),
                 top: py(42),
                 width: px(480),
-                fontFamily: "'BBH Bartle', " + FONT,
+                fontFamily: "'Milker', " + FONT,
                 fontSize: cq(15.5),
                 lineHeight: 1.1,
                 letterSpacing: "0.1em",
