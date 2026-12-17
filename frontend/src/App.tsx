@@ -5,6 +5,7 @@ import { AdminAuthProvider } from './components/agentathon-admin/AdminAuthContex
 import { AdminProtectedRoute } from './components/agentathon-admin/AdminProtectedRoute';
 import { Navbar } from './components/common/Navbar';
 import { LandingPreloader } from './components/common/LandingPreloader';
+import { RegistrationInstructionsModal } from './components/common/RegistrationInstructionsModal';
 import { Footer } from './components/common/Footer';
 import { HeroSection } from './components/landing/HeroSection';
 import { AgentathonDetailsSection } from './components/landing/AgentathonDetailsSection';
@@ -69,6 +70,7 @@ const MainAppContent: React.FC = () => {
   const [lightMode, setLightMode] = useState(false);
   const [heroVideoProgress, setHeroVideoProgress] = useState(0);
   const [heroVideoReady, setHeroVideoReady] = useState(false);
+  const [registrationModalOpen, setRegistrationModalOpen] = useState(false);
 
   const handleHeroVideoProgress = useCallback((ratio: number) => {
     setHeroVideoProgress((prev) => Math.max(prev, ratio));
@@ -292,6 +294,7 @@ const MainAppContent: React.FC = () => {
         setActiveTab={handleTabChange}
         lightMode={lightMode}
         onToggleTheme={() => setLightMode((enabled) => !enabled)}
+        onRegisterClick={() => setRegistrationModalOpen(true)}
       />
     </>
   );
@@ -302,6 +305,9 @@ const MainAppContent: React.FC = () => {
         heroVideoProgress={heroVideoProgress}
         heroVideoReady={heroVideoReady}
       />
+      {registrationModalOpen && (
+        <RegistrationInstructionsModal onClose={() => setRegistrationModalOpen(false)} />
+      )}
 
       {/* Static Black + gold Gold Atmospheric Background */}
       <div
@@ -317,6 +323,7 @@ const MainAppContent: React.FC = () => {
           lightMode={lightMode}
           onVideoProgress={handleHeroVideoProgress}
           onVideoReady={handleHeroVideoReady}
+          onRegisterClick={() => setRegistrationModalOpen(true)}
         />
       )}
 
