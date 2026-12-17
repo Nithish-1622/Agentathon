@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Bell, Menu, Moon, Sun, X } from 'lucide-react';
 import { GlowDialog } from '../ui/glow-dialog';
 import { ANNOUNCEMENTS, AnnouncementTicker } from './AnnouncementTicker';
@@ -10,6 +9,7 @@ interface NavbarProps {
   setActiveTab: (tab: string) => void;
   lightMode: boolean;
   onToggleTheme: () => void;
+  onRegisterClick: () => void;
 }
 
 const NAV_ITEMS = [
@@ -29,6 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   setActiveTab,
   lightMode,
   onToggleTheme,
+  onRegisterClick,
 }) => {
   const [announcementsOpen, setAnnouncementsOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -104,13 +105,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               {lightMode ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
               <span className="sg-nav-utility-label">{lightMode ? 'Dark mode' : 'Light mode'}</span>
             </button>
-            <Link
+            <button
+              type="button"
               className="sg-register-action"
-              to="/submission"
-              onClick={() => setMenuOpen(false)}
+              aria-haspopup="dialog"
+              onClick={() => {
+                setMenuOpen(false);
+                onRegisterClick();
+              }}
             >
               REGISTER NOW
-            </Link>
+            </button>
             <button
               type="button"
               className="sg-mobile-menu-toggle"
