@@ -741,6 +741,35 @@
   height: 0.9rem;
 }
 
+.sg-submission-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.55rem;
+  padding: 0 0.95rem;
+  border: 1px solid rgba(220, 174, 38, 0.55);
+  border-radius: 0.75rem;
+  background: rgba(220, 174, 38, 0.12);
+  color: #fcd34d;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.sg-submission-action:hover {
+  transform: translateY(-1px);
+  border-color: rgba(251, 191, 36, 0.9);
+  background: rgba(220, 174, 38, 0.24);
+  color: #fffbeb;
+}
+
 .sg-mobile-menu-toggle {
   display: none;
   width: 2.55rem;
@@ -766,6 +795,7 @@
 .sg-main-nav-link:focus-visible,
 .sg-nav-utility-action:focus-visible,
 .sg-register-action:focus-visible,
+.sg-submission-action:focus-visible,
 .sg-mobile-menu-toggle:focus-visible,
 .sg-nav-brand:focus-visible {
   outline: 2px solid #fbbf24;
@@ -787,7 +817,8 @@
     min-height: 2.75rem;
   }
 
-  .sg-register-action {
+  .sg-register-action,
+  .sg-submission-action {
     min-height: 2.75rem;
   }
 
@@ -875,6 +906,18 @@
     background: rgba(6, 10, 14, 0.04);
   }
 
+  .theme-light .sg-submission-action {
+    border-color: rgba(184, 134, 11, 0.55);
+    background: rgba(220, 174, 38, 0.12);
+    color: #785600;
+  }
+
+  .theme-light .sg-submission-action:hover {
+    border-color: rgba(156, 111, 0, 0.85);
+    background: rgba(220, 174, 38, 0.24);
+    color: #060a0e;
+  }
+
 @media (max-width: 420px) {
   .sg-nav-shell {
     min-height: 58px;
@@ -892,7 +935,8 @@
     flex-basis: 2.75rem;
   }
 
-  .sg-register-action {
+  .sg-register-action,
+  .sg-submission-action {
     min-height: 2.75rem;
     padding: 0 0.4rem;
     font-size: 0.58rem;

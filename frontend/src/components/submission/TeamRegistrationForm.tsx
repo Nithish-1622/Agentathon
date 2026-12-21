@@ -2,7 +2,6 @@ import React from 'react';
 import { ArrowRight, CheckCircle2, Info, Loader2 } from 'lucide-react';
 import type { EventConfig, SubmissionDraft } from '../../types/agentathon';
 import { TeamMemberFields } from './TeamMemberFields';
-import { PaymentSection } from './PaymentSection';
 
 interface TeamRegistrationFormProps {
   config: EventConfig;
@@ -10,7 +9,6 @@ interface TeamRegistrationFormProps {
   errors: Record<string, string>;
   teamNameStatus?: 'idle' | 'checking' | 'available' | 'taken';
   onUpdateField: <K extends keyof SubmissionDraft>(field: K, value: SubmissionDraft[K]) => void;
-  onProceedToPayment: () => void;
   onNext: () => void;
 }
 
@@ -20,7 +18,6 @@ export const TeamRegistrationForm: React.FC<TeamRegistrationFormProps> = ({
   errors,
   teamNameStatus = 'idle',
   onUpdateField,
-  onProceedToPayment,
   onNext,
 }) => {
   const inputClass = (hasError?: string) =>
@@ -35,10 +32,10 @@ export const TeamRegistrationForm: React.FC<TeamRegistrationFormProps> = ({
       <div className="border-b border-white/10 pb-5">
         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-400">Step 1</p>
         <h2 className="mt-1 font-heading text-2xl font-bold text-white sm:text-[1.75rem]">
-          Team Registration &amp; Payment
+          Team Registration
         </h2>
         <p className="mt-1.5 text-sm text-neutral-400">
-          Enter your team details and complete the registration fee before proceeding to project submission.
+          Enter your team details before proceeding to project submission.
         </p>
       </div>
 
@@ -215,13 +212,6 @@ export const TeamRegistrationForm: React.FC<TeamRegistrationFormProps> = ({
         maxTeamSize={config.maxTeamSize}
         error={errors.teamMembers}
         onChange={(members) => onUpdateField('teamMembers', members)}
-      />
-
-      <PaymentSection
-        config={config}
-        teamSize={1 + draft.teamMembers.length}
-        paymentInitiated={draft.paymentInitiated}
-        onProceedToPayment={onProceedToPayment}
       />
 
       <div className="flex justify-end border-t border-white/10 pt-6">
