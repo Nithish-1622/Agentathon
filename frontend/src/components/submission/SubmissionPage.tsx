@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, ArrowLeft, ExternalLink, X } from 'lucide-react';
+import { AlertTriangle, ArrowLeft } from 'lucide-react';
 import { submissionService } from '../../services/submissionService';
 import { extractApiError } from '../../services/apiClient';
 import type {
@@ -82,7 +82,6 @@ export const SubmissionPage: React.FC = () => {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionResult, setSubmissionResult] = useState<SubmissionResult | null>(null);
-  const [paymentPopupOpen, setPaymentPopupOpen] = useState(false);
   const [teamNameStatus, setTeamNameStatus] = useState<'idle' | 'checking' | 'available' | 'taken'>('idle');
   const bloomFilterRef = useRef<BloomFilter | null>(null);
 
@@ -245,37 +244,6 @@ export const SubmissionPage: React.FC = () => {
     } catch {
       return true;
     }
-  };
-
-  const handleProceedToPayment = async () => {
-    if (!config) return;
-    const step1Errors = validateStep1(draft, config.minTeamSize, config.maxTeamSize);
-    if (Object.keys(step1Errors).length > 0) {
-      setErrors(step1Errors);
-      return;
-    }
-    const available = await verifyTeamNameBeforeAdvance();
-    if (!available) return;
-    setErrors({});
-    try {
-      sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
-    } catch {
-      // ignore
-    }
-    setPaymentPopupOpen(true);
-  };
-
-  const handleConfirmProceedToTicket9 = () => {
-    if (!config) return;
-    const updated = { ...draft, paymentInitiated: true };
-    setDraft(updated);
-    try {
-      sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // ignore
-    }
-    setPaymentPopupOpen(false);
-    window.open(config.paymentGatewayUrl, '_blank', 'noopener,noreferrer');
   };
 
   const handleNextStep = async () => {
@@ -444,7 +412,6 @@ export const SubmissionPage: React.FC = () => {
                   errors={errors}
                   teamNameStatus={teamNameStatus}
                   onUpdateField={updateField}
-                  onProceedToPayment={() => void handleProceedToPayment()}
                   onNext={() => void handleNextStep()}
                 />
               ) : (
@@ -480,85 +447,6 @@ export const SubmissionPage: React.FC = () => {
           </div>
         )}
 
-        {paymentPopupOpen && config && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="payment-hold-on-title"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-          >
-            <div className="w-full max-w-lg border border-gold-500/50 bg-[#0b1118] p-6 shadow-2xl">
-              <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
-                <div className="flex items-center gap-3 text-gold-400">
-                  <AlertTriangle className="h-6 w-6 shrink-0" aria-hidden="true" />
-                  <h3 id="payment-hold-on-title" className="font-heading text-xl font-bold text-white">
-                    Hold On!
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  aria-label="Close payment reminder"
-                  onClick={() => setPaymentPopupOpen(false)}
-                  className="text-neutral-400 transition-colors hover:text-white"
-                >
-                  <X className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
-
-              {(() => {
-                const teamSize = 1 + draft.teamMembers.length;
-                const totalFee = config.registrationFee * teamSize;
-                return (
-                  <div className="mt-4 space-y-3 text-sm leading-relaxed text-neutral-300">
-                    <p>
-                      Before continuing to <strong className="text-white">Ticket9</strong>, please keep the
-                      following instructions in mind:
-                    </p>
-                    <ul className="list-disc space-y-2 pl-5 text-xs sm:text-sm">
-                      <li>
-                        Complete the total fee payment of{' '}
-                        <strong className="text-white">
-                          {config.currency} {totalFee.toLocaleString()}
-                        </strong>{' '}
-                        ({teamSize} {teamSize === 1 ? 'member' : 'members'}).
-                      </li>
-                      <li>
-                        <strong className="text-gold-300">
-                          Take a screenshot of the payment of each team member in Ticket9
-                        </strong>{' '}
-                        (JPG, JPEG, or PNG, max 1 MB each).
-                      </li>
-                      <li>
-                        <strong className="text-white">Come back to this same page</strong> — your entered team
-                        details remain saved — and proceed to Step 2 with the{' '}
-                        <strong className="text-white">proofs of payment</strong> and your{' '}
-                        <strong className="text-white">project details</strong>.
-                      </li>
-                    </ul>
-                  </div>
-                );
-              })()}
-
-              <div className="mt-6 flex flex-wrap justify-end gap-3 border-t border-white/10 pt-4">
-                <button
-                  type="button"
-                  onClick={() => setPaymentPopupOpen(false)}
-                  className="border border-white/20 bg-[#060a0e] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-neutral-300 transition-colors hover:border-gold-400 hover:text-white"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={handleConfirmProceedToTicket9}
-                  className="inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-400 px-5 py-2.5 text-xs font-black uppercase tracking-wider text-[#060a0e] shadow-[0_10px_30px_rgba(220,174,38,0.22)] transition hover:from-gold-400 hover:to-gold-300"
-                >
-                  <span>Continue to Ticket9</span>
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
       </main>
     </div>
   );

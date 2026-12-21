@@ -6,7 +6,7 @@ interface StepIndicatorProps {
 }
 
 const STEPS = [
-  { number: 1 as const, title: 'Team Registration & Payment', subtitle: 'Team details & fee checkout' },
+  { number: 1 as const, title: 'Team Registration', subtitle: 'Team & member details' },
   { number: 2 as const, title: 'Project Submission', subtitle: 'Proof, deck & project links' },
 ];
 
