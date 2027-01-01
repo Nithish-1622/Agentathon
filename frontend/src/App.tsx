@@ -323,7 +323,6 @@ const MainAppContent: React.FC = () => {
           lightMode={lightMode}
           onVideoProgress={handleHeroVideoProgress}
           onVideoReady={handleHeroVideoReady}
-          onRegisterClick={() => setRegistrationModalOpen(true)}
         />
       )}
 
