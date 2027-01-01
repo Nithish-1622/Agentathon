@@ -1,6 +1,7 @@
 import { ScrambleText } from "@/components/ui/motion-scramble-text";
 import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { WaveText } from '@/components/ui/wave-text';
 import { CountdownTimer } from '../common/CountdownTimer';
 import './HeroSection.css';
@@ -10,7 +11,6 @@ export interface HeroSectionProps {
   lightMode: boolean;
   onVideoProgress?: (ratio: number) => void;
   onVideoReady?: () => void;
-  onRegisterClick?: () => void;
 }
 
 export function HeroSection({
@@ -18,7 +18,6 @@ export function HeroSection({
   lightMode,
   onVideoProgress,
   onVideoReady,
-  onRegisterClick,
 }: HeroSectionProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const progressCbRef = useRef(onVideoProgress);
@@ -147,14 +146,9 @@ export function HeroSection({
         </p>
         <CountdownTimer className="orb-hero__countdown" revealHeading lightMode={lightMode} />
         <div className="orb-hero__actions">
-          <button
-            type="button"
-            className="orb-hero__status-box"
-            aria-haspopup="dialog"
-            onClick={onRegisterClick}
-          >
-            REGISTER NOW
-          </button>
+          <Link className="orb-hero__status-box" to="/submission">
+            SUBMISSION
+          </Link>
           <a
             href="#problems-section"
             className="orb-hero__explore-btn"
